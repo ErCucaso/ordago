@@ -647,6 +647,7 @@ function despierta(){if(PUERTA)try{navigator.wakeLock&&navigator.wakeLock.reques
 /* el móvil vuelve de estar bloqueado: reconecta sin esperar */
 var dormido=0;
 document.addEventListener('visibilitychange',function(){if(document.hidden){dormido=Date.now();cachear();return}despierta();if(DB&&(!CON||Date.now()-dormido>20000))DB.despertar();latido();setTimeout(tick,1500);pintar()});
+window.addEventListener('hashchange',function(){location.reload()});
 window.addEventListener('online',function(){if(DB)DB.despertar();else if(CFG)conectar()});
 function latido(){if(DB&&CON&&PID&&vivo.players&&P[PID]&&!document.hidden)DB.set('players/'+PID+'/seen',ahora()).catch(function(){})}
 
