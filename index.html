@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#17307a"><meta name="robots" content="noindex"><title>Órdago</title><link rel="icon" href="data:,">
-<style>:root{--mesa:#17307a;--mesa2:#10235c;--papel:#fbf3dd;--tinta:#1b1a17;--oro:#f4b81c;--rojo:#c8321f;--azul:#2b62b8;--tit:"Bowlby One","Arial Black",system-ui,sans-serif;--tx:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0a0d17"><meta name="robots" content="noindex"><title>Órdago</title><link rel="icon" href="data:,">
+<style>:root{--mesa:#0a0d17;--mesa2:#04050a;--papel:#fbf3dd;--tinta:#1b1a17;--oro:#f4b81c;--rojo:#d13a26;--azul:#2a6ae0;--tit:"Bowlby One","Arial Black",system-ui,sans-serif;--tx:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 *{box-sizing:border-box;margin:0}
 html{-webkit-text-size-adjust:100%;background:var(--mesa)}
-body{font:500 20px/1.4 var(--tx);color:var(--papel);background:var(--mesa);-webkit-tap-highlight-color:transparent}
+body{font:500 20px/1.4 var(--tx);color:var(--papel);-webkit-tap-highlight-color:transparent}
 #app{max-width:560px;margin:0 auto;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
 h1,h2,.top strong{font-family:var(--tit);font-weight:400;line-height:1.12;text-wrap:balance;overflow-wrap:anywhere}
 h1{font-size:2.1rem;margin:0 0 16px}h2{font-size:1.4rem;margin:28px 0 12px}
@@ -61,115 +61,391 @@ input::placeholder{color:#1b1a1780}
 /* móviles pequeños: que quepa el reto entero */
 .naipe h2{hyphens:auto;-webkit-hyphens:auto;font-size:clamp(1.3rem,6.6vw,1.75rem)}
 @media (max-width:350px),(max-height:620px){body{font-size:18px}.pan{padding:8px 14px 0}.top{padding:calc(6px + env(safe-area-inset-top)) 14px 0}.naipe{padding:18px 18px 18px}.naipe .txt{font-size:1.25rem;margin-top:8px}.naipe i{width:28px;height:28px}.naipe h2{margin:8px 0 6px}.busca{padding:6px 12px;gap:10px;margin-bottom:10px}.busca i{font-size:3.2rem}.busca p{font-size:1rem}.libre{font-size:.95rem;margin-top:10px}.pan footer button{min-height:56px}.pan footer .lnk{min-height:44px}.lema{font-size:1.2rem}.logo{font-size:2.8rem}}
+/* entrada: el botón va pegado al mote, para que el teclado no lo tape */
+.entrada{justify-content:center}.entrada section{flex:none;padding-bottom:6px}.entrada footer{position:static}.entrada .libre{margin-top:10px}
+.hola,.hola.rojo{background:none;border-left:8px solid var(--rojo);padding:2px 0 2px 14px;margin-bottom:16px;font-size:1.1rem;line-height:1.35}.hola.azul{border-color:var(--azul)}
+@media (max-width:350px),(max-height:620px){.hola{font-size:.95rem;margin-bottom:10px}}
+.vale{margin-left:auto;background:var(--tinta);color:var(--oro);border-radius:99px;padding:4px 14px;font-size:1.05rem;white-space:nowrap}
+@media (max-width:350px),(max-height:620px){.vale{font-size:.9rem;padding:3px 10px}.top .chip{padding:3px 9px}.top span{gap:7px;font-size:.92rem}.top strong{font-size:1.05rem}}
+.cita b{display:block;font:400 4.6rem/1.1 var(--tit);color:var(--oro)}
+.espera .libre{font-size:1rem;margin-top:-6px}
+@media (max-width:350px),(max-height:620px){.cita b{font-size:3.2rem}.espera h2{font-size:1.5rem}}
+/* sótano: fondo casi negro y haces de láser quietos. Sin animación, no gasta batería */
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:
+linear-gradient(62deg,transparent calc(50% - 1px),#46f08a59 50%,transparent calc(50% + 1px)) 0 0/100% 46% no-repeat,
+linear-gradient(118deg,transparent calc(50% - 1px),#46f08a59 50%,transparent calc(50% + 1px)) 0 0/100% 46% no-repeat,
+linear-gradient(80deg,transparent calc(50% - 1px),#f4b81c47 50%,transparent calc(50% + 1px)) 0 0/100% 62% no-repeat,
+radial-gradient(120% 50% at 50% 0,#1d3a3a,transparent)}
+.pan footer{background:linear-gradient(transparent,var(--mesa) 16px);padding-top:18px}.entrada footer,.panel footer{background:none}
+.pan footer button{font-size:1.5rem}.pan footer .lnk{font-size:1.1rem}
+@media (min-height:700px){.naipe .txt{font-size:1.6rem}.naipe h2{font-size:clamp(1.5rem,7.400vw,2rem)}}
+button.busca{width:100%;text-align:left;border:0;font-weight:500;line-height:1.3}.busca small{display:block;font-size:1rem;margin-top:4px}
+.cartel{position:fixed;inset:0;z-index:8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3vh;padding:20px;text-align:center;color:var(--tinta);cursor:pointer}
+.cartel i{font-style:normal;font-size:min(68vw,46vh);line-height:1.1}.cartel p{font:400 2rem/1.15 var(--tit);overflow-wrap:anywhere}.cartel small{font-size:1.1rem;font-weight:600}
+.puerta{align-items:center}.puerta .info{width:100%;max-width:480px}.puerta .marc{margin:16px 0}
+/* ordenador, tele o proyector: todo crece y se centra en vez de dejar hueco */
+@media (min-width:900px) and (min-height:560px){
+html{font-size:clamp(18px,2.700vh,40px)}body{font-size:1.25rem}#app{max-width:38rem}.top{padding-top:1.5rem}
+.pan{justify-content:center}.pan section{flex:none}.pan footer{position:static;background:none}
+.naipe .txt{font-size:1.6rem}.naipe h2{font-size:2rem}.naipe i{width:2.400rem;height:2.400rem}
+#app:has(.puerta){max-width:none}.puerta{flex-direction:row;gap:5vw;padding:4vh 5vw;text-align:left}
+.puerta .qr1{width:min(80vh,44vw);max-width:none;margin:0;flex:none}.puerta .info{max-width:24rem}.puerta h1{font-size:4.400rem}.puerta .info>p{font-size:1.7rem}.puerta .marc{text-align:center}.puerta .marc b{font-size:4rem}}
 </style></head>
-<body><div id="red" role="status">Sin conexión. Tranqui, tus puntos están guardados.</div><div id="app"><main class="pan entrada"><section><h1 class="logo" data-panel>Órdago</h1><p class="lema">Tu móvil te da pequeñas misiones para conocer a la gente de esta fiesta.</p><label for="in">Tu mote</label><input id="in" maxlength="14" autocomplete="off" autocapitalize="words" enterkeyhint="go" placeholder="Escríbelo aquí"></section><footer><button data-a="entrar">Entrar</button></footer></main></div><div id="aviso" role="status"></div><div id="print"></div>
+<body><div id="red" role="status">Sin conexión. Tranqui, tus puntos están guardados.</div><div id="app"><main class="pan entrada"><section><h1 class="logo" data-panel>Órdago</h1><p class="lema">Tu móvil te da pequeñas misiones para conocer a la gente de esta fiesta.</p><label for="in">Tu mote</label><input id="in" maxlength="14" autocomplete="off" autocapitalize="words" enterkeyhint="go" placeholder="Escríbelo aquí"><p class="libre">Con el mote basta. No hay que instalar nada.</p></section><footer><button data-a="entrar">Entrar</button></footer></main></div><div id="aviso" role="status"></div><div id="print"></div>
 <script>/* pinta la pantalla correcta antes de que cargue el resto */
 try{var d=/demo|anfitrion|puerta/.test(location.hash);if(d||localStorage.getItem('ordago-pid'))document.getElementById('app').innerHTML='<main class="carga"><p>'+(d?'Barajando…':'Volviendo a tu sitio…')+'</p></main>'}catch(e){}
 document.addEventListener('click',function f(e){if(window.ACC)document.removeEventListener('click',f);else if(e.target.dataset.a==='entrar')window.TOCO=1})</script>
 <script>/* ===== CONTENIDO =====
-   lvl 0 = primeros 20 minutos (conocerse) · 1 = a partir del 20 (jugar) · 2 = a partir del 45 (más ritmo)
-   Nada de alcohol, prendas, confesiones ni contacto. Nadie actúa solo delante de los demás. */
+   l: 0 suave (llegada y primeros 20 min) · 1 media · 2 media con más ritmo · 3 fuerte, nunca sale sola
+   tipo: conversación, buscar, equipo, reto, votación o deducción
+   app:true = la otra persona también necesita la app · tema: para no dar dos parecidas seguidas
+   tipo, app y tema son opcionales: el juego funciona sin leerlos. Los puntos no van aquí.
+   Nada de alcohol, prendas, intimidades ni contacto. Nadie actúa solo delante de los demás. */
+/* primera misión: se puede hacer con cualquier persona, sin depender de encontrar a alguien concreto */
 var BIENVENIDA=[
-'Encuentra a alguien que haya venido de más lejos que tú y descubre su nombre.',
-'Busca a alguien que no conozcas y averigua a quién conoce de esta fiesta.',
-'Encuentra a alguien que haya nacido en otra ciudad y pregúntale qué echa de menos de allí.',
 'Preséntate a alguien que no conozcas y descubrid una serie o película que os guste a los dos.',
-'Busca a alguien que haya llegado hace poco, dile tu nombre y pregúntale cómo ha venido hasta aquí.',
-'Encuentra a alguien que cumpla años en la misma estación que tú y descubre su nombre.',
+'Busca a alguien que no conozcas y averigua a quién conoce de esta fiesta.',
 'Preséntate a alguien que no conozcas y averigua qué canción pondría ahora mismo.',
-'Busca a alguien que no conozcas y descubre cuál es su comida favorita.'
+'Dile tu nombre a alguien nuevo y pregúntale cómo ha venido hasta aquí.',
+'Preséntate a alguien y descubrid quién de los dos ha venido desde más lejos.',
+'Dile hola a alguien nuevo y averigua si es más de playa o de montaña.',
+'Preséntate a alguien que no conozcas y pregúntale qué le apetece hacer esta noche.',
+'Preséntate a alguien nuevo y averigua si es más de café, de té o de ninguno.',
+'Busca a alguien que no conozcas y averigua si suele llegar pronto, tarde o justo.',
+'Preséntate a alguien y descubrid algo que hayáis hecho hoy los dos.',
+'Dile tu nombre a alguien nuevo y pregúntale qué le habían contado de esta fiesta.',
+'Preséntate a alguien y encontrad un color que llevéis puesto los dos.',
+'Busca a alguien que no conozcas y averigua si en las fiestas es más de hablar, de bailar o de picar algo.',
+'Preséntate a alguien y descubrid quién de los dos lleva más rato aquí.',
+'Dile tu nombre a alguien nuevo y pregúntale a quién más deberías conocer hoy.',
+'Preséntate a alguien y averiguad si ya habíais coincidido antes en algún sitio sin saberlo.'
 ];
 var PRIMERO='Has llegado de los primeros. Da la bienvenida a la próxima persona que entre: dile tu nombre y descubre el suyo.';
 /* MISIONES para una persona. Se hacen charlando y a ritmo propio. */
 var MISIONES=[
-{l:0,x:'Encuentra a alguien cuyo nombre empiece por la misma letra que el tuyo. Si no hay nadie, por la siguiente.'},
-{l:0,x:'Encuentra a alguien que tenga el mismo número de hermanos que tú.'},
-{l:0,x:'Encuentra a alguien que tenga o haya tenido una mascota y descubre cómo se llama.'},
-{l:0,x:'Encuentra a alguien que toque un instrumento, o que siempre haya querido tocarlo.'},
-{l:0,x:'Encuentra a alguien que haya vivido en otra ciudad y pregúntale qué es lo mejor de allí.'},
-{l:0,x:'Encuentra a alguien que prefiera madrugar a trasnochar.'},
-{l:0,x:'Encuentra a alguien a quien le guste la misma música que a ti y pídele una recomendación.'},
-{l:0,x:'Encuentra a alguien que haya nacido el mismo mes que tú, o lo más cerca posible.'},
-{l:0,x:'Pregúntale a alguien que no conozcas cuál ha sido su mejor viaje.'},
-{l:0,x:'Encuentra a alguien que hable un idioma que tú no hablas y aprende a decir «hola».'},
-{l:0,x:'Descubre a qué se dedica alguien que no conozcas y qué es lo que más le gusta de ello.'},
-{l:0,x:'Encuentra a alguien que practique un deporte o afición que tú nunca hayas probado.'},
-{l:0,x:'Pregúntale a alguien nuevo cuál es su sitio favorito de la ciudad.'},
-{l:0,x:'Encuentra a alguien a quien no le guste una comida que a casi todo el mundo le encanta.'},
-{l:0,x:'Presenta a dos personas que todavía no se conozcan.'},
-{l:0,x:'Aprende tres nombres nuevos y vuelve a saludar a esas personas por su nombre.'},
-{l:0,x:'Encuentra a alguien que comparta contigo una afición poco común.'},
-{l:0,x:'Busca a alguien que esté en un rincón tranquilo y pregúntale qué tal va la noche.'},
-{l:1,x:'Pregúntale a alguien qué haría con un año entero libre.'},
-{l:1,x:'Consigue que alguien te enseñe a hacer algo pequeño: un truco, un nudo, un dibujo.'},
-{l:1,x:'Pídele a alguien que te recomiende un libro, una serie y un sitio para comer.'},
-{l:1,x:'Mete la palabra «croqueta» en una conversación sin que a nadie le extrañe.'},
-{l:1,x:'Dile a alguien algo que te haya gustado de hablar con él o con ella esta noche.'},
-{l:1,x:'Encuentra a alguien con quien estés en desacuerdo en algo sin importancia y defended cada uno lo vuestro.'},
-{l:1,x:'Junta a tres personas que tengan algo en común y todavía no lo sepan.'},
-{l:1,x:'Pregúntale a alguien qué invento le cambiaría la vida.'},
-{l:1,x:'Averigua qué superpoder elegiría alguien y para qué tontería lo usaría.'},
-{l:1,x:'Consigue que alguien te cuente la historia de algo que lleva encima.'},
-{l:2,x:'Monta en un minuto un corrillo de cuatro personas que no hayan hablado juntas.'},
-{l:2,x:'Convence a dos personas para inventar entre los tres un saludo propio.'},
-{l:2,x:'Mete la frase «eso mismo me dijo mi abogado» en una conversación sin reírte.'},
-{l:2,x:'Consigue que alguien prometa enseñarte una foto de su mascota, su planta o su comida favorita.'}
+/* suave */
+{l:0,tipo:'buscar',tema:'nombre',x:'Encuentra a alguien cuyo nombre empiece por la misma letra que el tuyo. Si no hay nadie, por la siguiente.'},
+{l:0,tipo:'buscar',tema:'animal',x:'Encuentra a alguien que tenga o haya tenido una mascota y descubre cómo se llama.'},
+{l:0,tipo:'buscar',tema:'musica',x:'Encuentra a alguien que toque un instrumento, o que siempre haya querido tocarlo.'},
+{l:0,tipo:'buscar',tema:'origen',x:'Encuentra a alguien que haya vivido en otra ciudad y pregúntale qué es lo mejor de allí.'},
+{l:0,tipo:'buscar',tema:'elegir',x:'Encuentra a alguien que prefiera madrugar a trasnochar.'},
+{l:0,tipo:'buscar',tema:'musica',x:'Encuentra a alguien a quien le guste la misma música que a ti y pídele una recomendación.'},
+{l:0,tipo:'buscar',tema:'cumple',x:'Encuentra a alguien que haya nacido el mismo mes que tú, o lo más cerca posible.'},
+{l:0,tipo:'buscar',tema:'origen',x:'Encuentra a alguien que sepa decir «hola» en un idioma que tú no hablas y apréndelo.'},
+{l:0,tipo:'buscar',tema:'aficion',x:'Encuentra a alguien con una afición que tú nunca hayas probado y pregúntale cómo empezó.'},
+{l:0,tipo:'buscar',tema:'comida',x:'Encuentra a alguien a quien no le guste una comida que a casi todo el mundo le encanta.'},
+{l:0,tipo:'buscar',tema:'aficion',x:'Encuentra a alguien que comparta contigo una afición poco común.'},
+{l:0,tipo:'buscar',x:'Encuentra a alguien que tenga el mismo color favorito que tú, o casi.'},
+{l:0,tipo:'buscar',tema:'comida',x:'Encuentra a alguien que sepa cocinar un plato muy bien y pregúntale el truco.'},
+{l:0,tipo:'buscar',tema:'musica',x:'Encuentra a alguien que haya ido a un concierto este año y pregúntale cuál fue.'},
+{l:0,tipo:'buscar',tema:'comida',x:'Encuentra a alguien que le ponga a la pizza algo que tú no le pondrías nunca.'},
+{l:0,tipo:'buscar',x:'Encuentra a alguien que tenga plantas en casa y pregúntale si sobreviven.'},
+{l:0,tipo:'buscar',tema:'origen',x:'Encuentra a alguien que haya estado en un país al que tú quieras ir y pídele un consejo.'},
+{l:0,tipo:'buscar',tema:'aficion',x:'Encuentra a alguien que coleccione algo, o que lo hiciera en la infancia.'},
+{l:0,tipo:'buscar',tema:'elegir',x:'Encuentra a alguien que prefiera el invierno al verano y pregúntale por qué.'},
+{l:0,tipo:'buscar',x:'Encuentra a alguien que se haya apuntado a algo nuevo este año, aunque lo dejara a la semana.'},
+{l:0,tipo:'buscar',tema:'comida',x:'Encuentra a alguien que haya cambiado de idea sobre una comida que antes no soportaba.'},
+{l:0,tipo:'buscar',tema:'equipo',app:true,x:'Encuentra a alguien del otro equipo y descubrid algo que tengáis en común.'},
+{l:0,tipo:'buscar',tema:'equipo',app:true,x:'Encuentra a alguien de tu equipo con quien todavía no hayas hablado y dile tu nombre.'},
+{l:0,tipo:'buscar',app:true,x:'Encuentra a alguien que ya haya hecho su primera misión y pregúntale cuál le tocó.'},
+{l:0,tipo:'conversación',tema:'origen',x:'Pregúntale a alguien que no conozcas cuál ha sido su mejor viaje, aunque fuera al pueblo de al lado.'},
+{l:0,tipo:'conversación',x:'Descubre a qué le gusta dedicar su tiempo a alguien que no conozcas y cómo empezó.'},
+{l:0,tipo:'conversación',tema:'ciudad',x:'Pregúntale a alguien nuevo cuál es su sitio favorito de la ciudad.'},
+{l:0,tipo:'conversación',tema:'comida',x:'Pregúntale a alguien qué comida pediría si pudiera pedir cualquier cosa ahora mismo.'},
+{l:0,tipo:'conversación',x:'Pregúntale a alguien cuál es la última cosa que le hizo reír de verdad.'},
+{l:0,tipo:'conversación',x:'Pregúntale a alguien qué quería ser de mayor cuando tenía diez años.'},
+{l:0,tipo:'conversación',tema:'comida',x:'Pregúntale a alguien cuál es su bar o su cafetería de confianza y qué hay que pedir.'},
+{l:0,tipo:'conversación',tema:'pantalla',x:'Pregúntale a alguien qué serie o película vería otra vez desde cero.'},
+{l:0,tipo:'conversación',tema:'nombre',x:'Pregúntale a alguien si tiene algún apodo con historia, y cuéntale si tú tienes uno.'},
+{l:0,tipo:'conversación',tema:'futuro',x:'Pregúntale a alguien cuál es el mejor plan para un domingo de lluvia.'},
+{l:0,tipo:'conversación',tema:'musica',x:'Pregúntale a alguien qué canción le pone siempre de buen humor.'},
+{l:0,tipo:'conversación',tema:'aficion',x:'Pregúntale a alguien qué juego de mesa o de cartas se le da mejor.'},
+{l:0,tipo:'conversación',tema:'comida',x:'Pregúntale a alguien cuál es el mejor bocadillo del mundo y si está de acuerdo quien esté al lado.'},
+{l:0,tipo:'conversación',tema:'comida',x:'Pregúntale a alguien qué es lo mejor que ha comido estos días.'},
+{l:0,tipo:'conversación',tema:'futuro',x:'Descubre algo que alguien tenga ganas de hacer el año que viene.'},
+{l:0,tipo:'conversación',tema:'nombre',x:'Aprende dos nombres nuevos y vuelve a saludar a esas personas por su nombre.'},
+{l:0,tipo:'conversación',x:'Pregúntale a alguien qué le han recomendado hace poco y si hizo caso.'},
+{l:0,tipo:'equipo',x:'Presenta a dos personas que todavía no se conozcan.'},
+{l:0,tipo:'equipo',tema:'nombre',x:'Súmate a un grupo que esté charlando y preséntate. Quédate hasta aprender dos nombres.'},
+{l:0,tipo:'equipo',x:'Habla con dos personas a la vez y encontrad algo que os guste a los tres.'},
+{l:0,tipo:'deducción',tema:'cumple',x:'Intenta adivinar de qué mes es el cumpleaños de alguien. Tienes tres intentos.'},
+{l:0,tipo:'deducción',tema:'comida',x:'Adivina si alguien es de dulce o de salado antes de preguntárselo.'},
+{l:0,tipo:'deducción',tema:'elegir',x:'Apuesta con alguien a ver quién ha madrugado más hoy. Luego comprobadlo.'},
+{l:0,tipo:'deducción',tema:'musica',x:'Adivina qué tipo de música escucha alguien que acabas de conocer. Después pregúntaselo.'},
+{l:0,tipo:'votación',tema:'comida',x:'Pregunta a dos o tres personas: ¿tortilla con cebolla o sin cebolla? Diles quién va ganando.'},
+{l:0,tipo:'votación',tema:'elegir',x:'Pregunta a dos o tres personas: ¿ventana o pasillo? Averigua quién lo tiene más claro.'},
+{l:0,tipo:'votación',tema:'comida',x:'Pregunta a dos o tres personas cuál es el mejor dulce de Navidad. ¿Gana alguno?'},
+{l:0,tipo:'votación',tema:'musica',x:'Pregunta a dos o tres personas qué canción no puede faltar en una fiesta. ¿Coincide alguna?'},
+{l:0,tipo:'reto',tema:'gesto',x:'Saluda desde lejos a alguien que no conozcas. Si te devuelve el saludo, acércate y dile tu nombre.'},
+{l:0,tipo:'reto',x:'Brinda con alguien que no conozcas con lo que cada uno tenga en la mano, aunque sea agua o aire.'},
+/* media */
+{l:1,tipo:'equipo',x:'Presenta a alguien contando algo bueno que hayas descubierto de esa persona esta noche.'},
+{l:1,tipo:'conversación',tema:'futuro',x:'Pregúntale a alguien qué haría con un año entero libre.'},
+{l:1,tipo:'conversación',tema:'recomendar',x:'Pídele a alguien que te recomiende un libro, una serie y un sitio para comer.'},
+{l:1,tipo:'conversación',x:'Dile a alguien qué te ha gustado de hablar con esa persona esta noche.'},
+{l:1,tipo:'conversación',tema:'inventar',x:'Pregúntale a alguien qué invento le cambiaría la vida.'},
+{l:1,tipo:'conversación',x:'Averigua qué superpoder elegiría alguien y para qué tontería lo usaría.'},
+{l:1,tipo:'conversación',tema:'anecdota',x:'Consigue que alguien te cuente la historia de algo que lleva encima.'},
+{l:1,tipo:'conversación',tema:'anecdota',x:'Pregúntale a alguien cuál es la compra más absurda que ha hecho.'},
+{l:1,tipo:'conversación',tema:'aficion',x:'Pregúntale a alguien de qué tema podría hablar una hora sin preparárselo. Escucha el primer minuto.'},
+{l:1,tipo:'conversación',tema:'comida',x:'Pregúntale a alguien a qué personaje invitaría a esta fiesta y qué le daría de cenar.'},
+{l:1,tipo:'conversación',x:'Pregúntale a alguien qué norma pondría si mandara en el mundo un solo día.'},
+{l:1,tipo:'conversación',x:'Pregúntale a alguien cuál es el mejor consejo que le han dado, aunque no le hiciera caso.'},
+{l:1,tipo:'conversación',x:'Pregúntale a alguien qué cosa pequeña le alegra el día.'},
+{l:1,tipo:'conversación',x:'Pregúntale a alguien qué cosa todo el mundo ha visto menos esa persona. No intentes convencerla.'},
+{l:1,tipo:'conversación',x:'Vuelve con alguien con quien ya hayas hablado y pregúntale algo sobre lo que te contó.'},
+{l:1,tipo:'conversación',x:'Pregúntale a alguien en qué época viviría una semana y qué echaría de menos.'},
+{l:1,tipo:'buscar',x:'Encuentra a alguien con quien no estés de acuerdo en algo sin importancia y defended cada uno lo vuestro.'},
+{l:1,tipo:'buscar',tema:'aficion',x:'Encuentra a alguien que tenga un talento inútil y pídele los detalles.'},
+{l:1,tipo:'buscar',tema:'anecdota',x:'Encuentra a alguien que se haya equivocado alguna vez de tren, de autobús o de fiesta.'},
+{l:1,tipo:'buscar',x:'Encuentra a alguien que haya coincidido con una persona famosa y descubre cómo fue.'},
+{l:1,tipo:'buscar',tema:'comida',x:'Encuentra a alguien que crea que sabe hacer la mejor tortilla y pregúntale su secreto.'},
+{l:1,tipo:'buscar',tema:'aprender',x:'Encuentra a alguien que haya aprendido algo por internet y pregúntale si funciona.'},
+{l:1,tipo:'buscar',tema:'equipo',app:true,x:'Encuentra a alguien del otro equipo y acordad algo en lo que vuestros dos equipos ganarían juntos.'},
+{l:1,tipo:'equipo',x:'Junta a tres personas que tengan algo en común y todavía no lo sepan.'},
+{l:1,tipo:'equipo',tema:'inventar',x:'Busca a dos personas y poned entre los tres un nombre a esta fiesta.'},
+{l:1,tipo:'equipo',tema:'inventar',x:'Busca a dos personas y acordad los tres mejores inventos de la historia. La siesta cuenta.'},
+{l:1,tipo:'equipo',x:'Presenta a dos personas que creas que se van a caer bien y diles por qué.'},
+{l:1,tipo:'deducción',tema:'animal',x:'Averigua si alguien es de perros o de gatos sin decir «perro» ni «gato».'},
+{l:1,tipo:'deducción',tema:'comida',x:'Averigua el plato favorito de alguien haciéndole solo preguntas de sí o no.'},
+{l:1,tipo:'deducción',tema:'adivinar',x:'Cuéntale a alguien dos cosas ciertas y una inventada sobre ti. ¿Pilla la inventada?'},
+{l:1,tipo:'deducción',tema:'animal',x:'Pídele a alguien que piense un animal. Adivínalo con diez preguntas de sí o no.'},
+{l:1,tipo:'deducción',tema:'pantalla',x:'Pídele a alguien que te cuente fatal el argumento de una película. Adivina cuál es.'},
+{l:1,tipo:'deducción',tema:'musica',x:'Averigua cuál fue el primer concierto de alguien sin preguntárselo directamente.'},
+{l:1,tipo:'votación',tema:'elegir',x:'Pregunta a tres personas: ¿volar o ser invisible? Cuéntale el resultado a una cuarta.'},
+{l:1,tipo:'votación',tema:'comida',x:'Pregunta a cuatro personas si un perrito caliente es un bocadillo. Busca una mayoría.'},
+{l:1,tipo:'votación',tema:'animal',x:'Pregunta a tres personas qué animal montaría mejor una fiesta. Elige al ganador.'},
+{l:1,tipo:'reto',tema:'aprender',x:'Consigue que alguien te enseñe a hacer algo pequeño: un truco, un gesto o una palabra nueva.'},
+{l:1,tipo:'reto',tema:'broma',x:'Mete la palabra «croqueta» en una conversación sin que a nadie le extrañe.'},
+{l:1,tipo:'reto',tema:'broma',x:'Mete la palabra «submarino» en una conversación con toda naturalidad.'},
+{l:1,tipo:'reto',tema:'baile',x:'Consigue que alguien te enseñe su paso de baile más sencillo y hacedlo a la vez.'},
+/* media con más ritmo */
+{l:2,tipo:'equipo',x:'Monta en un minuto un corrillo de cuatro personas que no hayan hablado juntas.'},
+{l:2,tipo:'equipo',tema:'gesto',x:'Convence a dos personas para inventar entre los tres un saludo propio, sin necesidad de tocaros.'},
+{l:2,tipo:'equipo',x:'Reúne a cuatro personas y encontrad algo que nadie más de la fiesta tenga en común.'},
+{l:2,tipo:'equipo',tema:'futuro',x:'Busca a tres personas y montad el plan perfecto para el día de Reyes.'},
+{l:2,tipo:'equipo',tema:'musica',x:'Junta a gente de tres grupos distintos y poneos de acuerdo en la mejor canción de la noche.'},
+{l:2,tipo:'equipo',tema:'equipo',app:true,x:'Reúne a dos personas de cada equipo y conseguid un acuerdo: ¿cuál es la mejor merienda?'},
+{l:2,tipo:'reto',tema:'broma',x:'Mete la frase «eso mismo me dijo mi abogado» en una conversación sin reírte.'},
+{l:2,tipo:'reto',tema:'broma',x:'Habla un minuto con alguien como si fuerais viejos compañeros de un viaje al espacio.'},
+{l:2,tipo:'reto',tema:'gesto',x:'Consigue que tres personas hagan a la vez el mismo gesto, contigo dentro.'},
+{l:2,tipo:'reto',tema:'broma',x:'Cuenta con alguien hasta diez, un número cada uno, con el tono más dramático que podáis.'},
+{l:2,tipo:'reto',tema:'broma',x:'Busca a alguien y haced a la vez de estatua durante diez segundos.'},
+{l:2,tipo:'reto',tema:'broma',x:'Mete «como decimos en mi pueblo» y un refrán inventado en una conversación.'},
+{l:2,tipo:'conversación',tema:'charla',x:'Pregúntale a alguien qué título tendría la película de su año.'},
+{l:2,tipo:'conversación',x:'Pregúntale a alguien cuál ha sido hasta ahora el mejor momento de la noche.'},
+{l:2,tipo:'conversación',tema:'comida',x:'Consigue que alguien te cuente cómo es su mascota, su planta o su plato favorito como si fuera una celebridad.'},
+{l:2,tipo:'conversación',x:'Dale las gracias a alguien por algo que haya hecho esta noche, por pequeño que sea.'},
+{l:2,tipo:'deducción',tema:'comida',x:'Pregunta a alguien tres cosas y adivina con ellas qué desayuna.'},
+{l:2,tipo:'deducción',tema:'musica',x:'Dile a alguien una sola palabra para describir una canción famosa. ¿Cuántas necesita para acertarla?'},
+{l:2,tipo:'votación',x:'Pregunta a cinco personas qué es más útil: una cuchara gigante o un paraguas diminuto.'},
+{l:2,tipo:'votación',tema:'musica',x:'Pregunta a cuatro personas cuál es la mejor canción que ha sonado hoy. Anuncia el resultado a otra.'},
+/* FUERTE: solo si alguien la pide, el juego nunca la reparte */
+{l:3,tipo:'conversación',x:'Pregúntale a alguien qué ha hecho este año que le haga sentir bien. Escucha sin interrumpir.'},
+{l:3,tipo:'conversación',tema:'aprender',x:'Pregúntale a alguien quién le ha enseñado algo importante y qué fue.'},
+{l:3,tipo:'conversación',x:'Pregúntale a alguien por algo que le daba respeto hacer y al final hizo.'},
+{l:3,tipo:'conversación',x:'Pregúntale a alguien sobre qué ha cambiado de opinión con los años.'},
+{l:3,tipo:'conversación',tema:'aficion',x:'Pregúntale a alguien qué le gustaría que la gente supiera de su afición o de su trabajo.'},
+{l:3,tipo:'conversación',x:'Dile a alguien que acabas de conocer una cualidad que te haya llamado la atención de su forma de ser.'},
+{l:3,tipo:'reto',tema:'musica',x:'Busca a alguien que también quiera y cantad juntos el estribillo de una canción.'},
+{l:3,tipo:'reto',tema:'baile',x:'Busca a alguien que también quiera y sacad a bailar a un grupo entero.'},
+{l:3,tipo:'reto',x:'Improvisa con otra persona un anuncio de treinta segundos de algo que tengáis cerca.'},
+{l:3,tipo:'equipo',x:'Reúne a seis personas dispuestas y organizad una ola que cruce la sala.'},
+{l:3,tipo:'equipo',x:'Propón un brindis corto con las personas que tengas cerca, cada uno con lo que quiera.'},
+{l:3,tipo:'deducción',tema:'conexion',x:'Cuenta con otra persona cómo os conocisteis de verdad y una versión inventada. Que un tercero adivine.'}
 ];
 /* RETOS. k: grupo (3 a 5) · duelo (2 o 3) · equipo (gente del mismo color) */
 var RETOS=[
-/* conocerse */
-{id:'g1',k:'grupo',l:0,t:'Tres en común',x:'Decid vuestros nombres y encontrad tres cosas que tengáis todos en común. Lo obvio no vale.'},
-{id:'g2',k:'grupo',l:0,t:'De más lejos a más cerca',x:'Poneos en orden según lo lejos que nació cada uno. Por el camino, aprended los nombres.'},
-{id:'g3',k:'grupo',l:0,t:'¿Quién te ha traído?',x:'Contad cómo habéis acabado en esta fiesta y a quién conocéis. Buscad la conexión más curiosa.'},
-{id:'g4',k:'grupo',l:0,t:'El calendario',x:'Colocaos por orden de cumpleaños, de enero a diciembre. ¿Quiénes están más cerca?'},
-{id:'g5',k:'grupo',l:0,t:'La canción del grupo',x:'Encontrad una canción que os guste a todos. No vale rendirse a la primera.'},
-{id:'g6',k:'grupo',l:0,t:'El origen del nombre',x:'Cada uno dice su nombre y si sabe por qué se lo pusieron. Después intentad repetir todos los nombres.'},
-{id:'g7',k:'grupo',l:0,t:'El menú perfecto',x:'Acordad un menú con primero, segundo y postre que os guste a todos.'},
-{id:'g8',k:'grupo',l:0,t:'El viaje',x:'Encontrad un lugar en el que ninguno haya estado y al que todos querríais ir.'},
-{id:'g9',k:'grupo',l:0,t:'Esto o aquello',x:'¿Playa o montaña? ¿Dulce o salado? ¿Libro o serie? Seguid hasta encontrar tres respuestas iguales.'},
-{id:'g10',k:'grupo',l:0,t:'La rareza compartida',x:'Encontrad una manía o costumbre pequeña que compartáis al menos dos de vosotros.'},
-/* jugar */
-{id:'g11',k:'grupo',l:1,t:'La gran mentira',x:'Inventad cómo os conocisteis. Tiene que salir un país, un animal y un paraguas.'},
-{id:'g12',k:'grupo',l:1,t:'La isla desierta',x:'Os lleváis solo tres objetos para todos. Tenéis que poneros de acuerdo.'},
-{id:'g13',k:'grupo',l:1,t:'Dos verdades y un invento',x:'Cada uno cuenta tres cosas ligeras sobre sí mismo: dos son ciertas y una no. El resto adivina.'},
-{id:'g14',k:'grupo',l:1,t:'El negocio absurdo',x:'Inventad entre todos una empresa inútil: nombre, producto y eslogan.'},
-{id:'g15',k:'grupo',l:1,t:'La historia encadenada',x:'Contad una historia diciendo una frase cada uno. Empieza así: «La puerta del sótano no abría…».'},
-{id:'g16',k:'grupo',l:1,t:'El planazo',x:'Organizad un plan para un domingo con diez euros por cabeza. Tiene que apeteceros a todos.'},
-{id:'g17',k:'grupo',l:1,t:'Expertos en nada',x:'Buscad algo de lo que cada uno sepa mucho, aunque sea una tontería. Explicadlo en veinte segundos.'},
-{id:'g18',k:'grupo',l:2,t:'Tráiler de película',x:'Preparad entre todos el tráiler de una película sobre esta fiesta, con efectos de sonido.'},
-{id:'g19',k:'grupo',l:2,t:'La orquesta',x:'Cada uno hace un sonido distinto. Juntadlos hasta que parezca una canción.'},
-{id:'g20',k:'grupo',l:2,t:'El club secreto',x:'Fundad un club: nombre, saludo y una norma absurda. Usad el saludo cada vez que os crucéis.'},
-{id:'g21',k:'grupo',l:2,t:'La foto imposible',x:'Recread juntos la portada de un disco. La foto es opcional, la pose no.'},
-/* mano a mano */
-{id:'d1',k:'duelo',l:1,t:'Coincidencias a contrarreloj',x:'Tenéis dos minutos. ¿Cuántas cosas en común encontráis? Intentad llegar a siete.'},
-{id:'d2',k:'duelo',l:1,t:'Prohibido decir sí ni no',x:'Haceos preguntas sin parar. Si se escapa un «sí» o un «no», cambia el turno.'},
-{id:'d3',k:'duelo',l:1,t:'Adivina, adivina',x:'Sin preguntar: ¿a qué crees que se dedica? ¿Mar o montaña? Luego comprobad cuánto habéis acertado.'},
-{id:'d4',k:'duelo',l:1,t:'Piedra, papel, pregunta',x:'Jugad a piedra, papel o tijera. Quien gane hace una pregunta fácil. Cinco rondas.'},
-{id:'d5',k:'duelo',l:1,t:'Recomendación cruzada',x:'Recomendaos una serie, una canción y un sitio para comer. Quedaos con una de las tres.'},
-{id:'d6',k:'duelo',l:1,t:'Mentes conectadas',x:'Contad hasta tres y decid una palabra a la vez. Repetid buscando el punto medio hasta decir la misma.'},
-{id:'d7',k:'duelo',l:1,t:'El debate más tonto',x:'¿Tortilla con o sin cebolla? Que cada uno defienda lo contrario de lo que piensa.'},
-{id:'d8',k:'duelo',l:2,t:'La excusa perfecta',x:'Inventad por turnos excusas para no ir a trabajar el lunes. Elegid juntos la mejor.'},
-{id:'d9',k:'duelo',l:2,t:'Cara de póker',x:'Decid por turnos frases absurdas sin reíros. Si os reís los dos, prueba superada.'},
-{id:'d10',k:'duelo',l:2,t:'El espejo',x:'Uno se mueve despacio y el otro lo imita como un espejo. Cambiad cuando queráis.'},
-{id:'d11',k:'duelo',l:2,t:'Contad hasta veinte',x:'Contad entre los dos hasta veinte sin acordar turnos. Si habláis a la vez, volvéis a empezar.'},
-/* por equipos */
-{id:'e1',k:'equipo',l:1,t:'El grito del equipo',x:'Inventad un lema corto para vuestro color. Probadlo juntos, al volumen que queráis.'},
-{id:'e2',k:'equipo',l:1,t:'Caza de objetos',x:'Encontrad entre todos algo redondo, algo que brille, algo con letras y algo de vuestro color.'},
-{id:'e3',k:'equipo',l:1,t:'El abecedario',x:'Nombrad entre todos una comida con cada letra, de la A a la M. Sin móviles.'},
-{id:'e4',k:'equipo',l:1,t:'La torre',x:'Construid la torre más alta que podáis con lo que tengáis a mano. Tiene que aguantar diez segundos.'},
-{id:'e5',k:'equipo',l:1,t:'El récord',x:'Sumad los países o ciudades que habéis visitado entre todos. ¿Pasáis de veinte?'},
-{id:'e6',k:'equipo',l:2,t:'Letra humana',x:'Formad entre todos la primera letra de vuestro color. Que se lea desde lejos.'},
-{id:'e7',k:'equipo',l:2,t:'La máquina',x:'Convertíos en una máquina: cada uno hace una pieza con su movimiento y su sonido, todos a la vez.'},
-{id:'e8',k:'equipo',l:2,t:'La ola',x:'Haced la ola tres veces seguidas y conseguid que alguien de fuera se sume.'},
-{id:'e9',k:'equipo',l:2,t:'Silencio total',x:'Sin hablar, ordenaos por mes de cumpleaños y luego por la inicial del nombre. Al acabar, comprobadlo.'}
+/* suave */
+{id:'g1',k:'grupo',l:0,tipo:'conversación',tema:'comun',t:'Tres en común',x:'Decid vuestros nombres y encontrad tres cosas que tengáis todos en común. Lo obvio no vale.'},
+{id:'g2',k:'grupo',l:0,tipo:'conversación',tema:'origen',t:'De más lejos a más cerca',x:'Poneos en orden según desde dónde ha venido hoy cada uno. Por el camino, aprended los nombres.'},
+{id:'g3',k:'grupo',l:0,tipo:'conversación',tema:'conexion',t:'¿Quién te ha traído?',x:'Contad cómo habéis acabado en esta fiesta y a quién conocéis. Buscad la conexión más curiosa.'},
+{id:'g4',k:'grupo',l:0,tipo:'equipo',tema:'cumple',t:'El calendario',x:'Colocaos por orden de cumpleaños, de enero a diciembre. ¿Quiénes están más cerca?'},
+{id:'g5',k:'grupo',l:0,tipo:'equipo',tema:'musica',t:'La canción del grupo',x:'Encontrad una canción que os guste a todos. No vale rendirse a la primera.'},
+{id:'g6',k:'grupo',l:0,tipo:'conversación',tema:'nombre',t:'El origen del nombre',x:'Cada uno dice su nombre y si sabe por qué se lo pusieron. Después intentad repetir todos los nombres.'},
+{id:'g7',k:'grupo',l:0,tipo:'equipo',tema:'comida',t:'El menú perfecto',x:'Acordad un menú con primero, segundo y postre que os guste a todos.'},
+{id:'g8',k:'grupo',l:0,tipo:'equipo',tema:'origen',t:'El viaje',x:'Encontrad un lugar en el que ninguno haya estado y al que todos querríais ir.'},
+{id:'g9',k:'grupo',l:0,tipo:'votación',tema:'elegir',t:'Esto o aquello',x:'¿Playa o montaña? ¿Dulce o salado? ¿Libro o serie? Seguid hasta encontrar tres respuestas iguales.'},
+{id:'g10',k:'grupo',l:0,tipo:'conversación',tema:'comun',t:'La rareza compartida',x:'Encontrad una manía o costumbre pequeña que compartáis al menos dos de vosotros.'},
+{id:'g22',k:'grupo',l:0,tipo:'votación',tema:'elegir',t:'Dedos a la vez',x:'A la de tres, mostrad con los dedos del 0 al 5 cuánto os gusta madrugar. Seguid con otros tres temas.'},
+{id:'g23',k:'grupo',l:0,tipo:'votación',tema:'elegir',t:'Polos opuestos',x:'¿Ducha o baño? ¿Mensaje o llamada? ¿Campo o ciudad? Contestad todos a la vez y buscad en cuál coincidís.'},
+{id:'g24',k:'grupo',l:0,tipo:'conversación',tema:'origen',t:'El mapa del grupo',x:'Decid cada uno un lugar que os guste mucho. Montad con todos ellos un viaje que tenga sentido.'},
+{id:'g25',k:'grupo',l:0,tipo:'equipo',tema:'comida',t:'La merienda',x:'Cada uno aporta un ingrediente que le encante. Inventad un bocadillo que lleve todos y ponedle nombre.'},
+{id:'g26',k:'grupo',l:0,tipo:'conversación',tema:'charla',t:'Una buena y corta',x:'Contad cada uno algo bueno de esta semana. Quien escucha hace una pregunta más.'},
+{id:'g27',k:'grupo',l:0,tipo:'deducción',tema:'comida',t:'¿De quién es?',x:'Pensad cada uno vuestra comida favorita. Antes de decirla, los demás tienen un intento para adivinarla.'},
+{id:'g28',k:'grupo',l:0,tipo:'equipo',tema:'nombre',t:'Sumamos',x:'¿Cuántas letras suman vuestros nombres? ¿Y cuántas ciudades habéis pisado entre todos?'},
+{id:'g29',k:'grupo',l:0,tipo:'equipo',tema:'nombre',t:'La letra común',x:'Encontrad una letra que esté en todos vuestros nombres. Si no la hay, mezcladlos en un nombre de grupo.'},
+{id:'g30',k:'grupo',l:0,tipo:'conversación',tema:'recomendar',t:'Tres recomendaciones',x:'Recomendad cada uno una cosa: algo para ver, para escuchar o para comer. Elegid cuál probaréis todos.'},
+{id:'g31',k:'grupo',l:0,tipo:'conversación',tema:'inventar',t:'El primer trabajo soñado',x:'¿Qué queríais ser de mayores? Inventad una empresa en la que cupieran todos esos oficios.'},
+{id:'g32',k:'grupo',l:0,tipo:'votación',tema:'comida',t:'El dulce definitivo',x:'Turrón, polvorón, mazapán o roscón. Tenéis que quedaros solo con uno, y entre todos.'},
+{id:'g33',k:'grupo',l:0,tipo:'equipo',t:'Ni uno solo',x:'Encontrad tres cosas que ninguno de vosotros haya hecho nunca. Cuanto más normales, mejor.'},
+{id:'g34',k:'grupo',l:0,tipo:'reto',tema:'gesto',t:'Saludo de grupo',x:'Inventad un saludo sencillo a distancia. Haced una ronda diciendo el nombre de la persona a la que saludáis.'},
+{id:'g35',k:'grupo',l:0,tipo:'conversación',tema:'musica',t:'La banda sonora',x:'¿Qué canción pondríais para cocinar, para viajar y para limpiar? Montad la lista del grupo.'},
+/* media */
+{id:'g11',k:'grupo',l:1,tipo:'equipo',tema:'inventar',t:'La gran mentira',x:'Inventad cómo os conocisteis. Tiene que salir un país, un animal y un paraguas.'},
+{id:'g12',k:'grupo',l:1,tipo:'equipo',t:'La isla desierta',x:'Os lleváis solo tres objetos para todos. Tenéis que poneros de acuerdo.'},
+{id:'g13',k:'grupo',l:1,tipo:'deducción',tema:'inventar',t:'Dos verdades y un invento',x:'Cada uno cuenta tres cosas ligeras sobre sí mismo: dos son ciertas y una no. El resto adivina.'},
+{id:'g14',k:'grupo',l:1,tipo:'equipo',tema:'inventar',t:'El negocio absurdo',x:'Inventad entre todos una empresa inútil: nombre, producto y eslogan.'},
+{id:'g15',k:'grupo',l:1,tipo:'equipo',tema:'inventar',t:'La historia encadenada',x:'Contad una historia diciendo una frase cada uno. Empieza así: «La puerta del sótano no abría…».'},
+{id:'g16',k:'grupo',l:1,tipo:'equipo',tema:'futuro',t:'El planazo',x:'Organizad un plan para un domingo con diez euros por cabeza. Tiene que apeteceros a todos.'},
+{id:'g17',k:'grupo',l:1,tipo:'conversación',tema:'aficion',t:'Expertos en nada',x:'Buscad algo de lo que cada uno sepa mucho, aunque sea una tontería. Explicadlo en veinte segundos.'},
+{id:'g36',k:'grupo',l:1,tipo:'deducción',tema:'mente',t:'Orden sin pistas',x:'Pensad cada uno un número del 1 al 100. Sin decirlo ni hacer señas, soltadlos en orden de menor a mayor.'},
+{id:'g37',k:'grupo',l:1,tipo:'deducción',tema:'mente',t:'Palabra única',x:'Elegid un tema. A la de tres, cada uno dice una palabra relacionada. Las repetidas no valen. ¿Cuántas salvamos?'},
+{id:'g38',k:'grupo',l:1,tipo:'deducción',tema:'adivinar',t:'¿Dónde estamos?',x:'Quien quiera adivina. Los demás eligen un lugar en voz baja y contestan sus preguntas como si estuvieran allí.'},
+{id:'g39',k:'grupo',l:1,tipo:'deducción',tema:'pantalla',t:'Películas mal contadas',x:'Contad por turnos el argumento de una película famosa de la peor manera posible. El resto adivina.'},
+{id:'g40',k:'grupo',l:1,tipo:'deducción',tema:'adivinar',t:'Una pista que une',x:'Alguien elige dos objetos que vea y dice una sola palabra que los una. El resto adivina cuáles son.'},
+{id:'g41',k:'grupo',l:1,tipo:'deducción',tema:'mente',t:'Del 1 al 10',x:'Alguien piensa un número del 1 al 10 y nombra una comida así de rica. El resto debate y adivina el número.'},
+{id:'g42',k:'grupo',l:1,tipo:'deducción',tema:'adivinar',t:'El animal secreto',x:'Entre todos menos uno, elegid un animal. Quien falta pregunta y el grupo contesta solo sí o no. Id cambiando.'},
+{id:'g43',k:'grupo',l:1,tipo:'votación',tema:'comida',t:'Tribunal de tonterías',x:'¿El cereal con leche es una sopa? Debatid un minuto y votad. Después proponed otro caso.'},
+{id:'g44',k:'grupo',l:1,tipo:'votación',tema:'comida',t:'Salvamos una',x:'Pizza, tortilla, croquetas y paella. Solo puede quedar una en el mundo. Debatid y votad a la de tres.'},
+{id:'g45',k:'grupo',l:1,tipo:'equipo',tema:'inventar',t:'El superhéroe a medias',x:'Cada uno aporta un poder inútil. Juntadlos en un solo personaje, con nombre y archienemigo.'},
+{id:'g46',k:'grupo',l:1,tipo:'equipo',t:'La cápsula del tiempo',x:'Elegid tres cosas de esta noche para que alguien las encuentre dentro de cien años.'},
+{id:'g47',k:'grupo',l:1,tipo:'equipo',tema:'inventar',t:'Sí, y además',x:'Planead una excursión absurda. Cada frase empieza por «sí, y además…». Dos vueltas completas.'},
+{id:'g48',k:'grupo',l:1,tipo:'conversación',t:'Defensa imposible',x:'Elegid algo que a nadie le guste, como los lunes. Encontrad entre todos cinco cosas buenas.'},
+{id:'g49',k:'grupo',l:1,tipo:'reto',t:'Uno, dos, tres',x:'Contad del uno al tres por turnos sin parar. Cuando salga bien, cambiad el dos por un chasquido.'},
+{id:'g50',k:'grupo',l:1,tipo:'reto',tema:'gesto',t:'El gesto viajero',x:'Alguien hace un gesto. El siguiente lo repite y añade otro. ¿A cuántos llegáis entre todos?'},
+{id:'g51',k:'grupo',l:1,tipo:'conversación',tema:'aprender',t:'Quién lo diría',x:'Contad cada uno un dato sorprendente que sepáis de cualquier tema. Quedaos con el mejor para presumir mañana.'},
+/* media con más ritmo */
+{id:'g18',k:'grupo',l:2,tipo:'equipo',tema:'actuar',t:'Tráiler de película',x:'Preparad entre todos el tráiler de una película sobre esta fiesta, con efectos de sonido.'},
+{id:'g19',k:'grupo',l:2,tipo:'reto',tema:'musica',t:'La orquesta',x:'Cada uno hace un sonido distinto. Juntadlos hasta que parezca una canción.'},
+{id:'g20',k:'grupo',l:2,tipo:'equipo',tema:'inventar',t:'El club secreto',x:'Fundad un club: nombre, saludo y una norma absurda. Usad el saludo cada vez que os crucéis.'},
+{id:'g21',k:'grupo',l:2,tipo:'reto',tema:'cuerpo',t:'La foto imposible',x:'Recread juntos la portada de un disco y aguantad tres segundos. No hace falta foto.'},
+{id:'g52',k:'grupo',l:2,tipo:'equipo',tema:'actuar',t:'Noticia de última hora',x:'Contad esta fiesta como un telediario: titulares, tiempo y deportes. Repartíos las secciones.'},
+{id:'g53',k:'grupo',l:2,tipo:'reto',tema:'mente',t:'Aplauso perfecto',x:'Conseguid dar una sola palmada todos a la vez, sin contar y sin avisar. Tres seguidas y sois leyenda.'},
+{id:'g54',k:'grupo',l:2,tipo:'equipo',tema:'actuar',t:'El invento del siglo',x:'Coged el objeto más normal que veáis e inventadle tres usos nuevos. Vendédselo a quien pase.'},
+{id:'g55',k:'grupo',l:2,tipo:'deducción',tema:'musica',t:'Adivina la canción',x:'Tararead entre todos una canción, todos a la vez. Que la acierte alguien que pase cerca.'},
+{id:'g56',k:'grupo',l:2,tipo:'reto',tema:'cuerpo',t:'Cámara lenta',x:'Haced juntos la llegada a meta de una carrera, a cámara muy lenta. Ganáis todos a la vez.'},
+{id:'g57',k:'grupo',l:2,tipo:'votación',tema:'inventar',t:'Los premios de la noche',x:'Inventad tres premios amables para cosas de la fiesta: mejor canción, mejor tentempié y mejor momento.'},
+{id:'g58',k:'grupo',l:2,tipo:'equipo',tema:'pantalla',t:'Final alternativo',x:'Coged una película que conozcáis todos y cambiadle el final. Tiene que salir una croqueta.'},
+/* FUERTE: solo si alguien la pide, el juego nunca la reparte */
+{id:'g59',k:'grupo',l:3,tipo:'equipo',tema:'musica',t:'Musical exprés',x:'Convertid lo que habéis hecho hoy en el estribillo de un musical. Lo cantáis todos a la vez.'},
+{id:'g60',k:'grupo',l:3,tipo:'conversación',tema:'aprender',t:'Lo que me llevo',x:'Contad cada uno algo que hayáis aprendido este año. Los demás solo escuchan y preguntan.'},
+{id:'g61',k:'grupo',l:3,tipo:'reto',tema:'baile',t:'Coreografía de cuatro pasos',x:'Cada uno pone un paso sencillo. Juntadlos y bailadlos dos veces seguidas, todos a la vez.'},
+/* media */
+{id:'d1',k:'duelo',l:1,tipo:'conversación',tema:'comun',t:'Coincidencias a contrarreloj',x:'Tenéis dos minutos. ¿Cuántas cosas en común encontráis? Intentad llegar a siete.'},
+{id:'d2',k:'duelo',l:1,tipo:'reto',t:'Prohibido decir sí ni no',x:'Haceos preguntas sin parar. Si se escapa un «sí» o un «no», cambia el turno.'},
+{id:'d3',k:'duelo',l:1,tipo:'deducción',tema:'elegir',t:'Adivina, adivina',x:'Antes de preguntar: ¿es de mar o de montaña? ¿De madrugar o de trasnochar? Comprobad cuánto habéis acertado.'},
+{id:'d4',k:'duelo',l:1,tipo:'reto',t:'Piedra, papel, pregunta',x:'Jugad a piedra, papel o tijera. Quien gane hace una pregunta fácil. Cinco rondas.'},
+{id:'d5',k:'duelo',l:1,tipo:'conversación',tema:'recomendar',t:'Recomendación cruzada',x:'Recomendaos una serie, una canción y un sitio para comer. Quedaos con una de las tres.'},
+{id:'d6',k:'duelo',l:1,tipo:'deducción',tema:'mente',t:'Mentes conectadas',x:'Contad hasta tres y decid una palabra a la vez. Repetid buscando el punto medio hasta decir la misma.'},
+{id:'d7',k:'duelo',l:1,tipo:'conversación',tema:'comida',t:'El debate más tonto',x:'¿Tortilla con o sin cebolla? Que cada uno defienda lo contrario de lo que piensa.'},
+{id:'d12',k:'duelo',l:1,tipo:'deducción',tema:'adivinar',t:'Tres intentos',x:'Cada uno piensa una comida, un animal y un color. ¿Cuántos se aciertan a la primera?'},
+{id:'d13',k:'duelo',l:1,tipo:'votación',tema:'elegir',t:'A la de tres',x:'Decid a la vez vuestra respuesta: ¿mejor estación?, ¿mejor fruta?, ¿mejor día? Buscad tres coincidencias.'},
+{id:'d14',k:'duelo',l:1,tipo:'conversación',tema:'charla',t:'Pregunta y repregunta',x:'Haced una pregunta y luego otra sobre la respuesta. Tres seguidas sin cambiar de tema. Después, al revés.'},
+{id:'d15',k:'duelo',l:1,tipo:'conversación',tema:'comida',t:'Más raro todavía',x:'Contad por turnos la comida más rara que habéis probado. Ganáis si alguna os sorprende.'},
+{id:'d16',k:'duelo',l:1,tipo:'deducción',tema:'adivinar',t:'Del 0 al 10',x:'Decid cuánto creéis que le gusta a la otra persona el picante, el frío y bailar. ¿Os habéis acercado?'},
+{id:'d17',k:'duelo',l:1,tipo:'equipo',tema:'comida',t:'El mejor sándwich',x:'Diseñad un sándwich turnándoos: un ingrediente cada uno. Parad cuando ya dé miedo.'},
+{id:'d18',k:'duelo',l:1,tipo:'equipo',tema:'inventar',t:'Palabra a palabra',x:'Contad una historia diciendo una sola palabra cada vez. Tiene que acabar en «y nadie volvió a hablar del pato».'},
+{id:'d19',k:'duelo',l:1,tipo:'conversación',tema:'aprender',t:'El intercambio',x:'Enseñaos una cosa que sepáis: una palabra en otro idioma, un truco de cocina o un dato inútil.'},
+{id:'d20',k:'duelo',l:1,tipo:'deducción',tema:'adivinar',t:'Veinte preguntas',x:'Alguien piensa un personaje conocido y contesta solo sí o no. Después cambiad.'},
+{id:'d21',k:'duelo',l:1,tipo:'reto',t:'Sin repetir',x:'Decid por turnos cosas que se pueden encontrar en un sótano. Sin repetir ninguna. ¿Llegáis a veinte?'},
+{id:'d22',k:'duelo',l:1,tipo:'conversación',tema:'comun',t:'Viejos amigos',x:'Buscad un recuerdo parecido que tengáis todos: un verano, un juego o una serie de la infancia.'},
+{id:'d23',k:'duelo',l:1,tipo:'votación',tema:'elegir',t:'¿Qué prefieres?',x:'¿Hablar con los animales o saber todos los idiomas? Elegid a la vez y defendedlo. Inventad dos más.'},
+{id:'d24',k:'duelo',l:1,tipo:'equipo',tema:'futuro',t:'El plan de rescate',x:'Se acaba el hielo de la fiesta. Trazad un plan heroico para salvar la noche en un minuto.'},
+/* media con más ritmo */
+{id:'d8',k:'duelo',l:2,tipo:'equipo',tema:'inventar',t:'La excusa perfecta',x:'Inventad por turnos excusas para no ir a trabajar el lunes. Elegid juntos la mejor.'},
+{id:'d9',k:'duelo',l:2,tipo:'reto',tema:'inventar',t:'Cara de póker',x:'Decid por turnos frases absurdas sin reíros. Si os reís los dos, prueba superada.'},
+{id:'d10',k:'duelo',l:2,tipo:'reto',tema:'cuerpo',t:'El espejo',x:'Uno se mueve despacio y el otro lo imita como un espejo. Cambiad cuando queráis.'},
+{id:'d11',k:'duelo',l:2,tipo:'deducción',tema:'mente',t:'Contad hasta veinte',x:'Contad entre los dos hasta veinte sin acordar turnos. Si habláis a la vez, volvéis a empezar.'},
+{id:'d25',k:'duelo',l:2,tipo:'reto',tema:'musica',t:'Sigue el ritmo',x:'Alguien marca un ritmo con palmas y el resto lo repite. Complicadlo poco a poco hasta fallar.'},
+{id:'d26',k:'duelo',l:2,tipo:'equipo',tema:'actuar',t:'Locutores',x:'Comentad lo que pasa en la sala como un partido, sin decir nombres y con cariño.'},
+{id:'d27',k:'duelo',l:2,tipo:'equipo',tema:'actuar',t:'Vendedores natos',x:'Elegid un objeto que tengáis cerca y vendedlo como si costara un millón. Turnaos las frases.'},
+{id:'d28',k:'duelo',l:2,tipo:'deducción',tema:'adivinar',t:'Mímica en equipo',x:'Pensad una profesión y representadla a la vez. Que la adivine alguien que pase cerca.'},
+{id:'d29',k:'duelo',l:2,tipo:'conversación',tema:'charla',t:'El tráiler del año',x:'Contaos vuestro año en tres palabras. Podéis hacer una pregunta sobre cada una.'},
+/* FUERTE: solo si alguien la pide, el juego nunca la reparte */
+{id:'d30',k:'duelo',l:3,tipo:'conversación',t:'Tres preguntas buenas',x:'Algo que os ilusione, algo que os haya costado y algo que recomendaríais. Contad solo lo que os apetezca.'},
+{id:'d31',k:'duelo',l:3,tipo:'reto',tema:'musica',t:'Dueto',x:'Elegid una canción que os sepáis y cantad juntos el estribillo, bajito o a pleno pulmón.'},
+/* media */
+{id:'e1',k:'equipo',l:1,tipo:'equipo',tema:'inventar',app:true,t:'El grito del equipo',x:'Inventad un lema corto para vuestro color. Probadlo juntos, al volumen que queráis.'},
+{id:'e2',k:'equipo',l:1,tipo:'equipo',tema:'buscar',app:true,t:'Caza de objetos',x:'Encontrad entre todos algo redondo, algo que brille, algo con letras y algo de vuestro color.'},
+{id:'e3',k:'equipo',l:1,tipo:'equipo',tema:'comida',app:true,t:'El abecedario',x:'Nombrad entre todos una comida con cada letra, de la A a la M. Sin móviles.'},
+{id:'e4',k:'equipo',l:1,tipo:'equipo',app:true,t:'La torre',x:'Construid la torre más alta que podáis con cosas que no se rompan. Tiene que aguantar diez segundos.'},
+{id:'e5',k:'equipo',l:1,tipo:'equipo',tema:'origen',app:true,t:'El récord',x:'Sumad los países o ciudades que habéis visitado entre todos. ¿Pasáis de veinte?'},
+{id:'e10',k:'equipo',l:1,tipo:'equipo',tema:'nombre',app:true,t:'Todos los nombres',x:'Decid cada uno vuestro nombre dos veces. Luego repetid juntos la lista entera, cada vez más rápido.'},
+{id:'e11',k:'equipo',l:1,tipo:'equipo',tema:'equipo',app:true,t:'El fichaje',x:'Buscad a alguien más de vuestro color, presentaos y averiguad en qué se le da mejor ayudar al equipo.'},
+{id:'e12',k:'equipo',l:1,tipo:'equipo',tema:'buscar',app:true,t:'Diez de diez',x:'Encontrad diez cosas que empiecen por la primera letra de vuestro color. En un minuto y en voz alta.'},
+{id:'e13',k:'equipo',l:1,tipo:'equipo',tema:'inventar',app:true,t:'La mascota',x:'Elegid un animal para vuestro equipo, ponedle nombre e inventad qué come.'},
+{id:'e14',k:'equipo',l:1,tipo:'votación',tema:'elegir',app:true,t:'Unanimidad',x:'¿Dulce o salado? ¿Mar o montaña? ¿Cine o sofá? Votad a la vez hasta que salgan tres unanimidades.'},
+{id:'e15',k:'equipo',l:1,tipo:'deducción',tema:'mente',app:true,t:'Mente de equipo',x:'Alguien dice una categoría. A la de tres, decid todos un ejemplo. ¿Cuántos coincidís? Haced cinco rondas.'},
+{id:'e16',k:'equipo',l:1,tipo:'reto',tema:'gesto',app:true,t:'El saludo oficial',x:'Inventad un gesto de equipo. Hacédselo de lejos a alguien de vuestro color y conseguid que os lo devuelva.'},
+{id:'e17',k:'equipo',l:1,tipo:'conversación',app:true,t:'Superpoderes reales',x:'Decid cada uno algo práctico que se os dé bien. ¿Qué problema podríais resolver juntos?'},
+{id:'e18',k:'equipo',l:1,tipo:'equipo',tema:'equipo',app:true,t:'Embajadores',x:'Buscad a alguien del otro color y averiguad entre todos tres cosas que le gusten.'},
+/* media con más ritmo */
+{id:'e6',k:'equipo',l:2,tipo:'reto',tema:'cuerpo',app:true,t:'Letra humana',x:'Formad entre todos la primera letra de vuestro color. Que se lea desde lejos.'},
+{id:'e7',k:'equipo',l:2,tipo:'reto',tema:'cuerpo',app:true,t:'La máquina',x:'Convertíos en una máquina: cada uno hace una pieza con su movimiento y su sonido, todos a la vez.'},
+{id:'e8',k:'equipo',l:2,tipo:'reto',app:true,t:'La ola',x:'Haced la ola tres veces seguidas y conseguid que alguien de fuera se sume.'},
+{id:'e9',k:'equipo',l:2,tipo:'deducción',tema:'cumple',app:true,t:'Silencio total',x:'Sin hablar, ordenaos por mes de cumpleaños y luego por la inicial del nombre. Al acabar, comprobadlo.'},
+{id:'e19',k:'equipo',l:2,tipo:'equipo',tema:'musica',app:true,t:'El himno',x:'Coged una melodía que os sepáis y cambiadle una frase para que hable de vuestro color. Todos a la vez.'},
+{id:'e20',k:'equipo',l:2,tipo:'reto',tema:'cuerpo',app:true,t:'Estatuas',x:'Formad un monumento a vuestro equipo y aguantad diez segundos. Ponedle un título muy solemne.'},
+{id:'e21',k:'equipo',l:2,tipo:'equipo',tema:'equipo',app:true,t:'Tratado de paz',x:'Buscad a alguien del otro color y acordad una norma absurda que cumpláis todos el resto de la noche.'},
+{id:'e22',k:'equipo',l:2,tipo:'deducción',tema:'inventar',app:true,t:'El código secreto',x:'Inventad una palabra clave y su respuesta. Probadla cada vez que os crucéis.'},
+/* FUERTE: solo si alguien la pide, el juego nunca la reparte */
+{id:'e23',k:'equipo',l:3,tipo:'reto',tema:'cuerpo',app:true,t:'La entrada triunfal',x:'Preparad una entrada de equipo como en una final: paso, gesto y sonido. Hacedla todos juntos.'}
+];
+/* PREGUNTAS sueltas para arrancar una charla. El juego todavía no las usa. */
+var PREGUNTAS=[
+/* suave */
+{l:0,x:'¿Qué canción tendría que sonar ahora mismo?'},
+{l:0,x:'¿De qué conoces a la gente de esta fiesta?'},
+{l:0,x:'¿Cuál es tu plan ideal para un domingo?'},
+{l:0,x:'¿Qué has comido estos días que repetirías ya?'},
+{l:0,x:'¿Qué serie te has visto más de una vez?'},
+{l:0,x:'¿Cuál es el mejor sitio de la ciudad para cenar por poco?'},
+{l:0,x:'¿Eres de llegar pronto, tarde o justo?'},
+{l:0,x:'¿Qué te gusta que a casi nadie le guste?'},
+{l:0,x:'¿Qué se te da sorprendentemente bien?'},
+{l:0,x:'¿Cuál fue tu primera afición?'},
+{l:0,x:'¿Qué olor te lleva directamente a la infancia?'},
+{l:0,x:'¿Cuál es tu tapa favorita?'},
+{l:0,x:'¿Qué palabra te hace gracia sin motivo?'},
+{l:0,x:'¿A qué sitio volverías mañana mismo?'},
+{l:0,x:'¿Qué juego de cuando eras pequeño echas de menos?'},
+{l:0,x:'¿Qué fue lo último que te recomendaron y acertaron?'},
+/* media */
+{l:1,x:'¿Qué aprenderías si tuvieras un mes libre?'},
+{l:1,x:'¿Qué discusión tonta te gusta tener siempre?'},
+{l:1,x:'¿Qué objeto salvarías de tu cocina?'},
+{l:1,x:'¿Qué animal sería el peor compañero de piso?'},
+{l:1,x:'¿De qué darías una charla sin prepararla?'},
+{l:1,x:'¿Qué invento te parece magia aunque te lo expliquen?'},
+{l:1,x:'¿Qué costumbre de otro sitio adoptarías?'},
+{l:1,x:'¿Qué harías si mañana se cancelara todo?'},
+{l:1,x:'¿Con qué personaje de ficción te irías de viaje?'},
+{l:1,x:'¿Qué cosa pequeña te alegra el día?'},
+{l:1,x:'¿Qué comida defenderías ante un tribunal?'},
+{l:1,x:'¿Cuál es el mejor regalo que has hecho?'},
+{l:1,x:'¿Qué pregunta te gustaría que te hicieran más?'},
+{l:1,x:'¿Qué te sorprendió cuando creciste?'},
+/* media con más ritmo */
+{l:2,x:'¿Qué título tendría la película de esta noche?'},
+{l:2,x:'Si esta fiesta fuera un país, ¿cuál sería su bandera?'},
+{l:2,x:'¿Qué ley absurda aprobarías hoy?'},
+{l:2,x:'¿Qué sonido sería tu himno?'},
+{l:2,x:'¿Qué dirías si te dieran un premio ahora mismo?'},
+{l:2,x:'¿Quién te ha hecho reír hoy?'},
+/* FUERTE: solo si alguien la pide, el juego nunca la reparte */
+{l:3,x:'¿Qué te ilusiona del año que viene?'},
+{l:3,x:'¿Qué te ha costado y ha merecido la pena?'},
+{l:3,x:'¿Quién te enseñó algo que usas cada día?'},
+{l:3,x:'¿En qué has cambiado de opinión con los años?'},
+{l:3,x:'¿Qué le dirías a tu yo de hace diez años?'}
 ];
 /* TRAIDOR: travesuras inofensivas */
 var SABOTAJES=[
 'Consigue que tres personas distintas digan la palabra «paraguas».',
-'Haz que dos personas canten o tarareen algo sin pedírselo.',
+'Haz que dos personas tarareen algo sin pedírselo.',
 'Cuela la misma frase inventada en tres conversaciones.',
-'Consigue que alguien te cuente dos veces la misma historia.',
-'Haz que un grupo entero mire al techo a la vez.'
+'Haz que un grupo entero mire hacia la puerta a la vez.',
+'Consigue que alguien diga «croqueta» sin decirla tú antes.',
+'Consigue que dos personas acaben hablando de pingüinos.',
+'Consigue que tres personas te digan qué hora es.',
+'Usa la palabra «técnicamente» en cinco conversaciones.',
+'Haz que alguien cuente hasta tres en voz alta.',
+'Consigue que dos personas distintas te expliquen cómo se hace una tortilla.',
+'Consigue que un grupo brinde por algo que hayas propuesto tú, con lo que tenga en la mano.',
+'Tócate la barbilla mientras escuchas hasta que alguien te imite.',
+'Convence a alguien de que hoy es un día perfecto para hablar de quesos.',
+'Consigue que alguien te enseñe un paso de baile.'
 ];
 var CARTAS={
 doble:{n:'Doble',d:'Lo próximo que consigas en grupo te vale el doble.'},
@@ -182,8 +458,13 @@ var EMOS=['🍋','🐙','🚀','🌵','🍉','🦊','⚡','🎈','🐸','🍕','
 var FONDOS=['#f4b81c','#ff8a5c','#7fd1ae','#8ec5ff','#f7a8c4','#d9c2ff'];
 /* ===== CONFIG: va aquí dentro, nadie tiene que pegar nada en la fiesta ===== */
 var CFG=/*<cfg*/{"apiKey": "AIzaSyA81McT-H8ZjALz1IUVzlIdFRpgBDYIU30", "authDomain": "ordago-fiesta.firebaseapp.com", "databaseURL": "https://ordago-fiesta-default-rtdb.europe-west1.firebasedatabase.app", "projectId": "ordago-fiesta", "storageBucket": "ordago-fiesta.firebasestorage.app", "messagingSenderId": "985829768125", "appId": "1:985829768125:web:2bfde0aec0eb53922cb0d4", "pin": "5210"}/*cfg>*/;
-var CADA=7, SUAVE=20, MEDIO=45, PRIMERA=3;   /* minutos: entre rondas, fase suave, fase de ritmo, primera ronda */
+var CADA=7, LUEGO=10, SUAVE=20, MEDIO=45, PRIMERA=3, ULT=18, FINAL=10;   /* minutos: entre rondas al principio y después, fase suave, fase de ritmo, primera ronda. ULT: tras cuántas rondas llega la última (unas 3 h). FINAL: minutos que dura */
+var FINAL_SOLO=true;   /* false: la última ronda solo llega con el botón del panel */
+var ULTIMA={id:'fin',k:'grupo',l:0,t:'La última',x:'Contad a quién habéis conocido esta noche y cuál ha sido el mejor momento. Después, id juntos adonde esté más gente: ahí se dice quién gana.'};
+/* puntos: dependen del tipo, nunca de la intensidad. Se anuncian antes de hacer nada */
+var PTS={bien:10,mision:5,duelo:10,grupo:15,equipo:15}, POR_RONDA=2;   /* POR_RONDA: misiones de una persona que puntúan en cada ronda */
 var CADUCA=5*3600000, FUERA=45*60000;        /* partida vieja tras 5 h sin actividad; persona ausente tras 45 min */
+var VER=2;   /* versión publicada: subirla aquí y en sw.js cada vez que se publique */
 var HASH=location.hash.slice(1), DEMO=/demo/.test(HASH), PUERTA=/puerta/.test(HASH), PANEL=/anfitrion/.test(HASH);
 var $=function(s,r){return (r||document).querySelector(s)};
 var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';'})};
@@ -194,7 +475,7 @@ var newId=function(){return Date.now().toString(36)+Math.random().toString(36).s
 /* memoria del móvil. En la demo cada pestaña es un jugador distinto */
 var mem=function(k,v){try{var s=DEMO?sessionStorage:localStorage;k='ordago-'+k;if(v===undefined)return s.getItem(k);if(v===null)s.removeItem(k);else s.setItem(k,v)}catch(e){}return null};
 var memo=function(k){try{return JSON.parse(mem(k)||'null')}catch(e){return null}};
-var OFF=0, ahora=function(){return Date.now()+OFF};
+var OFF=+mem('off')||0, ahora=function(){return Date.now()+OFF};
 var PIN=CFG&&CFG.pin||'';
 
 /* ===== REGLAS DE LA BASE DE DATOS (las mismas de siempre) ===== */
@@ -255,6 +536,8 @@ function filtrar(){P={};if(viejo(G))return;keys(PALL).forEach(function(u){var p=
 var nom=function(u){return P[u]?P[u].name:'alguien'};
 var vel=function(){return G.fast?10:1};
 var minutos=function(){return G.t0?((G.pausa||ahora())-G.t0)/60000*vel():0};
+var cada=function(){return minutos()<SUAVE?CADA:LUEGO};   /* al principio más seguido; luego se deja hablar */
+var proxima=function(){if(!G.t0||G.pausa||G.fin||!(G.next-ahora()>40000))return '';var d=new Date(G.next-OFF);return d.getHours()+':'+('0'+d.getMinutes()).slice(-2)};
 var lleva=function(u){return P[u]?(ahora()-(P[u].ts||0))/60000*vel():0};
 var nivelG=function(){var m=minutos();return m<SUAVE?0:m<MEDIO?1:2};
 var nivelP=function(u){var m=lleva(u);return m<10?0:m<25?1:2};     /* quien acaba de llegar empieza suave */
@@ -263,23 +546,58 @@ var total=function(u){var l=(P[u]||{}).l||{};return keys(l).reduce(function(s,k)
 var gente=function(){return keys(P)};
 var activos=function(){return gente().filter(function(u){return ahora()-(P[u].seen||0)<FUERA})};
 function mediana(a){if(!a.length)return 0;a=a.slice().sort(function(x,y){return x-y});return a[Math.floor((a.length-1)/2)]}
-function marcador(c){var m=gente().filter(function(u){return P[u].team===c}),e=(G.eq||{})[c]||{};var s=m.reduce(function(s,u){return s+total(u)},0),x=keys(e).reduce(function(s,k){return s+(+e[k]||0)},0);return m.length?Math.max(0,Math.round(s/m.length)+x):0}
+function marcador(c){var m=gente().filter(function(u){return P[u].team===c}),e=(G.eq||{})[c]||{};var s=m.reduce(function(s,u){return s+total(u)},0),x=keys(e).reduce(function(s,k){return s+(+e[k]||0)},0);var j=m.filter(function(u){return total(u)>0}).length;return m.length?Math.max(0,Math.round(s/(j||1))+x):0}   /* media de quienes han jugado: pasar de todo no perjudica a tu equipo */
+
+/* lo que se enseña antes es lo mismo que se paga después */
+function hueco(){var l=(P[PID]||{}).l||{},r='m'+((G.ronda||{}).n||0)+'_';for(var i=0;i<POR_RONDA;i++)if(!l[r+i])return r+i;return null}
+var quedan=function(){var l=(P[PID]||{}).l||{},r='m'+((G.ronda||{}).n||0)+'_',n=0;for(var i=0;i<POR_RONDA;i++)if(!l[r+i])n++;return n};
+var valor=function(t,u){ /* t: bien, mision, duelo, grupo o equipo; u: de quién, por defecto yo */
+  if(t==='bien')return PTS.bien;if(t==='mision')return quedan()?PTS.mision:0;
+  return (PTS[t]||PTS.duelo)*(G.final?2:1)*((P[u||PID]||{}).x2?2:1)};
+
+var porEquipo=function(){var p=P[PID];return p?'Te ha tocado el equipo '+p.team+' porque era el que tenía menos gente. Lo que hagas suma para los dos: para ti y para tu equipo.':''};
+var porPuntos=function(){var n=((P[PID]||{}).l||{}).ini;return n?'Empiezas con '+n+' puntos, a mitad de la tabla, para que llegar más tarde no te deje atrás.':''};
 
 /* Guardar sin perder nada: cada acción queda apuntada en el móvil hasta que el servidor la confirma.
-   Los puntos van con clave propia, así que repetir un envío nunca suma dos veces. */
-var COLA=memo('cola')||[];
+   Los puntos van con clave propia, así que repetir un envío nunca suma dos veces.
+   Lo que haces se ve al momento en tu pantalla, haya red o no: lo pendiente se pinta encima de lo que diga el servidor. */
+var COLA=memo('cola')||[], VUELA={};         /* VUELA: ya entregado a Firebase, esperando su confirmación */
+function pon(o,k,v){var i=0;for(;i<k.length-1;i++){if(o[k[i]]==null||typeof o[k[i]]!=='object'){if(v==null)return;o[k[i]]={}}o=o[k[i]]}if(v==null)delete o[k[i]];else o[k[i]]=JSON.parse(JSON.stringify(v))}
+function encima(r,v){ /* lo que llega del servidor en la ruta r, con lo pendiente por encima */
+  var g=r==='game'?(v||{}).id:G.id;
+  COLA.forEach(function(e){if(g&&e.g!==g)return;keys(e.up).forEach(function(k){
+    if(k===r)v=e.up[k]==null?null:JSON.parse(JSON.stringify(e.up[k]));
+    else if(k.indexOf(r+'/')===0){if(v==null||typeof v!=='object')v={};pon(v,k.slice(r.length+1).split('/'),e.up[k])}})});
+  return v&&typeof v==='object'&&!keys(v).length?null:v;
+}
+function aplicar(up){ /* una acción propia, sobre lo que este móvil tiene en memoria */
+  var a={players:PALL,game:G,ch:{},tv:{}},h=ME.ch&&ME.ch.id,z=votoId;
+  if(PID)['cur','inv','notes','role'].forEach(function(k){a[k]={};a[k][PID]=ME[k]});
+  if(h)a.ch[h]=ME.ch;if(z&&PID){a.tv[z]={};a.tv[z][PID]=ME.tv}
+  keys(up).forEach(function(k){pon(a,k.split('/'),up[k])});
+  if(PID)['cur','inv','notes','role'].forEach(function(k){var v=(a[k]||{})[PID];ME[k]=v||(k==='role'?null:{})});
+  if(h)ME.ch=(a.ch||{})[h]||null;if(z&&PID)ME.tv=((a.tv||{})[z]||{})[PID]||null;
+  if(!ME.cur.ch)ME.ch=null;
+  filtrar();pintar();
+}
 function guardar(up){
   up['game/act']=ahora();
-  var e={k:newId(),g:G.id,ts:Date.now(),up:up};COLA.push(e);mem('cola',JSON.stringify(COLA));enviar(e);
+  var e={k:newId(),g:G.id,ts:Date.now(),up:up};COLA.push(e);mem('cola',JSON.stringify(COLA));aplicar(up);enviar(e);
 }
-function enviar(e){DB.multi(e.up).then(function(){quita(e)},function(){quita(e)})}
-function quita(e){COLA=COLA.filter(function(x){return x.k!==e.k});mem('cola',JSON.stringify(COLA))}
-var repasada=false;
-function repasar(){ /* tras una recarga, reenvía lo que se quedó a medias */
-  if(repasada||!vivo.game||!CON)return;repasada=true;
+function enviar(e){ /* sin conexión no se entrega nada a Firebase: espera en la cola y sale al volver la red */
+  if(!DB||!CON||VUELA[e.k])return;VUELA[e.k]=Date.now();
+  DB.multi(e.up).then(function(){quita(e)},function(){delete VUELA[e.k];e.n=(e.n||0)+1;if(e.n>5)quita(e);else setTimeout(repasar,4000)});
+}
+function quita(e){delete VUELA[e.k];COLA=COLA.filter(function(x){return x.k!==e.k});mem('cola',JSON.stringify(COLA))}
+/* Pasados 2 minutos sin red la ronda ya es otra: solo se envía lo que es de cada uno (alta, puntos, su misión, sus cartas)
+   y se descarta lo que tocaría el grupo de los demás. */
+var suyo=function(k){return /^players\/[^\/]+(\/l\/.+|\/x2)?$|^notes\/|^game\/eq\//.test(k)||k==='cur/'+PID||k==='cur/'+PID+'/mi'||k.indexOf('inv/'+PID+'/')===0};
+function repasar(){ /* al volver la red o tras una recarga, envía lo que se quedó a medias */
+  if(!vivo.game||!CON)return;
   COLA.slice().forEach(function(e){
+    if(VUELA[e.k])return;
     if(e.g!==G.id)return quita(e);
-    if(Date.now()-e.ts>120000){var u={};keys(e.up).forEach(function(k){if(/\/l\//.test(k))u[k]=e.up[k]});e.up=u;if(!keys(u).length)return quita(e)}
+    if(Date.now()-e.ts>120000){var u={};keys(e.up).forEach(function(k){if(suyo(k))u[k]=e.up[k]});e.up=u;if(!keys(u).length)return quita(e)}
     enviar(e)});
 }
 
@@ -287,8 +605,8 @@ function repasar(){ /* tras una recarga, reenvía lo que se quedó a medias */
 var norma=function(s){return s.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')};
 function entrar(n){
   n=n.replace(/\s+/g,' ').trim().slice(0,14);if(!n)return aviso('Pon un mote para entrar.');
-  mem('mote',n);var solos=vivo.players&&vivo.game&&!activos().length;
-  PEND={n:n,t:solos?PRIMERO:rnd(BIENVENIDA)};mem('pend',JSON.stringify(PEND));
+  mem('mote',n);
+  PEND={n:n,t:escoge(BIENVENIDA)};mem('pend',JSON.stringify(PEND));
   audio();window.scrollTo(0,0);unir();pintar();
 }
 var uniendo=false;
@@ -299,24 +617,33 @@ function asegurar(){ /* si no hay partida, o es de otro día, empieza una nueva 
     if(r.ok&&antes.length){var u={};antes.forEach(function(p){['players','cur','inv','role','notes'].forEach(function(k){u[k+'/'+p]=null})});['hist','ch','tv','spy'].forEach(function(k){u[k]=null});DB.multi(u)}
     G=r.val;filtrar();return G.id});
 }
+function mote(n,i,gid){ /* reserva el mote en el servidor: si varios Pablos entran a la vez, solo uno se queda sin número */
+  var x=i>1?n+' '+i:n,k=encodeURIComponent(norma(x)).replace(/\./g,'%2E'),yo=PEND.id;
+  if(gente().some(function(u){return u!==yo&&norma(nom(u))===norma(x)}))return mote(n,i+1,gid);
+  return DB.tx('motes/'+gid+'/'+k,function(r){return r&&r.id!==yo&&(P[r.id]||ahora()-r.ts<60000)?undefined:{id:yo,ts:ahora()}}).then(function(r){return r.ok?x:mote(n,i+1,gid)});
+}
 function unir(){
   if(!PEND||uniendo||!DB||!vivo.game||!vivo.players)return;uniendo=true;
   asegurar().then(function(gid){
     var n=PEND.n,igual=gente().filter(function(u){return norma(nom(u))===norma(n)})[0];
     if(igual&&!PEND.otro){DUP=igual;uniendo=false;pintar();return}
-    if(igual){var i=2;while(gente().some(function(u){return norma(nom(u))===norma(n+' '+i)}))i++;n+=' '+i}
-    var otros=activos().map(total);if(!otros.length&&!PEND.ok){PEND.t=PRIMERO;pintar()}
+    if(!PEND.id){PEND.id=newId();mem('pend',JSON.stringify(PEND))}   /* el mismo sitio aunque la entrada se repita a medias */
+    return mote(n,1,gid).then(function(x){n=x;
+    var otros=activos().map(total);
     return DB.tx('game/cnt',function(c){c=c||{rojo:0,azul:0};var r=c.rojo||0,a=c.azul||0;return r<=a?{rojo:r+1,azul:a,u:'rojo'}:{rojo:r,azul:a+1,u:'azul'}}).then(function(r){
-      var id=newId(),t=ahora(),up={},l={};
-      if(otros.length&&mediana(otros))l.ini=mediana(otros);      /* quien llega tarde arranca a la altura del resto */
-      if(PEND.ok)l.bien=10;
+      var id=PEND.id,t=ahora(),up={},l={};
+      if((r.val.rojo||0)+(r.val.azul||0)===1&&!PEND.ok)PEND.t=PRIMERO;   /* solo la primera persona de verdad: lo dice el contador del servidor, aunque entren treinta a la vez */
+      if(G.ronda&&otros.length&&mediana(otros))l.ini=mediana(otros);      /* quien llega tarde arranca a la altura del resto */
+      if(PEND.ok)l.bien=PTS.bien;
+      for(var i=0;i<Math.min(POR_RONDA,PEND.x||0);i++)l['m'+((G.ronda||{}).n||0)+'_'+i]=PTS.mision;
       up['players/'+id]={name:n,g:gid,team:r.val.u,ts:t,seen:t,l:keys(l).length?l:null};
       if(!PEND.ok)up['cur/'+id]={mi:{id:'bien',text:PEND.t,bien:true}};
+      else if(PEND.mi)up['cur/'+id]={mi:nuevaMision(PEND.mi)};
       PID=id;mem('pid',id);PEND=null;mem('pend',null);
       PALL[id]=up['players/'+id];G.id=G.id||gid;filtrar();ME={cur:up['cur/'+id]||{},inv:{},notes:{},role:null,ch:null,tv:null};
       uniendo=false;guardar(up);seguirme();pintar();
-    });
-  }).catch(function(){uniendo=false;setTimeout(unir,3000)});
+    })});
+  }).catch(function(){uniendo=false;setTimeout(unir,1500+Math.random()*3000)});
 }
 
 /* ===== DIRECTOR AUTOMÁTICO =====
@@ -326,9 +653,9 @@ var E={ch:{},hist:{},role:{},tv:{},spy:{}}, eOff=null, eOk={}, DEV=newId(), hech
 var dirijo=function(){return CON&&!viejo(G)&&G.lead&&G.lead.id===DEV&&G.lead.until>ahora()};
 function relevo(){
   if(!CON||viejo(G)||G.fin||document.hidden)return;
-  var l=G.lead;if(l&&l.id!==DEV&&l.until>ahora())return;
+  var l=G.lead,manda=function(x){return x&&x.id!==DEV&&x.until>ahora()&&(x.v||1)>=VER};if(manda(l))return;   /* un móvil con la versión vieja cede el mando */
   if(l&&l.id===DEV&&l.until-ahora()>12000)return;
-  DB.tx('game/lead',function(x){return x&&x.id!==DEV&&x.until>ahora()?undefined:{id:DEV,until:ahora()+25000}}).catch(function(){});
+  DB.tx('game/lead',function(x){return manda(x)?undefined:{id:DEV,until:ahora()+25000,v:VER}}).catch(function(){});
 }
 function escuchas(){
   var d=dirijo();
@@ -338,24 +665,42 @@ function escuchas(){
 function tick(){
   if(!DB)return;relevo();escuchas();
   if(!dirijo()||keys(E).some(function(k){return !eOk[k]})||G.pausa||G.fin)return;
-  espias();
+  espias();cuadrar();
   if(DEMO)bots();
   if(!G.t0){if(activos().length>=3)DB.multi({'game/t0':ahora(),'game/next':ahora()+PRIMERA*60000/vel()});return}
   if(G.traidor&&!G.voto)relevoTraidor();
   if(G.voto){var v=E.tv[G.voto.id]||{},ve=gente().filter(vota),on=ve.filter(function(u){return ahora()-(P[u].seen||0)<90000});
     if(ahora()>G.voto.until||(ahora()-G.voto.ts>20000&&on.length&&on.every(function(u){return v[u]})))cerrarVoto();return}
-  if(ahora()>=(G.next||0)&&activos().length>1&&!tick.b){tick.b=1;
+  if(ahora()>=(G.next||0)&&(activos().length>1||G.final)&&!tick.b){tick.b=1;
     /* solo un móvil gana este turno, aunque dos crean que dirigen */
-    DB.tx('game/next',function(n){return n!=null&&n>ahora()?undefined:ahora()+CADA*60000/vel()}).then(function(r){tick.b=0;if(r.ok)ronda()},function(){tick.b=0})}
+    DB.tx('game/next',function(n){return n!=null&&n>ahora()?undefined:ahora()+cada()*60000/vel()}).then(function(r){tick.b=0;if(r.ok)G.final?terminar():ronda()},function(){tick.b=0})}
+}
+/* el contador de equipos se corrige con la gente que sigue aquí: quien llega va siempre al que tiene menos */
+function cuadrar(){
+  var a=activos(),r=a.filter(function(u){return P[u].team==='rojo'}).length,z=a.length-r,c=G.cnt||{},k=[c.rojo,c.azul,r,z].join();
+  if(c.rojo===r&&c.azul===z||a.some(function(u){return ahora()-P[u].ts<20000})){cuadrar.k='';return}
+  if(cuadrar.k!==k){cuadrar.k=k;cuadrar.t=Date.now();return}
+  if(Date.now()-cuadrar.t<15000)return;cuadrar.k='';   /* alguien puede estar entrando justo ahora: se espera a que se asiente */
+  DB.tx('game/cnt',function(x){x=x||{};return x.rojo===c.rojo&&x.azul===c.azul?{rojo:r,azul:z}:undefined}).catch(function(){});
 }
 /* 20 primeros minutos: solo conocerse. Después, esta secuencia en bucle */
+var tope=function(){return G.ult!=null?G.ult:FINAL_SOLO?ULT:1e9};
 var SEQ=['duelo','equipo','traidor','duelo','grupo','voto','equipo','grupo'];
 function ronda(){
   var k='grupo',up={},i=G.i||0;
+  if(((G.ronda||{}).n||0)>=tope()){   /* cierre: si hay traidor suelto, antes se vota */
+    if(G.traidor)up['game/voto']={id:newId(),ts:ahora(),until:ahora()+180000};
+    else{up['game/final']={ts:ahora()};up['game/next']=ahora()+FINAL*60000/vel();return repartir('final',up)}
+    DB.multi(up);return}
   if(minutos()>=SUAVE){k=SEQ[i%SEQ.length];up['game/i']=i+1}
   if(k==='voto'){if(G.traidor){up['game/voto']={id:newId(),ts:ahora(),until:ahora()+180000};DB.multi(up);return}k='grupo'}
   if(k==='traidor'){if(!G.traidor)nuevoTraidor(up);k='grupo'}
   repartir(k,up);
+}
+function terminar(){ /* ganador para todos y, a cada uno, con quién ha coincidido más */
+  var up={'game/fin':true},met=E.hist.met||{};
+  gente().forEach(function(u){var b=null,n=0;gente().forEach(function(o){var c=o!==u&&met[pk(u,o)]||0;if(c>n){n=c;b=o}});if(b)up['cur/'+u+'/fin']=nom(b)});
+  DB.multi(up);
 }
 var pk=function(a,b){return a<b?a+'_'+b:b+'_'+a};
 function grupos(ids,size){ /* junta a quien menos ha coincidido y procura un móvil despierto por grupo */
@@ -371,6 +716,7 @@ function grupos(ids,size){ /* junta a quien menos ha coincidido y procura un mó
   return best;
 }
 function elegir(k,m,used,no){
+  if(k==='final')return ULTIMA;
   var lv=nivel(m),seen=E.hist.seen||{},n=k==='duelo'&&lv<1?'grupo':k;if(n==='equipo'&&lv<1)n='grupo';
   var o=RETOS.filter(function(r){return r.k===n&&r.l<=lv&&r.id!==no});
   return shuffle(o).map(function(r){var c=(used[r.id]||0)*2+(lv-r.l);m.forEach(function(u){c+=((seen[u]||{})[r.id]||0)*4});return [c,r]}).sort(function(a,b){return a[0]-b[0]})[0][1];
@@ -384,7 +730,7 @@ function repartir(kind,up){
     var r=ids.filter(function(u){return P[u].team==='rojo'}),a=ids.filter(function(u){return P[u].team!=='rojo'});
     if(r.length<2||a.length<2)kind='grupo';else lista=grupos(r,3).concat(grupos(a,3));
   }
-  if(!lista)lista=grupos(ids,kind==='duelo'?2:3);
+  if(!lista)lista=grupos(ids,kind==='duelo'?2:kind==='final'?4:3);
   keys(E.ch).forEach(function(id){up['ch/'+id]=null});
   lista.forEach(function(m){
     var r=elegir(kind,m,used),id=newId(),mm={};used[r.id]=(used[r.id]||0)+1;
@@ -418,7 +764,7 @@ function cerrarVoto(){
   keys(v).forEach(function(u){if(P[u]&&t.indexOf(v[u])>=0)up['players/'+u+'/l/v'+id]=10});
   var tx=(pill.length?'¡Buen ojo! '+pill.join(' y ')+' tenía una travesura secreta y se lleva 10 puntos por jugarla. Quien lo vio venir, también. ':'')+(esca.length?esca.join(' y ')+(esca.length>1?' eran traidores y nadie lo notó':' tenía una travesura secreta y nadie lo notó')+'. ¡25 puntos!':'');
   up['game/veredicto']=t.length?{id:id,ts:ahora(),text:tx.trim()}:null;up['game/voto']=null;up['game/traidor']=null;up.role=null;up.tv=null;
-  up['game/next']=Math.max(G.next||0,ahora()+60000/vel());
+  up['game/next']=((G.ronda||{}).n||0)>=tope()?ahora()+60000/vel():Math.max(G.next||0,ahora()+60000/vel());
   DB.multi(up);
 }
 function espias(){keys(E.spy).forEach(function(u){
@@ -429,26 +775,39 @@ function espias(){keys(E.spy).forEach(function(u){
   up['spy/'+u]=null;DB.multi(up)})}
 
 /* ===== LO QUE HACE CADA JUGADOR ===== */
-function otraMision(no){var lv=PID&&P[PID]?nivel([PID]):0,v=memo('vistas')||[],o=MISIONES.filter(function(m){return m.l<=lv&&v.indexOf(m.x)<0&&m.x!==no});
-  if(!o.length){v=[];o=MISIONES.filter(function(m){return m.l<=lv&&m.x!==no})}
-  var m=rnd(o);v.push(m.x);mem('vistas',JSON.stringify(v));return m.x}
+/* Cada móvil recuerda todo lo que ya le ha salido, también lo que se pasó y los retos en grupo.
+   Primero sale lo no visto y de otro tema; si se acaba, lo que hace más tiempo que salió. */
+var TEMAS={cumple:/cumplea|cumpla|nacido el mismo mes/i,origen:/lejos|ciudad|naci[óe]/i,musica:/canci[óo]n|m[úu]sica|instrumento/i,comida:/comida|comer|men[úu]/i,pantalla:/serie|pel[íi]cula/i,nombre:/nombre/i,mascota:/mascota/i,viaje:/viaje|lugar/i};
+var FACILES=['Esta es fácil: acércate al corrillo que tengas más cerca y di tu nombre.','Esta es fácil: pregúntale a quien tengas al lado qué tal va la noche.','Esta es fácil: saluda a la primera persona que te mire.'], SEGUIDAS=0;
+function tema(o){if(o.tema)return o.tema;var t=o.x||o;return keys(TEMAS).filter(function(k){return TEMAS[k].test(t)})[0]||''}
+function visto(x){var v=(memo('vistas')||[]).filter(function(y){return y!==x});v.push(x);mem('vistas',JSON.stringify(v.slice(-300)))}
+function escoge(lista,no){ /* lista de textos o de fichas con x; devuelve una, o undefined si no hay ninguna */
+  var v=memo('vistas')||[],tx=function(o){return o.x||o},rec=v.slice(-3).map(tema).filter(Boolean);
+  var o=lista.filter(function(m){return tx(m)!==no}),n=o.filter(function(m){return v.indexOf(tx(m))<0}),d=n.filter(function(m){return rec.indexOf(tema(m))<0});
+  var r=d.length?rnd(d):n.length?rnd(n):o.sort(function(a,b){return v.indexOf(tx(a))-v.indexOf(tx(b))})[0];
+  if(r)visto(tx(r));return r;
+}
+function otraMision(no){var lv=PID&&P[PID]?nivel([PID]):0,con=activos().length>=5;
+  return escoge(MISIONES.filter(function(m){return m.l<=lv&&(!m.app||con)}),no).x}
+function cambiada(no){ /* a la cuarta seguida que se cambia, una que se hace sin pensar: fuera del móvil */
+  if(++SEGUIDAS<4)return otraMision(no);SEGUIDAS=0;return escoge(FACILES,no)}
 var vivoCh=function(){var c=ME.ch;return c&&c.members&&c.members[PID]&&!c.done?c:null};
 function premio(up){ /* a veces cae una carta, solo cuando ya hay confianza */
   if(mercado()&&!ME.inv.card&&Math.random()<.5){up['inv/'+PID+'/card']=rnd(keys(CARTAS));return ' Y te cae una carta.'}return ''}
-var mercado=function(){return G.t0&&minutos()>=SUAVE+5&&nivelP(PID)>0};
+var mercado=function(){return G.t0&&minutos()>=SUAVE+10&&nivelP(PID)>0};
 
 var chOff=null,chId=null,meOff=[],votoId=null,votoOff=null;
 function seguirme(){
   meOff.forEach(function(f){f()});meOff=[];if(!PID||!DB)return;
-  ['cur','inv','notes','role'].forEach(function(k){meOff.push(DB.on(k+'/'+PID,function(v){ME[k]=v||(k==='role'?null:{});vivo[k]=1;if(k==='cur')seguir();pintar()}))});
+  ['cur','inv','notes','role'].forEach(function(k){meOff.push(DB.on(k+'/'+PID,function(v){v=encima(k+'/'+PID,v);ME[k]=v||(k==='role'?null:{});vivo[k]=1;if(k==='cur')seguir();pintar()}))});
 }
 function seguir(){
   var id=ME.cur.ch||null;if(id===chId)return;
   if(chOff)chOff();chOff=null;chId=id;
   if(!ME.ch||ME.ch.id!==id)ME.ch=null;
-  if(id)chOff=DB.on('ch/'+id,function(v){var antes=ME.ch;if(v)v.id=id;ME.ch=v;if(v&&!v.done&&mem('sono')!==id){mem('sono',id);MERC=false;SEL=null;gong();try{navigator.vibrate&&navigator.vibrate([150,80,150])}catch(e){}}pintar()});
+  if(id)chOff=DB.on('ch/'+id,function(v){v=encima('ch/'+id,v);if(v)v.id=id;ME.ch=v;if(v&&v.x)visto(v.x);if(v&&!v.done&&mem('sono')!==id){mem('sono',id);MERC=false;SEL=null;gong();try{navigator.vibrate&&navigator.vibrate([150,80,150])}catch(e){}}pintar()});
 }
-function seguirVoto(){var id=G.voto?G.voto.id:null;if(id===votoId)return;if(votoOff)votoOff();votoOff=null;votoId=id;ME.tv=null;ELEG='';if(id&&PID)votoOff=DB.on('tv/'+id+'/'+PID,function(v){ME.tv=v;pintar()})}
+function seguirVoto(){var id=G.voto?G.voto.id:null;if(id===votoId)return;if(votoOff)votoOff();votoOff=null;votoId=id;ME.tv=null;ELEG='';if(id&&PID)votoOff=DB.on('tv/'+id+'/'+PID,function(v){ME.tv=encima('tv/'+id+'/'+PID,v);pintar()})}
 function aviso(t){var e=$('#aviso');e.textContent=t;e.className='ver';clearTimeout(aviso.t);aviso.t=setTimeout(function(){e.className=''},3000)}
 
 /* ===== PANTALLAS ===== cada una: un botón grande y, si hace falta, un enlace discreto */
@@ -460,23 +819,29 @@ bastos:'<svg viewBox="0 0 40 40"><path d="M27 3c5 0 8 4 7 9-1 4-5 5-7 9L15 35c-3
 var bt=function(a,t,c,v){return '<button data-a="'+a+'"'+(v!=null?' data-v="'+esc(v)+'"':'')+' class="'+(c||'')+'">'+t+'</button>'};
 var lk=function(a,t,v){return bt(a,t,'lnk',v)};
 function pan(cuerpo,pie,cls){return '<main class="pan '+(cls||'')+'"><section>'+cuerpo+'</section><footer>'+pie+'</footer></main>'}
-function cab(){var p=P[PID]||{};return '<div class="top"><strong data-panel>Órdago</strong><span>'+(p.team?'<b class="chip '+p.team+'">Equipo '+p.team+'</b>':'')+total(PID)+' p.</span></div>'}
-function naipe(palo,rot,t,x,extra){return '<article class="naipe '+palo+'"><header><i>'+PALO[palo]+'</i><span>'+rot+'</span></header>'+(t?'<h2>'+esc(t)+'</h2>':'')+'<p class="txt">'+esc(x)+'</p>'+(extra||'')+'</article>'}
-var LIBRE='<p class="libre">Pasar siempre está permitido. No resta puntos ni se entera nadie.</p>';
+function cab(){var p=P[PID]||{};return '<div class="top"><strong data-panel>Órdago</strong><span>'+(p.team?'<b class="chip '+p.team+'">Equipo '+p.team+'</b>':'')+puntos(total(PID))+'</span></div>'}
+var puntos=function(n){return n+(n===1?' punto':' puntos')};
+/* por qué tengo este equipo y estos puntos: se ve con la primera misión y los primeros minutos */
+function vBienvenida(){var t=[porEquipo(),porPuntos()].filter(Boolean).join(' ');return t?'<p class="hola '+(P[PID]||{}).team+'">'+esc(t)+'</p>':''}
+function naipe(palo,rot,t,x,extra,vale){return '<article class="naipe '+palo+'"><header><i>'+PALO[palo]+'</i><span>'+rot+'</span>'+(vale==null?'':'<b class="vale">'+(vale?'+'+puntos(vale):'Sin puntos')+'</b>')+'</header>'+(t?'<h2>'+esc(t)+'</h2>':'')+'<p class="txt">'+esc(x)+'</p>'+(extra||'')+'</article>'}
+var LIBRE='<p class="libre">Pasar es gratis y no se entera nadie.</p>';
 
-function vEntrada(){return pan('<h1 class="logo" data-panel>Órdago</h1><p class="lema">Tu móvil te da pequeñas misiones para conocer a la gente de esta fiesta.</p><label for="in">Tu mote</label><input id="in" maxlength="14" autocomplete="off" autocapitalize="words" enterkeyhint="go" placeholder="Escríbelo aquí" value="'+esc(mem('mote')||'')+'">',bt('entrar','Entrar'),'entrada')}
+function vEntrada(){return pan('<h1 class="logo" data-panel>Órdago</h1><p class="lema">Tu móvil te da pequeñas misiones para conocer a la gente de esta fiesta.</p><label for="in">Tu mote</label><input id="in" maxlength="14" autocomplete="off" autocapitalize="words" enterkeyhint="go" placeholder="Escríbelo aquí" value="'+esc(mem('mote')||'')+'"><p class="libre">Con el mote basta. No hay que instalar nada.</p>',bt('entrar','Entrar'),'entrada')}
 function vDup(){var u=DUP,yo=ahora()-((P[u]||{}).seen||0)>120000,n=esc(nom(u));
   return pan('<h1>Ya hay alguien que se llama '+n+'</h1><p class="lema">'+(yo?'Si te habías salido, vuelve a tu sitio con tus puntos.':'Te apuntamos con un número al lado para no confundiros.')+'</p>',
     yo?bt('soyyo','Soy yo, volver a mi sitio')+lk('soyotro','Soy otra persona'):bt('soyotro','Entrar como '+n+' 2')+lk('soyyo','Soy yo, he cambiado de móvil'))}
-function vProvisional(){return '<div class="top"><strong data-panel>Órdago</strong><span>Entrando…</span></div>'+pan(PEND.ok?'<div class="espera"><h2>¡Primera misión hecha!</h2><p>Tus puntos se apuntan en cuanto vuelva la conexión.</p></div>':naipe('oros','Tu primera misión','',PEND.t,LIBRE),PEND.ok?bt('reintenta','Reintentar'):bt('pok','Hecho')+lk('potra','Cambiar por otra'))}
+function vProvisional(){return '<div class="top"><strong data-panel>Órdago</strong><span>Entrando…</span></div>'+(PEND.mi?pan(naipe('copas','Misión para ti','',PEND.mi,LIBRE,(PEND.x||0)<POR_RONDA?PTS.mision:0),bt('pmok','Hecho')+lk('pmas','Cambiar por otra')):pan(PEND.ok?'<div class="espera"><h2>¡Primera misión hecha!</h2><p>Tus puntos se apuntan en cuanto vuelva la conexión.</p></div>':naipe('oros','Tu primera misión','',PEND.t,LIBRE,valor('bien')),PEND.ok?bt('pmas','Dame otra misión')+lk('reintenta','Reintentar la conexión'):bt('pok','Hecho')+lk('potra','Cambiar por otra')))}
 function vPersonas(q,no){return '<h1>'+q+'</h1><div class="chips">'+gente().filter(function(u){return u!==PID}).sort(function(a,b){return nom(a).localeCompare(nom(b))}).map(function(u){return '<button class="op'+(ELEG===u?' on':'')+'" data-a="elige" data-v="'+u+'" aria-pressed="'+(ELEG===u)+'">'+esc(nom(u))+'</button>'}).join('')+'</div>'}
+var CARTEL=null; /* dibujo a pantalla completa, para encontrarse de lejos */
 function vReto(c){
-  var m=keys(c.members).filter(function(u){return u!==PID&&P[u]}).map(function(u){return '<b>'+esc(nom(u))+'</b>'}),l=m.length>1?m.slice(0,-1).join(', ')+' y '+m[m.length-1]:m[0]||'';
-  var rot=c.k==='duelo'?'Mano a mano':c.k==='equipo'?'Por el equipo '+c.team:'En grupo';
-  return pan((c.sw?'<p class="nuevo">La baraja ha sacado otra carta para vosotros.</p>':'')+'<div class="busca" style="background:'+FONDOS[c.col||0]+'"><i>'+c.emo+'</i><p>Levanta el móvil y busca este dibujo.<br>Pregunta por '+l+'.</p></div>'+
-    naipe(c.k==='duelo'?'espadas':c.k==='equipo'?'bastos':'oros',rot,c.t,c.x,LIBRE),bt('hecho','Hecho')+lk('pasar','Cambiar por otro'));
+  /* quien pasa sigue en la lista de los demás (fue): así no se nota */
+  var m=keys(Object.assign({},c.fue,c.members)).sort().filter(function(u){return u!==PID&&P[u]}).map(function(u){return '<b>'+esc(nom(u))+'</b>'}),l=m.length>1?m.slice(0,-1).join(', ')+' y '+m[m.length-1]:m[0]||'';
+  var rot=G.final?'La última ronda':c.k==='duelo'?'Mano a mano':c.k==='equipo'?'Por el equipo '+c.team:'En grupo';
+  if(CARTEL===c.id)return '<main class="cartel" data-a="cartel" style="background:'+FONDOS[c.col||0]+'"><i>'+c.emo+'</i><p>Busco a '+l+'</p><small>Toca para ver el reto</small></main>';
+  return pan((c.sw?'<p class="nuevo">La baraja ha sacado otra carta para vosotros.</p>':'')+'<button class="busca" data-a="cartel" style="background:'+FONDOS[c.col||0]+'"><i>'+c.emo+'</i><span>Busca a '+l+'.<small>Toca aquí y levanta el móvil: verán este dibujo.</small></span></button>'+
+    naipe(c.k==='duelo'?'espadas':c.k==='equipo'?'bastos':'oros',rot,c.t,c.x,'<p class="libre">Con que uno pulse «Hecho», sumáis todos. Pasar es gratis.</p>',valor(c.k)),bt('hecho','Hecho')+lk('pasar','Cambiar por otro'));
 }
-function vMision(m){return pan(naipe(m.bien?'oros':'copas',m.bien?'Tu primera misión':'Misión para ti','',m.text,LIBRE),bt('mok','Hecho')+lk('motra','Cambiar por otra'))}
+function vMision(m){return pan((m.bien?vBienvenida():'')+naipe(m.bien?'oros':'copas',m.bien?'Tu primera misión':'Misión para ti','',m.text,valor(m.bien?'bien':'mision')?LIBRE:'<p class="libre">Ya has sumado dos misiones en esta ronda. Esta es por gusto, y en la próxima vuelves a sumar.</p>',valor(m.bien?'bien':'mision')),bt('mok','Hecho')+lk('motra','Cambiar por otra'))}
 function vPapel(){
   if(!PAPEL)return pan('<h1>Hay un traidor suelto</h1><p class="lema">'+(G.traidor.n>1?'Dos personas tienen':'Alguien tiene')+' una travesura secreta e inofensiva. Dentro de un rato votaremos quién es.</p><p class="libre">Mira tu papel sin que lo vea nadie.</p>',bt('verpapel','Ver mi papel'));
   var t=ME.role&&ME.role.text;
@@ -489,21 +854,31 @@ function vMercado(){
   if(c)return pan('<h1>Tu carta</h1>'+naipe('espadas','Carta',c.n,c.d),bt('usar','Usar la carta')+lk('volver','Guardarla para luego'));
   if((i.mk||0)>=3)return pan('<h1>Mercado negro</h1><p class="lema">Ya te has llevado tus tres cartas de esta noche.</p>',bt('volver','Volver'));
   if(!i.rec)return pan('<h1>Mercado negro</h1><p class="lema">Haces un recado y te llevas una carta con sorpresa. Te quedan '+(3-(i.mk||0))+'.</p>',bt('recado','Dame un recado')+lk('volver','Volver'));
-  return pan('<h1>Mercado negro</h1>'+naipe('copas','Tu recado','',i.rec,LIBRE),bt('recok','Hecho, dame mi carta')+lk('volver','Volver'));
+  return pan('<h1>Mercado negro</h1>'+naipe('copas','Tu recado','',i.rec,LIBRE),bt('recok','Hecho, dame mi carta')+lk('recno','Dejar este recado')+lk('volver','Volver'));
+}
+/* cuándo volver a mirar el móvil: con una hora concreta se puede guardar en el bolsillo */
+function vCita(){
+  var n=gente().length;
+  if(G.pausa)return '<p>El juego está en pausa y las rondas vuelven después. Mientras tanto, puedes pedir una misión.</p>';
+  if(!G.t0)return '<p>El juego arranca solo en cuanto haya 3 personas. '+(n>1?'De momento sois '+n+'.':'De momento estás tú.')+'</p>';
+  if(G.final)return '<p>Es la última ronda y vale doble. Después, los ganadores.</p>';
+  var h=proxima();
+  if(!h)return '<p>La próxima ronda está a punto de salir. Te dirá a quién buscar.</p>';
+  return '<p class="cita">Próxima ronda<b>'+h+'</b>Vuelve a mirar a esa hora: te dirá a quién buscar.</p>';
 }
 function vEspera(){
-  var p=P[PID],c=ME.ch,h=c&&c.done?'¡Conseguido!':'Hola, '+esc(p.name);
-  return pan('<div class="espera"><h2>'+h+'</h2><p>'+(G.pausa?'Pausa. Disfruta de la fiesta, seguimos en un rato.':'Sigue charlando. Mira el móvil de vez en cuando: las rondas salen solas.')+'</p><div class="marc"><span class="rojo">Rojo<b>'+marcador('rojo')+'</b></span><span class="azul">Azul<b>'+marcador('azul')+'</b></span></div>'+(p.x2?'<p>Tu próximo reto en grupo vale doble.</p>':'')+'</div>',
-    bt('dame','Dame una misión')+(mercado()?lk('mercado',ME.inv.card?'Tienes una carta sin usar':'Mercado negro'):''));
+  var p=P[PID],c=ME.ch,h=c&&c.done?'¡Conseguido!':esc(p.name)+', guarda el móvil y charla';
+  return pan('<div class="espera"><h2>'+h+'</h2>'+vCita()+'<div class="marc"><span class="rojo">Rojo<b>'+marcador('rojo')+'</b></span><span class="azul">Azul<b>'+marcador('azul')+'</b></span></div><p class="libre">Media de puntos por persona.</p>'+(p.x2?'<p>Tu próximo reto en grupo vale doble.</p>':'')+'</div>'+(ahora()-p.ts<180000?vBienvenida():''),
+    (quedan()?bt('dame','Dame una misión'):lk('dame','Otra misión por gusto, sin puntos'))+(mercado()?lk('mercado',ME.inv.card?'Tienes una carta sin usar':'Mercado negro'):''));
 }
 function vFin(){
   var r=marcador('rojo'),a=marcador('azul'),o=gente().sort(function(x,y){return total(y)-total(x)||P[x].ts-P[y].ts}).slice(0,3);
-  return '<main class="pan fin"><section><h1>'+(r===a?'¡Empate!':'¡Gana el equipo '+(r>a?'rojo':'azul')+'!')+'</h1><div class="marc"><span class="rojo">Rojo<b>'+r+'</b></span><span class="azul">Azul<b>'+a+'</b></span></div><ol class="podio">'+o.map(function(x,i){return '<li class="p'+(i+1)+'"><b>'+esc(nom(x))+'</b>'+total(x)+' puntos</li>'}).join('')+'</ol>'+(P[PID]?'<p class="lema">Tú has hecho '+total(PID)+' puntos. ¡Gracias por jugar!</p>':'')+'</section></main>';
+  return '<main class="pan fin"><section><h1>'+(r===a?'¡Empate!':'¡Gana el equipo '+(r>a?'rojo':'azul')+'!')+'</h1><div class="marc"><span class="rojo">Rojo<b>'+r+'</b></span><span class="azul">Azul<b>'+a+'</b></span></div><ol class="podio">'+o.map(function(x,i){return '<li class="p'+(i+1)+'"><b>'+esc(nom(x))+'</b>'+total(x)+' puntos</li>'}).join('')+'</ol>'+(P[PID]?'<p class="lema">Tú has hecho '+total(PID)+' puntos. ¡Gracias por jugar!</p>'+(ME.cur.fin?'<p class="lema">Con quien más has coincidido: <b>'+esc(ME.cur.fin)+'</b>. Buen momento para acercarte.</p>':''):'')+'</section></main>';
 }
 function vJugador(){
   if(FALLO)return pan('<h1>Un momento</h1><p class="lema">'+esc(FALLO)+'</p>',bt('recarga','Volver a intentarlo'));
   if(PEND)return DUP?vDup():vProvisional();
-  if(PID&&!P[PID]&&vivo.players&&vivo.game&&!uniendo){PID=null;mem('pid',null);mem('vistas',null);ME={cur:{},inv:{},notes:{},role:null,ch:null,tv:null}}
+  if(PID&&!P[PID]&&vivo.players&&vivo.game&&!uniendo){PID=null;mem('pid',null);ME={cur:{},inv:{},notes:{},role:null,ch:null,tv:null}}
   if(!PID)return vEntrada();
   if(!P[PID])return '<main class="carga"><p>Volviendo a tu sitio…</p></main>';
   if(G.fin)return vFin();
@@ -526,6 +901,7 @@ function vPanel(){
   var n=gente().length,q=!G.t0?'La primera ronda sale sola con 3 personas dentro.':G.fin?'Partida terminada.':G.pausa?'En pausa.':'Minuto '+Math.floor(minutos())+', ronda '+((G.ronda||{}).n||0)+'. Todo va solo.';
   var h='<main class="pan panel"><section><h1>Anfitrión</h1><p class="lema">'+n+' dentro. '+q+'</p>'+
     bt('pausa',G.pausa?'Seguir':'Pausar')+bt('saltar','Saltar a la siguiente ronda','sec')+
+    (ACC.final&&!G.final&&!G.fin?bt('final',conf==='final'?'Toca otra vez para confirmar':'Ir a la última ronda','sec'):'')+
     (G.fin?bt('fin','Reabrir la partida','sec',0):bt('fin',conf==='fin'?'Toca otra vez para terminar':'Terminar la partida','sec',1))+
     lk('mas',MAS?'Ocultar':'Antes de la fiesta');
   if(MAS)h+='<h2>Código QR</h2><div class="qr1">'+qr(urlJuego())+'</div>'+bt('imprimir','Imprimir tarjetas','sec')+bt('verpuerta','Poner el QR a pantalla completa','sec')+
@@ -534,7 +910,12 @@ function vPanel(){
     '<h2>Gente</h2>'+gente().map(function(u){return '<div class="fila"><b>'+esc(nom(u))+'</b>'+bt('quitar',conf===u?'¿Seguro?':'Quitar','mini',u)+'</div>'}).join('');
   return h+'</section><footer>'+lk('salir','Volver al juego')+'</footer></main>';
 }
-function vPuerta(){return '<main class="puerta" data-a="sonar"><h1 data-panel>Órdago</h1><p>Escanea, pon tu mote y conoce a la gente</p><div class="qr1">'+qr(urlJuego())+'</div><p><b>'+gente().length+'</b> dentro</p></main>'}
+function vPuerta(){
+  if(G.fin)return vFin();
+  var n=gente().length,r=!G.final&&proxima();
+  return '<main class="puerta" data-a="sonar"><div class="qr1">'+qr(urlJuego())+'</div><div class="info"><h1 data-panel>Órdago</h1><p>Escanea con la cámara, pon tu mote y conoce a la gente.</p>'+
+    (n>1?'<div class="marc"><span class="rojo">Rojo<b>'+marcador('rojo')+'</b></span><span class="azul">Azul<b>'+marcador('azul')+'</b></span></div>':'')+
+    '<p><b>'+n+'</b> dentro'+(r?'. Próxima ronda a las <b>'+r+'</b>':'')+'</p></div></main>'}
 function qr(t){var q=qrcode(0,'M');q.addData(t);q.make();return q.createSvgTag({cellSize:4,margin:8,scalable:true})}
 function hojas(){var c='<div class="tj"><b>Órdago</b><div>'+qr(urlJuego())+'</div><p>Escanea, pon tu mote y juega</p></div>',h='';for(var i=0;i<2;i++)h+='<div class="hoja">'+new Array(9).join(c)+'</div>';$('#print').innerHTML=h}
 var AC=null;
@@ -551,11 +932,15 @@ function vSetup(){
 }
 
 /* ===== PINTAR ===== */
-var last='', cacheT=0;
+var last='', cacheT=0, DEDO=0;
+document.addEventListener('pointerdown',function(){DEDO=Date.now()},true);
+['click','pointercancel'].forEach(function(n){document.addEventListener(n,function(){DEDO=0},true)});
+document.addEventListener('pointerup',function(){setTimeout(function(){DEDO=0},60)},true);
 function cachear(){if(PID&&P[PID]&&vivo.players&&vivo.game)mem('cache',JSON.stringify({P:PALL,G:G,ME:ME}))}
 window.addEventListener('pagehide',cachear);
 function pintar(){
   if(pintar.q)return;pintar.q=1;setTimeout(function(){pintar.q=0;
+    if(Date.now()-DEDO<1200)return void setTimeout(pintar,100);   /* hay un dedo en la pantalla: no se cambia el botón que está tocando */
     var h=!CFG&&!DEMO?vSetup():PANEL?vPanel():PUERTA?vPuerta():vJugador();
     document.body.className=CON||!PID&&!PEND||!CFG&&!DEMO?'':'sinred';
     clearTimeout(cacheT);cacheT=setTimeout(cachear,400);
@@ -574,22 +959,27 @@ var ACC={
   reintenta:function(){DB?DB.despertar():location.reload();unir()},
   recarga:function(){location.reload()},
   pok:function(){PEND.ok=1;mem('pend',JSON.stringify(PEND));pintar()},
-  potra:function(){PEND.t=rnd(BIENVENIDA.filter(function(x){return x!==PEND.t}));mem('pend',JSON.stringify(PEND));pintar()},
+  /* sin red y aún sin entrar: sigue habiendo misiones; al entrar cuentan como las normales, dos por ronda */
+  pmas:function(){PEND.mi=otraMision(PEND.mi);mem('pend',JSON.stringify(PEND));window.scrollTo(0,0);pintar()},
+  pmok:function(){PEND.mi=null;PEND.x=(PEND.x||0)+1;mem('pend',JSON.stringify(PEND));pintar()},
+  potra:function(){PEND.t=escoge(BIENVENIDA,PEND.t);mem('pend',JSON.stringify(PEND));pintar()},
   soyotro:function(){DUP=null;PEND.otro=1;unir();pintar()},
   soyyo:function(){PID=DUP;mem('pid',PID);DUP=null;PEND=null;mem('pend',null);DB.set('players/'+PID+'/seen',ahora());seguirme();pintar()},
-  hecho:function(){var c=vivoCh();if(!c)return;var up={},x=(P[PID]||{}).x2;
-    keys(c.members).forEach(function(u){if(!P[u])return;up['players/'+u+'/l/c'+c.id]=P[u].x2?20:10;if(P[u].x2)up['players/'+u+'/x2']=null});
-    up['ch/'+c.id+'/done']=ahora();var e=premio(up);guardar(up);aviso((x?20:10)+' puntos para cada uno.'+e)},
+  hecho:function(){var c=vivoCh();if(!c)return;var up={},x=valor(c.k);
+    keys(c.members).forEach(function(u){if(!P[u]||(P[u].l||{})['c'+c.id]!=null)return;up['players/'+u+'/l/c'+c.id]=valor(c.k,u);if(P[u].x2)up['players/'+u+'/x2']=null});
+    SEGUIDAS=0;up['ch/'+c.id+'/done']=ahora();var e=premio(up);guardar(up);aviso('¡Bien! '+x+' puntos para ti.'+e)},
   pasar:function(){var c=vivoCh();if(!c)return;var m=keys(c.members),up={};
-    if(m.length>2||(c.out||{})[PID]){
-      m.length>2?up['ch/'+c.id+'/members/'+PID]=null:up['ch/'+c.id]=null;
-      (m.length>2?[PID]:m).forEach(function(u){up['cur/'+u+'/ch']=null;if(u!==PID||!ME.cur.mi)up['cur/'+u+'/mi']=nuevaMision(otraMision())});
-    }else{var lv=nivel(m),o=RETOS.filter(function(r){return r.k===c.k&&r.l<=lv&&r.id!==c.cid}),r=rnd(o);
+    var lv=nivel(m),r=m.length>2||(c.out||{})[PID]?null:escoge(RETOS.filter(function(r){return r.k===c.k&&r.l<=lv&&r.id!==c.cid}));
+    if(!r){
+      if(m.length>2){up['ch/'+c.id+'/members/'+PID]=null;up['ch/'+c.id+'/fue/'+PID]=true}else up['ch/'+c.id]=null;
+      (m.length>2?[PID]:m).forEach(function(u){up['cur/'+u+'/ch']=null});if(!ME.cur.mi)up['cur/'+PID+'/mi']=nuevaMision(cambiada()); /* a la otra persona no se le elige misión desde aquí: este móvil no sabe cuáles ha visto */
+    }else{m.forEach(function(u){up['hist/seen/'+u+'/'+r.id]=1});
       up['ch/'+c.id+'/t']=r.t;up['ch/'+c.id+'/x']=r.x;up['ch/'+c.id+'/cid']=r.id;up['ch/'+c.id+'/sw']=true;up['ch/'+c.id+'/out/'+PID]=true}
     guardar(up);window.scrollTo(0,0)},
-  mok:function(){var m=ME.cur.mi,up={},l=(P[PID]||{}).l||{},r='m'+((G.ronda||{}).n||0)+'_',k=m.bien?'bien':!l[r+0]?r+0:!l[r+1]?r+1:null,n=m.bien?10:5;
-    up['cur/'+PID+'/mi']=null;if(k)up['players/'+PID+'/l/'+k]=n;guardar(up);aviso(k?'¡Bien! '+n+' puntos.':'¡Bien! Guarda fuerzas para la próxima ronda.')},
-  motra:function(){var m=ME.cur.mi,up={};up['cur/'+PID+'/mi']=m.bien?{id:'bien',bien:true,text:rnd(BIENVENIDA.filter(function(x){return x!==m.text}))}:nuevaMision(otraMision(m.text));guardar(up)},
+  cartel:function(){var c=vivoCh();CARTEL=c&&CARTEL!==c.id?c.id:null;window.scrollTo(0,0);pintar()},
+  mok:function(){var m=ME.cur.mi;if(!m)return;var up={},k=m.bien?'bien':hueco(),n=valor(m.bien?'bien':'mision');
+    SEGUIDAS=0;up['cur/'+PID+'/mi']=null;if(k)up['players/'+PID+'/l/'+k]=n;guardar(up);aviso(k?'¡Bien! '+n+' puntos.':'¡Bien! Guarda fuerzas para la próxima ronda.')},
+  motra:function(){var m=ME.cur.mi,up={};up['cur/'+PID+'/mi']=m.bien?{id:'bien',bien:true,text:escoge(BIENVENIDA,m.text)}:nuevaMision(cambiada(m.text));guardar(up)},
   dame:function(){var up={};up['cur/'+PID+'/mi']=nuevaMision(otraMision());guardar(up);window.scrollTo(0,0)},
   verpapel:function(){PAPEL=true;pintar()},
   papelok:function(){PAPEL=false;var u={};u['inv/'+PID+'/vis']=G.traidor.id;guardar(u)},
@@ -602,6 +992,7 @@ var ACC={
   mercado:function(){MERC=true;window.scrollTo(0,0);pintar()},
   volver:function(){if(SEL)SEL=null;else MERC=false;ELEG='';pintar()},
   recado:function(){var u={};u['inv/'+PID+'/rec']=otraMision();guardar(u)},
+  recno:function(){var u={};u['inv/'+PID+'/rec']=null;MERC=false;guardar(u)},   /* pasar también es gratis aquí: ni cuesta un recado ni se avisa a nadie */
   recok:function(){var u={};u['inv/'+PID+'/rec']=null;u['inv/'+PID+'/mk']=(ME.inv.mk||0)+1;u['inv/'+PID+'/card']=rnd(keys(CARTAS));guardar(u)},
   usar:function(){var c=ME.inv.card,u={};
     if(CARTAS[c].q){SEL=c;ELEG='';return pintar()}
@@ -620,9 +1011,11 @@ var ACC={
   pausa:function(){if(viejo(G))return;if(!G.pausa)return DB.set('game/pausa',ahora());var d=ahora()-G.pausa,u={'game/pausa':null};if(G.t0){u['game/t0']=G.t0+d;u['game/next']=(G.next||0)+d}DB.multi(u)},
   saltar:function(){if(!G.t0)return aviso('Todavía no ha empezado: hacen falta 3 personas.');if(G.pausa)return aviso('Antes pulsa «Seguir».');
     var u={'game/next':0};if(G.voto)u['game/voto/until']=0;DB.multi(u);setTimeout(tick,300);aviso('Siguiente ronda en camino.')},
-  fin:function(v){if(+v){if(!seguro('fin'))return;DB.set('game/fin',true)}else DB.multi({'game/fin':null,'game/act':ahora(),'game/next':ahora()+60000})},
+  fin:function(v){if(+v){if(!seguro('fin'))return;DB.set('game/fin',true)}else DB.multi({'game/fin':null,'game/final':null,'game/ult':FINAL_SOLO?((G.ronda||{}).n||0)+6:null,'game/act':ahora(),'game/next':ahora()+60000})},   /* reabrir da seis rondas más, cerca de una hora */
+  final:function(){if(!G.t0)return aviso('Todavía no ha empezado: hacen falta 3 personas.');if(G.pausa)return aviso('Antes pulsa «Seguir».');if(G.final)return aviso('La última ronda ya está en marcha.');if(!seguro('final'))return;
+    var u={'game/ult':0,'game/next':0};if(G.voto)u['game/voto/until']=0;DB.multi(u);setTimeout(tick,300);aviso('Última ronda en camino. En diez minutos sale el ganador.')},
   mas:function(){MAS=!MAS;pintar()},
-  fast:function(){var a=!G.fast,u={'game/fast':a||null};if(G.t0){var m=minutos();u['game/t0']=(G.pausa||ahora())-m*60000/(a?10:1);u['game/next']=ahora()+(a?15000:CADA*60000)}DB.multi(u)},
+  fast:function(){var a=!G.fast,u={'game/fast':a||null};if(G.t0){var m=minutos();u['game/t0']=(G.pausa||ahora())-m*60000/(a?10:1);u['game/next']=ahora()+(a?15000:cada()*60000)}DB.multi(u)},
   reset:function(){if(!seguro('reset'))return;var u={};['players','priv','cur','role','spy','inv','notes','ch','votes','likes','tv','hist'].forEach(function(k){u[k]=null});u.game={id:newId(),ts:ahora(),act:ahora(),cnt:{rojo:0,azul:0}};DB.multi(u);aviso('Partida nueva y limpia.')},
   quitar:function(u){if(!seguro(u))return;var o={};['players','cur','role','inv','notes'].forEach(function(k){o[k+'/'+u]=null});DB.multi(o)},
   imprimir:function(){hojas();window.print()},
@@ -649,7 +1042,19 @@ var dormido=0;
 document.addEventListener('visibilitychange',function(){if(document.hidden){dormido=Date.now();cachear();return}despierta();if(DB&&(!CON||Date.now()-dormido>20000))DB.despertar();latido();setTimeout(tick,1500);pintar()});
 window.addEventListener('hashchange',function(){location.reload()});
 window.addEventListener('online',function(){if(DB)DB.despertar();else if(CFG)conectar()});
-function latido(){if(DB&&CON&&PID&&vivo.players&&P[PID]&&!document.hidden)DB.set('players/'+PID+'/seen',ahora()).catch(function(){})}
+var PULSO=0;
+function latido(){if(!DB||!CON||!PID||!vivo.players||!P[PID]||document.hidden)return;if(!PULSO)PULSO=Date.now();var f=function(){PULSO=0};DB.set('players/'+PID+'/seen',ahora()).then(f,f)}
+/* Vigía. Firebase, tras varios fallos, puede esperar hasta 5 minutos para reintentar, y no nota una conexión muerta que sigue «abierta».
+   Aquí se fuerza una conexión nueva a los 20 s sin red, o si algo enviado lleva 15 s sin respuesta; cada vez más espaciado, máximo 1 minuto. */
+var vig={t:0,e:20000};
+function vigia(){
+  if(!DB||document.hidden){vig.t=0;return}
+  var n=Date.now(),mudo=CON&&(PULSO&&n-PULSO>15000||keys(VUELA).some(function(k){return n-VUELA[k]>15000}));
+  if(CON&&!mudo&&vivo.game&&vivo.players&&!uniendo){vig={t:0,e:20000};return}
+  if(!vig.t)vig.t=mudo?n-vig.e:n;
+  if(n-vig.t<vig.e)return;
+  vig={t:n,e:Math.min(60000,vig.e*1.5+Math.random()*3000)};PULSO=0;DB.despertar();
+}
 
 /* ===== INVITADOS DE MENTIRA (solo demo) ===== */
 var BN=['Manu','Lucía','Pablo','Carmen','Javi','Marta','Nerea','Hugo'];
@@ -661,12 +1066,13 @@ function bots(){
 }
 
 /* ===== ARRANQUE ===== */
+try{navigator.serviceWorker.addEventListener('message',function(e){if(e.data==='version'&&e.ports[0])e.ports[0].postMessage(VER)})}catch(e){}
 function arrancar(){
-  DB.on('.info/serverTimeOffset',function(v){OFF=v||0});
-  DB.on('.info/connected',function(v){CON=!!v;if(CON){latido();repasar();unir()}pintar()});
-  DB.on('players',function(v){PALL=v||{};vivo.players=1;filtrar();unir();pintar()});
-  DB.on('game',function(v){var r=(G.ronda||{}).id;G=v||{};if(DEMO&&G.id&&!G.fast)DB.set('game/fast',true);vivo.game=1;filtrar();seguirVoto();escuchas();repasar();unir();if(PUERTA&&r&&G.ronda&&G.ronda.id!==r)gong();pintar()});
-  seguirme();setInterval(tick,DEMO?2000:4000);setInterval(latido,45000);
+  DB.on('.info/serverTimeOffset',function(v){OFF=v||0;mem('off',OFF)});
+  DB.on('.info/connected',function(v){CON=!!v;if(CON){repasar();latido();unir()}pintar()});
+  DB.on('players',function(v){PALL=encima('players',v)||{};vivo.players=1;filtrar();unir();pintar()});
+  DB.on('game',function(v){var r=(G.ronda||{}).id;G=encima('game',v)||{};if(DEMO&&G.id&&!G.fast)DB.set('game/fast',true);vivo.game=1;filtrar();seguirVoto();escuchas();repasar();unir();if(PUERTA&&r&&G.ronda&&G.ronda.id!==r)gong();pintar()});
+  seguirme();setInterval(tick,DEMO?2000:4000);setInterval(latido,45000);setInterval(vigia,5000);
 }
 function conectar(){
   if(conectar.ya)return;conectar.ya=1;
@@ -675,7 +1081,7 @@ function conectar(){
   function lista(){DB=fireDB();arrancar()}
   a.onAuthStateChanged(function(u){if(!u||ido)return;ido=true;UID=u.uid;
     var d=firebase.database();
-    (function alta(){d.ref('hosts/'+UID).set(PIN).then(function(){mem('alta',UID);FALLO='';if(!DB)lista();else pintar()},function(){FALLO='El juego aún no está abierto. Falta publicar las reglas de la base de datos en Firebase.';pintar();setTimeout(alta,8000)})})();
+    (function alta(){d.ref('hosts/'+UID).set(PIN).then(function(){mem('alta',UID);FALLO='';if(!DB)lista();else pintar()},function(){if(!(PID&&P[PID]))FALLO='El juego aún no está abierto. Falta publicar las reglas de la base de datos en Firebase.';pintar();setTimeout(alta,8000)})})();
     if(mem('alta')===UID)lista();   /* ya estuvo dentro: no espera a nadie */
   });
   (function entra(){a.setPersistence('local').catch(function(){}).then(function(){if(!a.currentUser)return a.signInAnonymously()}).catch(function(e){
@@ -683,7 +1089,7 @@ function conectar(){
     setTimeout(entra,3000)})})();
 }
 (function(){ /* lo último que se vio, para pintar algo útil al instante aunque no haya red */
-  var c=PID&&memo('cache');if(c&&c.P){PALL=c.P;G=c.G||{};ME=c.ME||ME;filtrar()}
+  var c=PID&&memo('cache');if(c&&c.P){PALL=c.P;G=c.G||{};ME=c.ME||ME;filtrar();COLA.forEach(function(e){if(e.g===G.id)aplicar(e.up)})}
   if(PANEL)HOK=DEMO||!!PIN&&mem('panel')===PIN;
   if(!CFG&&!DEMO)SRC='';else if(!PUERTA&&!PANEL)pintar();
 })();
