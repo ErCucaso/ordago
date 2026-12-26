@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0a0d17"><meta name="robots" content="noindex"><title>Órdago</title><link rel="icon" href="data:,">
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0a0d17"><meta name="robots" content="noindex"><title>Corrillo</title><link rel="icon" href="data:image/svg+xml;base64,PHN2ZyBjbGFzcz0ibWFyY2EiIGFyaWEtaGlkZGVuPSJ0cnVlIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiBmaWxsPSIjZjRiODFjIj48Y2lyY2xlIGN4PSI2MC43IiBjeT0iNzguMSIgcj0iMTIiLz48Y2lyY2xlIGN4PSIzNS4zIiBjeT0iODUuMSIgcj0iMTIiLz48Y2lyY2xlIGN4PSIxNS4wIiBjeT0iNjUuNiIgcj0iMTIiLz48Y2lyY2xlIGN4PSIxNS4wIiBjeT0iMzQuNCIgcj0iMTIiLz48Y2lyY2xlIGN4PSIzNS4zIiBjeT0iMTQuOSIgcj0iMTIiLz48Y2lyY2xlIGN4PSI2MC43IiBjeT0iMjEuOSIgcj0iMTIiLz48Y2lyY2xlIGN4PSI4NyIgY3k9IjUwIiByPSIxMiIvPjwvc3ZnPg==">
 <style>:root{--mesa:#0a0d17;--mesa2:#04050a;--papel:#fbf3dd;--tinta:#1b1a17;--oro:#f4b81c;--rojo:#d13a26;--azul:#2a6ae0;--tit:"Bowlby One","Arial Black",system-ui,sans-serif;--tx:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 *{box-sizing:border-box;margin:0}
 html{-webkit-text-size-adjust:100%;background:var(--mesa)}
@@ -81,7 +81,7 @@ radial-gradient(120% 50% at 50% 0,#1d3a3a,transparent)}
 @media (min-height:700px){.naipe .txt{font-size:1.6rem}.naipe h2{font-size:clamp(1.5rem,7.400vw,2rem)}}
 button.busca{width:100%;text-align:left;border:0;font-weight:500;line-height:1.3}.busca small{display:block;font-size:1rem;margin-top:4px}
 .cartel{position:fixed;inset:0;z-index:8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3vh;padding:20px;text-align:center;color:var(--tinta);cursor:pointer}
-.cartel i{font-style:normal;font-size:min(68vw,46vh);line-height:1.1}.cartel p{font:400 2rem/1.15 var(--tit);overflow-wrap:anywhere}.cartel small{font-size:1.1rem;font-weight:600}
+.cartel i{font-style:normal;font-size:min(68vw,46vh);line-height:1.1}.cartel p{font:400 2rem/1.15 var(--tit);overflow-wrap:anywhere}.cartel small{font-size:1.1rem;font-weight:600}.cartel strong{position:absolute;top:env(safe-area-inset-top);left:0;padding:16px 18px;font:400 1.2rem/1.12 var(--tit)}
 .puerta{align-items:center}.puerta .info{width:100%;max-width:480px}.puerta .marc{margin:16px 0}
 /* ordenador, tele o proyector: todo crece y se centra en vez de dejar hueco */
 @media (min-width:900px) and (min-height:560px){
@@ -90,10 +90,26 @@ html{font-size:clamp(18px,2.700vh,40px)}body{font-size:1.25rem}#app{max-width:38
 .naipe .txt{font-size:1.6rem}.naipe h2{font-size:2rem}.naipe i{width:2.400rem;height:2.400rem}
 #app:has(.puerta){max-width:none}.puerta{flex-direction:row;gap:5vw;padding:4vh 5vw;text-align:left}
 .puerta .qr1{width:min(80vh,44vw);max-width:none;margin:0;flex:none}.puerta .info{max-width:24rem}.puerta h1{font-size:4.400rem}.puerta .info>p{font-size:1.7rem}.puerta .marc{text-align:center}.puerta .marc b{font-size:4rem}}
+/* cuestionario: todo se contesta con el pulgar */
+.quiz h1{margin-bottom:8px}.quiz .lema{font-size:1.15rem;margin-bottom:16px}
+.quiz .op{min-height:56px;font-size:1.15rem;border-color:#fbf3dd80}.quiz .op.on{border-color:var(--oro)}
+.lista{display:flex;flex-direction:column;gap:12px}.lista small{display:block;font-size:1rem;font-weight:500;margin-top:2px}.lista .op{width:100%;min-height:68px;font-size:1.3rem;text-align:left;padding:10px 20px}
+.gente{display:grid;grid-template-columns:1fr 1fr;gap:8px}.gente .op{min-height:52px;padding:6px 10px;overflow-wrap:anywhere;line-height:1.15}
+.top .lnk{min-height:44px;padding:4px 8px;font-size:1rem}
+@media (max-width:350px),(max-height:620px){.quiz h1{font-size:1.7rem}.quiz .lema{font-size:1rem;margin-bottom:10px}.quiz .op{min-height:46px;font-size:1rem;padding:4px 11px}.quiz .chips{gap:7px}.lista{gap:8px}.lista .op{min-height:56px;font-size:1.15rem}}
+.nombre{font-size:clamp(2.3rem,12vw,3.6rem);color:var(--oro);margin-bottom:12px}
+.top strong{flex:none;white-space:nowrap}.top .yo{min-width:0;flex-wrap:wrap;justify-content:flex-end;gap:4px 10px}.yo small{flex-basis:100%;text-align:right;font-size:.95rem;font-weight:500;line-height:1.1}.yo small b{letter-spacing:.08em;color:var(--oro)}
+.dos{display:flex;gap:8px}.dos .lnk{flex:1;padding:4px;font-size:1rem!important}
+.codigo{display:flex;gap:10px}.codigo input{flex:1;min-width:0;font-size:1.8rem;letter-spacing:.3em;text-align:center}.codigo button{flex:none;min-width:92px;font-size:1.2rem}
+@media (max-width:350px),(max-height:620px){h1{font-size:1.65rem;margin-bottom:10px}.lema{font-size:1.1rem;margin-bottom:14px}.codigo input{min-height:58px}}
+.hora{color:var(--oro);font:400 1.25em/1 var(--tit)}.esperando section>.lnk{display:block;margin:0 auto;font-size:1rem;min-height:44px}
+
+.marca{height:1.05em;width:auto;vertical-align:-.17em;margin-right:.28em}.logo svg{display:block;height:92px;margin:0 0 10px}
+@media (max-width:350px){.logo{font-size:2.8rem}}@media (max-height:620px){.logo svg{height:64px}}
 </style></head>
-<body><div id="red" role="status">Sin conexión. Tranqui, tus puntos están guardados.</div><div id="app"><main class="pan entrada"><section><h1 class="logo" data-panel>Órdago</h1><p class="lema">Tu móvil te da pequeñas misiones para conocer a la gente de esta fiesta.</p><label for="in">Tu mote</label><input id="in" maxlength="14" autocomplete="off" autocapitalize="words" enterkeyhint="go" placeholder="Escríbelo aquí"><p class="libre">Con el mote basta. No hay que instalar nada.</p></section><footer><button data-a="entrar">Entrar</button></footer></main></div><div id="aviso" role="status"></div><div id="print"></div>
+<body><div id="red" role="status">Sin conexión. Tranqui, tus puntos están guardados.</div><div id="app"><main class="pan entrada"><section><h1 class="logo" data-panel><svg class="marca" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><circle cx="60.7" cy="78.1" r="12"/><circle cx="35.3" cy="85.1" r="12"/><circle cx="15.0" cy="65.6" r="12"/><circle cx="15.0" cy="34.4" r="12"/><circle cx="35.3" cy="14.9" r="12"/><circle cx="60.7" cy="21.9" r="12"/><circle cx="87" cy="50" r="12"/></svg>Corrillo</h1><p class="lema">Tu móvil te da pequeñas misiones para conocer a la gente de esta fiesta.</p><label for="in">Tu nombre</label><input id="in" maxlength="14" autocomplete="off" autocapitalize="words" enterkeyhint="go" placeholder="Escríbelo aquí"><p class="libre">Con el nombre basta. No hay que instalar nada.</p></section><footer><button data-a="entrar">Entrar</button></footer></main></div><div id="aviso" role="status"></div><div id="print"></div>
 <script>/* pinta la pantalla correcta antes de que cargue el resto */
-try{var d=/demo|anfitrion|puerta/.test(location.hash);if(d||localStorage.getItem('ordago-pid'))document.getElementById('app').innerHTML='<main class="carga"><p>'+(d?'Barajando…':'Volviendo a tu sitio…')+'</p></main>'}catch(e){}
+try{var d=/demo|anfitrion|puerta|t=/.test(location.hash);if(d||localStorage.getItem('ordago-pid'))document.getElementById('app').innerHTML='<main class="carga"><p>'+(d?'Barajando…':'Volviendo a tu sitio…')+'</p></main>'}catch(e){}
 document.addEventListener('click',function f(e){if(window.ACC)document.removeEventListener('click',f);else if(e.target.dataset.a==='entrar')window.TOCO=1})</script>
 <script>/* ===== CONTENIDO =====
    l: 0 suave (llegada y primeros 20 min) · 1 media · 2 media con más ritmo · 3 fuerte, nunca sale sola
@@ -382,6 +398,153 @@ var RETOS=[
 /* FUERTE: solo si alguien la pide, el juego nunca la reparte */
 {id:'e23',k:'equipo',l:3,tipo:'reto',tema:'cuerpo',app:true,t:'La entrada triunfal',x:'Preparad una entrada de equipo como en una final: paso, gesto y sonido. Hacedla todos juntos.'}
 ];
+/* GUSTOS del cuestionario. t: texto del botón · f: cómo suena en «A Jules le gusta …». Los id no se cambian: se guardan en el perfil */
+var GUSTOS=[
+{id:'musica',t:'Música y conciertos',f:'escuchar música'},
+{id:'pelis',t:'Pelis y series',f:'ver pelis y series'},
+{id:'viajar',t:'Viajar',f:'viajar'},
+{id:'cocina',t:'Cocinar',f:'cocinar'},
+{id:'comer',t:'Salir a comer',f:'salir a comer'},
+{id:'mesa',t:'Juegos de mesa',f:'jugar a juegos de mesa'},
+{id:'videojuegos',t:'Videojuegos',f:'jugar a videojuegos'},
+{id:'deporte',t:'Deporte',f:'el deporte'},
+{id:'animales',t:'Animales',f:'estar con animales'},
+{id:'leer',t:'Leer',f:'leer'},
+{id:'naturaleza',t:'Monte y playa',f:'ir al monte y a la playa'},
+{id:'crear',t:'Dibujar, fotos, manualidades',f:'crear cosas'}
+];
+/* PERSONALES: misiones con una persona concreta. {n} es su nombre y nunca va detrás de «y» ni de «o».
+   g: solo si ESA persona marcó el gusto · h: lo que tienen que aceptar LOS DOS ('bailar' o 'retos'). Sin h, solo es charlar.
+   Sin suponer el género de nadie. */
+var PERSONALES=[
+{id:'p_todos1',l:0,x:'Busca a {n} y averigua qué canción pondría ahora mismo.'},
+{id:'p_todos2',l:0,x:'Pregúntale a {n} qué es lo mejor que ha comido estos días.'},
+{id:'p_todos3',l:0,x:'Busca a {n} y descubrid una serie o película que os guste a los dos.'},
+{id:'p_todos4',l:0,x:'Pregúntale a {n} si es más de playa o de montaña, y dile qué eliges tú.'},
+{id:'p_todos5',l:0,x:'Busca a {n} y encontrad una comida que no os guste a ninguno de los dos.'},
+{id:'p_todos6',l:0,x:'Pregúntale a {n} cuál es su plan perfecto para un domingo.'},
+{id:'p_todos7',l:0,x:'Busca a {n} y descubrid tres cosas que tengáis en común. Las fáciles también valen.'},
+{id:'p_todos8',l:0,x:'Pregúntale a {n} qué sitio de la ciudad le recomendaría a alguien que viene por primera vez.'},
+{id:'p_todos9',l:0,x:'Busca a {n} y averigua si es más de dulce o de salado. Intenta acertarlo antes.'},
+{id:'p_todos10',l:0,x:'Pregúntale a {n} qué le hizo reír hace poco.'},
+{id:'p_todos11',l:0,x:'Busca a {n} y averigua si es más de madrugar o de trasnochar.'},
+{id:'p_todos12',l:0,x:'Pregúntale a {n} qué bar o cafetería recomienda y qué hay que pedir allí.'},
+{id:'p_todos13',l:0,x:'Busca a {n} y descubrid algo que hayáis hecho los dos esta semana.'},
+{id:'p_todos14',l:0,x:'Pregúntale a {n} cuál es la última cosa que le han recomendado y si acertaron.'},
+{id:'p_todos15',l:0,x:'Busca a {n} y votad a la vez, a la de tres: ¿tortilla con cebolla o sin cebolla?'},
+{id:'p_todos16',l:0,x:'Pregúntale a {n} qué estación del año prefiere y por qué.'},
+{id:'p_todos17',l:0,x:'Busca a {n} y encontrad una canción que os sepáis los dos.'},
+{id:'p_todos18',l:0,x:'Pregúntale a {n} qué dulce de Navidad salvaría si solo pudiera quedar uno.'},
+{id:'p_todos19',l:0,x:'Busca a {n} y averiguad quién de los dos ha madrugado más hoy.'},
+{id:'p_todos20',l:0,x:'Pregúntale a {n} qué le apetece hacer el año que viene.'},
+{id:'p_todos21',l:0,x:'Busca a {n} y recomendaos una cosa cada uno: algo que ver, escuchar o comer.'},
+{id:'p_todos22',l:0,x:'Pregúntale a {n} qué cosa pequeña le alegra el día.'},
+{id:'p_todos23',l:0,x:'Busca a {n} y encontrad un sitio al que os gustaría ir a los dos.'},
+{id:'p_todos24',l:0,x:'Pregúntale a {n} qué le pone a una pizza perfecta. ¿La compartirías?'},
+{id:'p_todos25',l:0,x:'Busca a {n} y averigua qué superpoder elegiría.'},
+{id:'p_todos26',l:0,x:'Pregúntale a {n} cómo ha venido hasta aquí y cuéntale cómo has venido tú.'},
+{id:'p_todos27',l:0,x:'Busca a {n} y elegid entre los dos la canción que mejor describe esta fiesta.'},
+{id:'p_todos28',l:0,x:'Pregúntale a {n} qué se le da bien, aunque sea una tontería. Dile tú otra cosa.'},
+{id:'p_todos29',l:1,x:'Averigua el plato favorito de {n} haciendo solo preguntas de sí o no.'},
+{id:'p_todos30',l:1,x:'Pídele a {n} que piense un animal y adivínalo con diez preguntas de sí o no.'},
+{id:'p_todos31',l:1,x:'Cuéntale a {n} dos cosas ciertas y una inventada sobre ti. ¿Pilla la inventada?'},
+{id:'p_todos32',l:1,x:'Pregúntale a {n} qué haría con un año entero libre.'},
+{id:'p_todos33',l:1,x:'Busca a {n} y discutid algo sin importancia, como si el cereal con leche es una sopa.'},
+{id:'p_todos34',l:1,x:'Pregúntale a {n} de qué tema podría hablar una hora. Escucha el primer minuto.'},
+{id:'p_todos35',l:1,x:'Busca a {n} y pensad juntos un negocio absurdo, con nombre y eslogan.'},
+{id:'p_todos36',l:1,x:'Pregúntale a {n} cuál es la compra más absurda que ha hecho y cuéntale la tuya.'},
+{id:'p_todos37',l:1,x:'Busca a {n} y enseñaos algo pequeño: una palabra, un truco o un dato inútil.'},
+{id:'p_todos38',l:1,x:'Pregúntale a {n} qué invento le parece magia aunque se lo expliquen.'},
+{id:'p_todos39',l:1,x:'Busca a {n} y decid una palabra a la vez, a la de tres. Repetid hasta coincidir.'},
+{id:'p_todos40',l:1,x:'Pídele a {n} que te cuente fatal el argumento de una película. Adivina cuál es.'},
+{id:'p_todos41',l:1,x:'Busca a {n} y acordad qué tres objetos os llevaríais a una isla desierta.'},
+{id:'p_todos42',l:1,x:'Pregúntale a {n} qué norma pondría si mandara en el mundo un solo día.'},
+{id:'p_todos43',l:1,x:'Busca a {n} y presentaos a otra persona entre los dos.'},
+{id:'p_todos44',l:1,x:'Pregúntale a {n} qué quería ser de mayor. Dile qué querías ser tú.'},
+{id:'p_todos45',l:1,x:'Busca a {n} y encontrad algo en lo que no estéis de acuerdo. Defended lo contrario de lo que pensáis.'},
+{id:'p_todos46',l:2,x:'Busca a {n} e inventad cómo os conocisteis. Tiene que salir un país y un paraguas.'},
+{id:'p_todos47',l:2,x:'Pregúntale a {n} qué título tendría la película de su año.'},
+{id:'p_todos48',l:2,x:'Busca a {n} y contad una historia diciendo una palabra cada vez. Que acabe con un pato.'},
+{id:'p_todos49',l:2,x:'Pregúntale a {n} cuál ha sido su mejor momento de la noche y cuéntale el tuyo.'},
+{id:'p_todos50',l:2,x:'Busca a {n} y decid por turnos frases absurdas sin reíros. Si os reís, también vale.'},
+{id:'p_todos51',l:2,x:'Busca a {n} y comentad la fiesta como si fuera un partido, sin nombrar a nadie.'},
+{id:'p_todos52',l:2,x:'Dile a {n} algo que te haya gustado de charlar esta noche.'},
+{id:'p_todos53',l:2,x:'Busca a {n} y vended entre los dos un objeto cualquiera como si costara un millón.'},
+{id:'p_todos54',l:2,x:'Busca a {n} e inventad un club secreto: nombre y una norma absurda.'},
+{id:'p_todos55',l:2,x:'Pregúntale a {n} qué le diría a su yo de hace diez años. Una frase basta.'},
+{id:'p_musica1',l:0,g:'musica',x:'A {n} le gusta la música: pregúntale por el mejor concierto al que ha ido.'},
+{id:'p_musica2',l:0,g:'musica',x:'A {n} le gusta la música: pídele una canción para escuchar mañana.'},
+{id:'p_musica3',l:0,g:'musica',x:'A {n} le gusta la música: descubrid un grupo o artista que os guste a los dos.'},
+{id:'p_musica4',l:1,g:'musica',x:'A {n} le gusta la música: describe una canción con tres palabras, a ver si la adivina.'},
+{id:'p_musica5',l:2,g:'musica',x:'A {n} le gusta la música: elegid juntos las tres canciones que cerrarían esta fiesta.'},
+{id:'p_pelis1',l:0,g:'pelis',x:'A {n} le gustan las pelis y las series: pregúntale cuál vería otra vez desde cero.'},
+{id:'p_pelis2',l:0,g:'pelis',x:'A {n} le gustan las pelis y las series: pídele una recomendación para este fin de semana.'},
+{id:'p_pelis3',l:0,g:'pelis',x:'A {n} le gustan las pelis y las series: encontrad una que hayáis visto los dos.'},
+{id:'p_pelis4',l:1,g:'pelis',x:'A {n} le gustan las pelis y las series: cuéntale mal el argumento de una, a ver si la adivina.'},
+{id:'p_pelis5',l:2,g:'pelis',x:'A {n} le gustan las pelis y las series: cambiad juntos el final de una famosa.'},
+{id:'p_viajar1',l:0,g:'viajar',x:'A {n} le gusta viajar: pregúntale a qué sitio volvería mañana mismo.'},
+{id:'p_viajar2',l:0,g:'viajar',x:'A {n} le gusta viajar: pídele un consejo para tu próxima escapada.'},
+{id:'p_viajar3',l:0,g:'viajar',x:'A {n} le gusta viajar: encontrad un lugar en el que hayáis estado los dos.'},
+{id:'p_viajar4',l:1,g:'viajar',x:'A {n} le gusta viajar: pregúntale qué es lo más raro que ha comido fuera de casa.'},
+{id:'p_viajar5',l:2,g:'viajar',x:'A {n} le gusta viajar: planead en un minuto el viaje más absurdo posible.'},
+{id:'p_cocina1',l:0,g:'cocina',x:'A {n} le gusta cocinar: pregúntale qué plato le sale mejor.'},
+{id:'p_cocina2',l:0,g:'cocina',x:'A {n} le gusta cocinar: pídele un truco fácil para tu cocina.'},
+{id:'p_cocina3',l:0,g:'cocina',x:'A {n} le gusta cocinar: pregúntale qué haría para cenar con tres ingredientes.'},
+{id:'p_cocina4',l:1,g:'cocina',x:'A {n} le gusta cocinar: pregúntale por su mayor desastre en la cocina y cuéntale uno tuyo.'},
+{id:'p_cocina5',l:2,g:'cocina',x:'A {n} le gusta cocinar: inventad un plato con el nombre de esta fiesta.'},
+{id:'p_comer1',l:0,g:'comer',x:'A {n} le gusta salir a comer: pregúntale cuál es su sitio de confianza.'},
+{id:'p_comer2',l:0,g:'comer',x:'A {n} le gusta salir a comer: averigua qué tapa pide siempre.'},
+{id:'p_comer3',l:0,g:'comer',x:'A {n} le gusta salir a comer: encontrad un sitio que os guste a los dos.'},
+{id:'p_comer4',l:1,g:'comer',x:'A {n} le gusta salir a comer: acordad un menú perfecto con primero, segundo y postre.'},
+{id:'p_comer5',l:2,g:'comer',x:'A {n} le gusta salir a comer: haced la crítica más solemne del mundo a unas patatas fritas.'},
+{id:'p_mesa1',l:0,g:'mesa',x:'A {n} le gustan los juegos de mesa: pregúntale cuál recomienda para empezar.'},
+{id:'p_mesa2',l:0,g:'mesa',x:'A {n} le gustan los juegos de mesa: averigua a cuál no hay quien le gane.'},
+{id:'p_mesa3',l:0,g:'mesa',x:'A {n} le gustan los juegos de mesa: descubrid uno al que hayáis jugado los dos.'},
+{id:'p_mesa4',l:1,g:'mesa',x:'A {n} le gustan los juegos de mesa: jugad a piedra, papel o tijera al mejor de cinco.'},
+{id:'p_mesa5',l:2,g:'mesa',x:'A {n} le gustan los juegos de mesa: inventad uno que se juegue solo con zapatos.'},
+{id:'p_videojuegos1',l:0,g:'videojuegos',x:'A {n} le gustan los videojuegos: pregúntale a cuál ha dedicado más horas.'},
+{id:'p_videojuegos2',l:0,g:'videojuegos',x:'A {n} le gustan los videojuegos: pídele uno para alguien que no juega nunca.'},
+{id:'p_videojuegos3',l:0,g:'videojuegos',x:'A {n} le gustan los videojuegos: pregúntale cuál fue el primero que le enganchó.'},
+{id:'p_videojuegos4',l:1,g:'videojuegos',x:'A {n} le gustan los videojuegos: averigua con qué personaje se iría de fiesta.'},
+{id:'p_videojuegos5',l:2,g:'videojuegos',x:'A {n} le gustan los videojuegos: inventad cómo sería el videojuego de esta fiesta.'},
+{id:'p_deporte1',l:0,g:'deporte',x:'A {n} le gusta el deporte: pregúntale cuál practica o cuál prefiere ver.'},
+{id:'p_deporte2',l:0,g:'deporte',x:'A {n} le gusta el deporte: averigua cuál le gustaría probar.'},
+{id:'p_deporte3',l:0,g:'deporte',x:'A {n} le gusta el deporte: pregúntale por un partido o una carrera que recuerde bien.'},
+{id:'p_deporte4',l:1,g:'deporte',x:'A {n} le gusta el deporte: acordad qué cosa cotidiana debería ser olímpica.'},
+{id:'p_deporte5',l:2,g:'deporte',x:'A {n} le gusta el deporte: retransmitid durante medio minuto cómo alguien elige un canapé.'},
+{id:'p_animales1',l:0,g:'animales',x:'A {n} le gustan los animales: pregúntale cuál es su favorito y por qué.'},
+{id:'p_animales2',l:0,g:'animales',x:'A {n} le gustan los animales: averigua qué nombre le pondría a una tortuga.'},
+{id:'p_animales3',l:0,g:'animales',x:'A {n} le gustan los animales: contaos cada uno una anécdota con un animal.'},
+{id:'p_animales4',l:1,g:'animales',x:'A {n} le gustan los animales: acordad cuál sería el peor compañero de piso.'},
+{id:'p_animales5',l:2,g:'animales',x:'A {n} le gustan los animales: decidid qué animal sería cada uno en esta fiesta.'},
+{id:'p_leer1',l:0,g:'leer',x:'A {n} le gusta leer: pídele un libro que enganche desde la primera página.'},
+{id:'p_leer2',l:0,g:'leer',x:'A {n} le gusta leer: averigua dónde y cuándo lee más a gusto.'},
+{id:'p_leer3',l:0,g:'leer',x:'A {n} le gusta leer: pregúntale qué historia le habría gustado escribir.'},
+{id:'p_leer4',l:1,g:'leer',x:'A {n} le gusta leer: pregúntale a qué personaje invitaría a esta fiesta.'},
+{id:'p_leer5',l:2,g:'leer',x:'A {n} le gusta leer: inventad la primera frase de una novela que empiece en un sótano.'},
+{id:'p_naturaleza1',l:0,g:'naturaleza',x:'A {n} le gusta ir al monte y a la playa: pregúntale por un sitio que merezca la pena.'},
+{id:'p_naturaleza2',l:0,g:'naturaleza',x:'A {n} le gusta ir al monte y a la playa: averigua qué no falta nunca en su mochila.'},
+{id:'p_naturaleza3',l:0,g:'naturaleza',x:'A {n} le gusta ir al monte y a la playa: encontrad un lugar que conozcáis los dos.'},
+{id:'p_naturaleza4',l:1,g:'naturaleza',x:'A {n} le gusta ir al monte y a la playa: planead una excursión barata que os apetezca a los dos.'},
+{id:'p_naturaleza5',l:2,g:'naturaleza',x:'A {n} le gusta ir al monte y a la playa: inventad un consejo de supervivencia inútil para este sótano.'},
+{id:'p_crear1',l:0,g:'crear',x:'A {n} le gusta crear cosas: pregúntale qué es lo último que ha hecho.'},
+{id:'p_crear2',l:0,g:'crear',x:'A {n} le gusta crear cosas: averigua cómo empezó.'},
+{id:'p_crear3',l:0,g:'crear',x:'A {n} le gusta crear cosas: pregúntale qué le gustaría aprender a hacer.'},
+{id:'p_crear4',l:1,g:'crear',x:'A {n} le gusta crear cosas: imaginad juntos el cartel de esta fiesta.'},
+{id:'p_crear5',l:2,g:'crear',x:'A {n} le gusta crear cosas: inventad una obra de arte con lo que tengáis delante y ponedle título.'},
+{id:'p_bailar1',l:0,h:'bailar',x:'Busca a {n} y averiguad con qué canción salís a bailar siempre. Un paso cada uno basta.'},
+{id:'p_bailar2',l:1,h:'bailar',x:'Busca a {n} y enseñaos un paso de baile sencillo.'},
+{id:'p_bailar3',l:1,h:'bailar',x:'Busca a {n} y bailad juntos medio estribillo, cada uno a su manera.'},
+{id:'p_bailar4',l:2,h:'bailar',x:'Busca a {n} e inventad un baile de cuatro pasos. Repetidlo dos veces.'},
+{id:'p_bailar5',l:2,h:'bailar',x:'Busca a {n} y bailad diez segundos a cámara lenta, suene lo que suene.'},
+{id:'p_retos1',l:0,h:'retos',x:'Busca a {n} e inventad un saludo a distancia para el resto de la noche.'},
+{id:'p_retos2',l:1,h:'retos',x:'Busca a {n} y haced de espejo: tú te mueves despacio y la otra persona te copia. Luego cambiad.'},
+{id:'p_retos3',l:1,h:'retos',x:'Busca a {n} y seguid un ritmo con palmas. Complicadlo hasta fallar.'},
+{id:'p_retos4',l:1,h:'retos',x:'Busca a {n} y dad una palmada a la vez sin avisar. Tres seguidas y sois leyenda.'},
+{id:'p_retos5',l:2,h:'retos',x:'Busca a {n} y haced de estatua diez segundos. Ponedle un título muy solemne.'},
+{id:'p_retos6',l:2,h:'retos',x:'Busca a {n} y cruzad juntos la meta de una carrera a cámara lenta.'},
+{id:'p_retos7',l:2,h:'retos',x:'Busca a {n} y representad una profesión sin hablar, hasta que alguien la adivine.'}
+];
 /* PREGUNTAS sueltas para arrancar una charla. El juego todavía no las usa. */
 var PREGUNTAS=[
 /* suave */
@@ -462,10 +625,18 @@ var CADA=7, LUEGO=10, SUAVE=20, MEDIO=45, PRIMERA=3, ULT=18, FINAL=10;   /* minu
 var FINAL_SOLO=true;   /* false: la última ronda solo llega con el botón del panel */
 var ULTIMA={id:'fin',k:'grupo',l:0,t:'La última',x:'Contad a quién habéis conocido esta noche y cuál ha sido el mejor momento. Después, id juntos adonde esté más gente: ahí se dice quién gana.'};
 /* puntos: dependen del tipo, nunca de la intensidad. Se anuncian antes de hacer nada */
-var PTS={bien:10,mision:5,duelo:10,grupo:15,equipo:15}, POR_RONDA=2;   /* POR_RONDA: misiones de una persona que puntúan en cada ronda */
+var PTS={bien:2,mision:1,personal:10,confirma:5,duelo:10,grupo:15,equipo:15}, POR_RONDA=2;   /* bien y mision van sin confirmar: por eso valen lo mínimo. POR_RONDA: misiones por gusto que puntúan en cada ronda */
+var ESPERA=4, CAMBIOS=3, PAREJA=3, RESPIRO=12;   /* RESPIRO: minutos entre una visita y la siguiente a la misma persona. ESPERA: minutos entre misiones con nombre. CAMBIOS: cambios seguidos antes de que la siguiente valga la mitad. PAREJA: veces que alguien va a la misma persona en toda la noche */
 var CADUCA=5*3600000, FUERA=45*60000;        /* partida vieja tras 5 h sin actividad; persona ausente tras 45 min */
-var VER=2;   /* versión publicada: subirla aquí y en sw.js cada vez que se publique */
-var HASH=location.hash.slice(1), DEMO=/demo/.test(HASH), PUERTA=/puerta/.test(HASH), PANEL=/anfitrion/.test(HASH);
+/* bloques nuevos: con uno en false, el juego se comporta en eso como la versión 4 */
+var TARJETAS=true, CUESTIONARIO=true, PERSONAS=true, VERIFICAR=true;
+if(!PERSONAS){PTS.bien=10;PTS.mision=5}   /* sin misiones con nombre, puntos como en la versión 4 */
+/* NOMBRE Y LOGO: solo se cambian aquí. LOGO es un <svg viewBox="…"> en una línea, sin comillas simples; vacío, no sale nada */
+var JUEGO='Corrillo', LOGO='<svg class="marca" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><circle cx="60.7" cy="78.1" r="12"/><circle cx="35.3" cy="85.1" r="12"/><circle cx="15.0" cy="65.6" r="12"/><circle cx="15.0" cy="34.4" r="12"/><circle cx="35.3" cy="14.9" r="12"/><circle cx="60.7" cy="21.9" r="12"/><circle cx="87" cy="50" r="12"/></svg>';
+var MARCA=LOGO+JUEGO;
+var VER=6;   /* versión publicada: subirla aquí y en sw.js cada vez que se publique */
+/* #t=<id>.<nombre>: tarjeta personal. El nombre no puede confundirse con las demás palabras del enlace */
+var HASH=location.hash.slice(1), CARTA=(HASH.match(/(?:^|&)t=([a-z0-9]{6,16}\.[^&]+)/)||[])[1], MODO=HASH.replace(/(^|&)t=[^&]*/,''), DEMO=/demo/.test(MODO), PUERTA=/puerta/.test(MODO), PANEL=/anfitrion/.test(MODO);
 var $=function(s,r){return (r||document).querySelector(s)};
 var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';'})};
 var keys=function(o){return o?Object.keys(o):[]};
@@ -512,6 +683,7 @@ function demoDB(){
     set:function(p,v){tree=leer();put(p,v);fire();return Promise.resolve()},
     multi:function(o){tree=leer();keys(o).forEach(function(p){put(p,o[p])});fire();return Promise.resolve()},
     tx:function(p,f){tree=leer();var v=f(get(p));if(v===undefined)return Promise.resolve({ok:false,val:get(p)});put(p,v);fire();return Promise.resolve({ok:true,val:v})},
+    leer:function(p){return Promise.resolve(get(p))},
     despertar:function(){}};
 }
 function fireDB(){
@@ -523,13 +695,16 @@ function fireDB(){
     set:function(p,v){return d.ref(p).set(v)},
     multi:function(o){return d.ref().update(o)},
     tx:function(p,f){return d.ref(p).transaction(f,null,false).then(function(r){return {ok:r.committed,val:r.snapshot.val()}})},
+    leer:function(p){return d.ref(p).once('value').then(function(s){return s.val()})},
     despertar:function(){d.goOffline();d.goOnline()}};
 }
 
 /* ===== ESTADO ===== */
 var PALL={}, P={}, G={};      /* todos los registros, jugadores de esta partida y estado del juego */
 var PID=mem('pid');           /* quién soy: sobrevive a recargas y bloqueos */
-var ME={cur:{},inv:{},notes:{},role:null,ch:null,tv:null}, listo={}, vivo={};
+var ME={cur:{},inv:{},notes:{},pide:{},role:null,ch:null,tv:null}, CITAS={}, MET={}, listo={}, vivo={};
+var DEVI=mem('dev')||newId();mem('dev',DEVI);   /* este móvil: distingue a dos que usan la misma tarjeta */
+var LISTA=memo('lista')||{};   /* confirmados: {<PID>:nombre}. Está en la base, nunca en esta página */
 var PEND=memo('pend'), DUP=null, SEL=null, ELEG='', MERC=false, PAPEL=false, FALLO='';
 var viejo=function(g){return !g||!g.id||ahora()-(g.act||g.ts||0)>CADUCA};
 function filtrar(){P={};if(viejo(G))return;keys(PALL).forEach(function(u){var p=PALL[u];if(p&&p.name&&p.g===G.id)P[u]=p})}
@@ -545,15 +720,38 @@ var nivel=function(us){return us.reduce(function(n,u){return Math.min(n,nivelP(u
 var total=function(u){var l=(P[u]||{}).l||{};return keys(l).reduce(function(s,k){return s+(+l[k]||0)},0)};
 var gente=function(){return keys(P)};
 var activos=function(){return gente().filter(function(u){return ahora()-(P[u].seen||0)<FUERA})};
+/* lo que cada persona contestó. Sin contestar, juega normal y en suave */
+var perfil=function(u){return (P[u]||{}).perfil||{}};
+var observa=function(u){return !!(perfil(u).h||{}).observar};                                  /* solo misiones sueltas: ni visitas ni grupos */
+var visitable=function(u){var h=perfil(u).h;return !observa(u)&&!(P[u]||{}).duda&&(!keys(h).length||!!h.hablar)};  /* se le puede mandar a alguien, y mandarle a él */
+var conoce=function(a,b){return !!((perfil(a).c||{})[b]||(perfil(b).c||{})[a])};                 /* basta con que lo marque uno */
+var pideDe=function(r){return r.h||(r.tema==='baile'?'bailar':r.tipo==='reto'?'retos':'')};
+var apto=function(r,us){var k=pideDe(r);return !k||us.every(function(u){var h=perfil(u).h;return !keys(h).length||!!h[k]})};
 function mediana(a){if(!a.length)return 0;a=a.slice().sort(function(x,y){return x-y});return a[Math.floor((a.length-1)/2)]}
 function marcador(c){var m=gente().filter(function(u){return P[u].team===c}),e=(G.eq||{})[c]||{};var s=m.reduce(function(s,u){return s+total(u)},0),x=keys(e).reduce(function(s,k){return s+(+e[k]||0)},0);var j=m.filter(function(u){return total(u)>0}).length;return m.length?Math.max(0,Math.round(s/(j||1))+x):0}   /* media de quienes han jugado: pasar de todo no perjudica a tu equipo */
 
 /* lo que se enseña antes es lo mismo que se paga después */
 function hueco(){var l=(P[PID]||{}).l||{},r='m'+((G.ronda||{}).n||0)+'_';for(var i=0;i<POR_RONDA;i++)if(!l[r+i])return r+i;return null}
-var quedan=function(){var l=(P[PID]||{}).l||{},r='m'+((G.ronda||{}).n||0)+'_',n=0;for(var i=0;i<POR_RONDA;i++)if(!l[r+i])n++;return n};
+/* cuándo se vuelve a poder pedir una misión con nombre */
+var libre=function(){var t=0;keys(CITAS).forEach(function(k){var c=CITAS[k];if(c.a===PID&&c.ok>t)t=c.ok});return t+ESPERA*60000/vel()};
+var quedan=function(){if(PERSONAS)return ahora()>=libre()&&buscaPareja(PID)?1:0;var l=(P[PID]||{}).l||{},r='m'+((G.ronda||{}).n||0)+'_',n=0;for(var i=0;i<POR_RONDA;i++)if(!l[r+i])n++;return n};
+var cuando=function(){if(!PERSONAS||ahora()>=libre())return '';var d=new Date(libre()+59999-OFF);return d.getHours()+':'+('0'+d.getMinutes()).slice(-2)};
 var valor=function(t,u){ /* t: bien, mision, duelo, grupo o equipo; u: de quién, por defecto yo */
-  if(t==='bien')return PTS.bien;if(t==='mision')return quedan()?PTS.mision:0;
+  if(t==='bien')return PTS.bien;if(t==='mision')return hueco()?PTS.mision:0;
+  if(t==='personal')return quedan()?(cambios()>CAMBIOS?PTS.personal/2:PTS.personal):0;if(t==='confirma')return PTS.confirma;
   return (PTS[t]||PTS.duelo)*(G.final?2:1)*((P[u||PID]||{}).x2?2:1)};
+
+var porNombre=function(){var p=P[PID];return p&&p.num?'Aquí eres «'+p.name+'», porque ya hay otra persona con ese nombre.':''};
+var vale=function(m){return m.con?m.v:valor(m.bien?'bien':'mision')};   /* lo que paga una misión ya repartida */
+var cambios=function(n){ /* cambios seguidos: sobreviven a una recarga y se olvidan al hacer una misión o a los 10 minutos */
+  if(n!=null){mem('seg',n?JSON.stringify({n:n,ts:Date.now()}):null);return n}var s=memo('seg');return s&&Date.now()-s.ts<600000?s.n:0};
+var COMO='Pulsa «Ya está» y la otra persona lo confirma con un toque en su móvil. ¿Sin cobertura? Escribe el código de su pantalla.';
+function LIMITE(){var n=cambios();if(!PERSONAS||!PID||observa(PID))return '';
+  return !quedan()&&!cuando()&&parejas(PID,true).length?'La gente nueva para ti acaba de tener visita. Prueba en unos minutos; mientras, juega por gusto.':!quedan()&&!cuando()?'Ahora mismo no queda gente nueva para ti. Sumarás con la próxima ronda; mientras, juega por gusto.':!quedan()?'A las '+cuando()+' vuelves a sumar con gente nueva. Mientras, juega por gusto.':
+    n===CAMBIOS?'Si cambias otra vez, la siguiente vale la mitad.':n>CAMBIOS?'Llevas varios cambios: ahora vale la mitad. Al hacer una, vuelve a valer entera.':
+    'Hay una misión con puntos cada '+ESPERA+' minutos. Cambiar es gratis hasta '+CAMBIOS+' veces seguidas.'}
+/* Código de cada persona: sale del jugador, la partida y la hora, así que los dos móviles lo calculan sin red */
+function codigo(u,d){var s=u+'|'+G.id+'|'+(Math.floor(ahora()/600000)+(d||0)),h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}h^=h>>>15;h=Math.imul(h,2246822507);h^=h>>>13;return String(1000+(h>>>0)%9000)}
 
 var porEquipo=function(){var p=P[PID];return p?'Te ha tocado el equipo '+p.team+' porque era el que tenía menos gente. Lo que hagas suma para los dos: para ti y para tu equipo.':''};
 var porPuntos=function(){var n=((P[PID]||{}).l||{}).ini;return n?'Empiezas con '+n+' puntos, a mitad de la tabla, para que llegar más tarde no te deje atrás.':''};
@@ -571,12 +769,12 @@ function encima(r,v){ /* lo que llega del servidor en la ruta r, con lo pendient
   return v&&typeof v==='object'&&!keys(v).length?null:v;
 }
 function aplicar(up){ /* una acción propia, sobre lo que este móvil tiene en memoria */
-  var a={players:PALL,game:G,ch:{},tv:{}},h=ME.ch&&ME.ch.id,z=votoId;
+  var a={players:PALL,game:G,ch:{},tv:{},citas:CITAS,hist:{met:MET},conf:{}},h=ME.ch&&ME.ch.id,z=votoId;
   if(PID)['cur','inv','notes','role'].forEach(function(k){a[k]={};a[k][PID]=ME[k]});
-  if(h)a.ch[h]=ME.ch;if(z&&PID){a.tv[z]={};a.tv[z][PID]=ME.tv}
+  if(PID)a.conf[PID]=ME.pide||{};if(h)a.ch[h]=ME.ch;if(z&&PID){a.tv[z]={};a.tv[z][PID]=ME.tv}
   keys(up).forEach(function(k){pon(a,k.split('/'),up[k])});
   if(PID)['cur','inv','notes','role'].forEach(function(k){var v=(a[k]||{})[PID];ME[k]=v||(k==='role'?null:{})});
-  if(h)ME.ch=(a.ch||{})[h]||null;if(z&&PID)ME.tv=((a.tv||{})[z]||{})[PID]||null;
+  if(PID)ME.pide=(a.conf||{})[PID]||{};if(h)ME.ch=(a.ch||{})[h]||null;if(z&&PID)ME.tv=((a.tv||{})[z]||{})[PID]||null;
   if(!ME.cur.ch)ME.ch=null;
   filtrar();pintar();
 }
@@ -591,7 +789,7 @@ function enviar(e){ /* sin conexión no se entrega nada a Firebase: espera en la
 function quita(e){delete VUELA[e.k];COLA=COLA.filter(function(x){return x.k!==e.k});mem('cola',JSON.stringify(COLA))}
 /* Pasados 2 minutos sin red la ronda ya es otra: solo se envía lo que es de cada uno (alta, puntos, su misión, sus cartas)
    y se descarta lo que tocaría el grupo de los demás. */
-var suyo=function(k){return /^players\/[^\/]+(\/l\/.+|\/x2)?$|^notes\/|^game\/eq\//.test(k)||k==='cur/'+PID||k==='cur/'+PID+'/mi'||k.indexOf('inv/'+PID+'/')===0};
+var suyo=function(k){return /^players\/[^\/]+(\/l\/.+|\/x2|\/perfil.*)?$|^conf\/|^citas\/|^hist\/met\/|^notes\/|^game\/eq\//.test(k)||k==='cur/'+PID||k==='cur/'+PID+'/mi'||k.indexOf('inv/'+PID+'/')===0};
 function repasar(){ /* al volver la red o tras una recarga, envía lo que se quedó a medias */
   if(!vivo.game||!CON)return;
   COLA.slice().forEach(function(e){
@@ -601,12 +799,100 @@ function repasar(){ /* al volver la red o tras una recarga, envía lo que se que
     enviar(e)});
 }
 
+/* ===== TARJETAS PERSONALES =====
+   Abrir una tarjeta nunca cambia nada por sí solo: siempre pregunta. TAR es la tarjeta abierta (o la última usada, si se ha borrado la partida).
+   QUIEN: null | 'lista' (elige su nombre) | 'texto' (lo escribe) | 'ocupada' (esa tarjeta ya la usa otro móvil) | 'parecido' (ha escrito un nombre de la lista) */
+var TAR=null, QUIEN=null, DUDO=null;
+function limpio(n){return String(n||'').replace(/\s+/g,' ').trim().slice(0,14)}
+if(TARJETAS){
+  if(CARTA)try{TAR={id:'t'+CARTA.split('.')[0],n:limpio(decodeURIComponent(CARTA.slice(CARTA.indexOf('.')+1))),abierta:1};if(!TAR.n)TAR=null}catch(e){TAR=null}
+  if(!TAR&&!PID&&!PEND)TAR=memo('tar');
+}
+function sinHash(){if(!CARTA)return;CARTA=null;try{history.replaceState(null,'',DEMO?'#demo':location.pathname+location.search)}catch(e){}}
+function sueltaTarjeta(){TAR=null;QUIEN=null;sinHash()}
+/* para comparar nombres escritos a mano: con h movida o vocal repetida son el mismo; un nombre y su diminutivo, no */
+var suena=function(n){return norma(n).replace(/[^a-zñ]/g,'').replace(/h/g,'').replace(/(.)\1+/g,'$1')};
+var enLista=function(n){return keys(LISTA).filter(function(u){return norma(LISTA[u])===norma(n)})[0]||keys(LISTA).filter(function(u){return suena(n)&&suena(LISTA[u])===suena(n)})[0]};
+/* confirmados y gente que ya está dentro, sin mí */
+function conocidos(){
+  var o={};if(TARJETAS)keys(LISTA).forEach(function(u){o[u]=LISTA[u]});gente().forEach(function(u){if(!P[u].duda)o[u]=nom(u)});delete o[PID];
+  return keys(o).map(function(u){return {id:u,n:o[u]}}).sort(function(a,b){return a.n.localeCompare(b.n)});
+}
+function conTarjeta(id,n){ /* entra como esa persona, o vuelve a su sitio */
+  if(PID&&P[PID]&&PID!==id&&!CON)return aviso('Hace falta conexión para cambiarlo. Prueba en un momento.');   /* la pregunta sigue en pantalla */
+  mem('tar',JSON.stringify({id:id,n:n}));mem('mote',n);
+  if(P[id]&&P[id].dev===DEVI){sueltaTarjeta();return tomar(id)}
+  if(P[id]){PEND=null;mem('pend',null);TAR={id:id,n:n,abierta:1};QUIEN='ocupada';sinHash();return pintar()}
+  sueltaTarjeta();if(PID&&P[PID])return mover(id,n);
+  PEND=Object.assign(PEND||{t:escoge(BIENVENIDA)},{n:n,id:id,tar:1,otro:null,ig:null});mem('pend',JSON.stringify(PEND));
+  audio();window.scrollTo(0,0);unir();pintar();
+}
+function tomar(id){ /* este móvil pasa a ser esa persona, que ya existe */
+  var antes=PID,up={};PID=id;mem('pid',id);DUP=null;PEND=null;mem('pend',null);ME={cur:{},inv:{},notes:{},role:null,ch:null,tv:null};
+  if(antes&&antes!==id&&P[antes]&&P[antes].dev===DEVI)quitarA(antes,up);
+  up['players/'+id+'/dev']=DEVI;up['players/'+id+'/seen']=ahora();DB.multi(up).catch(function(){});seguirme();pintar();
+}
+function quitarA(u,up){['players','cur','inv','notes','role','conf'].forEach(function(k){up[k+'/'+u]=null})}
+/* se ha jugado con la tarjeta de otra persona: lo jugado se va con quien lo jugó y la tarjeta queda libre */
+function traslado(de,a,n,cur,inv,ch,up,conf){
+  var p=JSON.parse(JSON.stringify(P[de]));p.name=n;delete p.duda;delete p.num;(p.antes=p.antes||{})[de]=ahora();
+  quitarA(de,up);
+  up['players/'+a]=p;up['cur/'+a]=cur&&keys(cur).length?cur:null;up['inv/'+a]=inv&&keys(inv).length?inv:null;
+  /* lo que otros le habían pedido confirmar y a quién ha visitado también se van con esa persona */
+  var pa=function(o){if(o&&o[de]!=null){o[a]=o[de];delete o[de]}},cf=JSON.parse(JSON.stringify(conf||{}));keys(cf).forEach(function(k){pa(cf[k].p);pa(cf[k].x2)});up['conf/'+a]=keys(cf).length?cf:null;
+  keys(CITAS).forEach(function(k){var c=CITAS[k];if(c.a===de)up['citas/'+k+'/a']=a;if(c.b===de)up['citas/'+k+'/b']=a});
+  if(ch&&ch.id&&!ch.done){up['ch/'+ch.id+'/members/'+de]=null;up['ch/'+ch.id+'/members/'+a]=true;if((ch.dice||{})[de]){up['ch/'+ch.id+'/dice/'+de]=null;up['ch/'+ch.id+'/dice/'+a]=ch.dice[de]}}
+  return p;
+}
+var moviendo=false;
+function mover(id,n){ /* corregir quién soy sin perder lo jugado */
+  if(moviendo)return;if(!CON)return aviso('Hace falta conexión para cambiarlo. Prueba en un momento.');
+  moviendo=true;var de=PID;id=id||newId();
+  mote(n,1,G.id,id).then(function(x){
+    moviendo=false;if(PID!==de||!P[de])return;
+    var up={},p=traslado(de,id,x,ME.cur,ME.inv,ME.ch,up,ME.pide);p.dev=DEVI;if(x!==n)p.num=true;
+    if(QZ.n){QZ.n=norma(n);if(QZ.para===de)QZ.para=id;qGuarda()}   /* es la misma persona: sus respuestas van con ella */
+    PID=id;mem('pid',id);QUIEN=null;guardar(up);seguirme();aviso('Listo. Ahora eres '+x+'.');window.scrollTo(0,0);pintar();
+  },function(){moviendo=false;aviso('No se ha podido cambiar. Prueba otra vez.')});
+}
+function desalojar(){ /* en esta tarjeta había otra persona por error: su partida se guarda aparte y su móvil le preguntará quién es */
+  var t=TAR,otro=newId();if(!CON||!P[t.id])return aviso('Hace falta conexión. Prueba en un momento.');
+  if(moviendo)return;moviendo=true;
+  Promise.all([DB.leer('cur/'+t.id),DB.leer('inv/'+t.id),DB.leer('conf/'+t.id)]).then(function(v){
+    var up={},p=traslado(t.id,otro,'Invitado',v[0],v[1],null,up,v[2]);p.duda=true;if(up['cur/'+otro])delete up['cur/'+otro].ch;
+    return DB.multi(up)}).then(function(){moviendo=false;delete PALL[t.id];filtrar();conTarjeta(t.id,t.n)},function(){moviendo=false;aviso('No se ha podido cambiar. Prueba otra vez.')});
+}
+function desalojado(){ /* al otro lado: mi sitio se ha movido porque usaba la tarjeta de otra persona */
+  if(!TARJETAS||!PID||PEND)return;if(P[PID]&&P[PID].dev===DEVI||P[PID]&&!P[PID].dev)return;
+  var u=gente().filter(function(u){return P[u].duda&&P[u].dev===DEVI})[0];if(!u)return;
+  PID=u;mem('pid',u);mem('tar',null);ME={cur:{},inv:{},notes:{},role:null,ch:null,tv:null};seguirme();
+}
+var NOMBRE='<label for="in">Tu nombre</label><input id="in" maxlength="14" autocomplete="off" autocapitalize="words" enterkeyhint="go" placeholder="Escríbelo aquí">';
+function vQuien(){ /* todas las preguntas de identidad. Devuelve '' si no hay nada que preguntar */
+  if(!TARJETAS)return '';
+  var yo=PID&&P[PID],t=TAR&&esc(TAR.n);
+  if(yo&&yo.duda&&!QUIEN)QUIEN='lista';
+  if(QUIEN==='parecido')return pan('<h1>¿Eres '+esc(LISTA[DUDO.id])+'?</h1><p class="lema">Hay una persona con ese nombre en la lista de invitados.</p>',bt('listasi','Sí, soy yo')+lk('listano','No, me llamo igual o parecido'));
+  if(QUIEN==='ocupada')return pan('<h1>'+t+' ya está jugando</h1><p class="lema">Otro móvil ha entrado con esta tarjeta. ¿Eras tú?</p>',bt('erayo','Sí, sigo con mis puntos')+lk('noerayo','No, alguien la usó por error'));
+  if(QUIEN==='lista'){
+    var l=keys(LISTA).filter(function(u){return u!==PID&&!(TAR&&u===TAR.id)}).sort(function(a,b){return LISTA[a].localeCompare(LISTA[b])});
+    if(l.length)return pan('<h1>¿Quién eres?</h1>'+(yo&&yo.duda?'<p class="lema">Has entrado con la tarjeta de otra persona. No pasa nada: tus puntos siguen contigo.</p>':'<p class="lema">Toca tu nombre.</p>')+'<div class="chips gente">'+l.map(function(u){return bt('soyde',esc(LISTA[u]),'op',u)}).join('')+'</div>',bt('otronombre','Mi nombre no está')+(yo&&yo.duda?'':lk('quienno','Volver')));
+    QUIEN='texto'}
+  if(QUIEN==='texto')return pan('<h1>¿Cómo te llamas?</h1>'+NOMBRE,bt('minombre','Seguir')+(yo&&yo.duda&&!keys(LISTA).length?'':lk('quienno','Volver')));
+  if(!TAR||PEND)return '';
+  if(PID&&!yo&&(!vivo.players||!vivo.game))return '';
+  if(yo){if(!TAR.abierta||PID===TAR.id||norma(nom(PID))===norma(TAR.n)){sueltaTarjeta();return ''}
+    return pan('<h1>Este móvil juega como '+esc(nom(PID))+'</h1><p class="lema">Esta es la tarjeta de '+t+'.</p>',bt('tarno','Seguir como '+esc(nom(PID)))+lk('tarsi','Me equivoqué antes: soy '+t))}
+  return pan('<h1 class="nombre">¿Eres '+t+'?</h1><p class="lema">Tu móvil te da pequeñas misiones para conocer a la gente de esta fiesta.</p>',bt('tarsi','Sí, soy '+t)+lk('tarotra','No, soy otra persona'),'entrada');
+}
+
 /* ===== LLEGADA ===== */
 var norma=function(s){return s.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')};
 function entrar(n){
-  n=n.replace(/\s+/g,' ').trim().slice(0,14);if(!n)return aviso('Pon un mote para entrar.');
-  mem('mote',n);
-  PEND={n:n,t:escoge(BIENVENIDA)};mem('pend',JSON.stringify(PEND));
+  n=limpio(n);if(!n)return aviso('Pon tu nombre para entrar.');
+  mem('mote',n);var u=TARJETAS&&enLista(n);
+  if(u&&!(DUDO&&DUDO.no===n)&&!gente().some(function(v){return norma(nom(v))===norma(n)&&v!==u})){DUDO={id:u,n:n};QUIEN='parecido';return pintar()}
+  PEND={n:n,ig:u&&norma(LISTA[u])===norma(n)?1:null,t:escoge(BIENVENIDA)};mem('pend',JSON.stringify(PEND));
   audio();window.scrollTo(0,0);unir();pintar();
 }
 var uniendo=false;
@@ -614,21 +900,25 @@ function asegurar(){ /* si no hay partida, o es de otro día, empieza una nueva 
   if(!viejo(G))return Promise.resolve(G.id);
   var id=newId(),antes=keys(PALL);
   return DB.tx('game',function(g){return viejo(g)?{id:id,ts:ahora(),act:ahora(),cnt:{rojo:0,azul:0}}:undefined}).then(function(r){
-    if(r.ok&&antes.length){var u={};antes.forEach(function(p){['players','cur','inv','role','notes'].forEach(function(k){u[k+'/'+p]=null})});['hist','ch','tv','spy'].forEach(function(k){u[k]=null});DB.multi(u)}
+    if(r.ok&&antes.length){var u={};antes.forEach(function(p){['players','cur','inv','role','notes'].forEach(function(k){u[k+'/'+p]=null})});['hist','ch','tv','spy','conf','citas'].forEach(function(k){u[k]=null});DB.multi(u)}
     G=r.val;filtrar();return G.id});
 }
-function mote(n,i,gid){ /* reserva el mote en el servidor: si varios Pablos entran a la vez, solo uno se queda sin número */
-  var x=i>1?n+' '+i:n,k=encodeURIComponent(norma(x)).replace(/\./g,'%2E'),yo=PEND.id;
-  if(gente().some(function(u){return u!==yo&&norma(nom(u))===norma(x)}))return mote(n,i+1,gid);
-  return DB.tx('motes/'+gid+'/'+k,function(r){return r&&r.id!==yo&&(P[r.id]||ahora()-r.ts<60000)?undefined:{id:yo,ts:ahora()}}).then(function(r){return r.ok?x:mote(n,i+1,gid)});
+function mote(n,i,gid,yo){ /* reserva el mote en el servidor: si varios Pablos entran a la vez, solo uno se queda sin número */
+  var x=i>1?n+' '+i:n,k=encodeURIComponent(norma(x)).replace(/\./g,'%2E');
+  if(gente().some(function(u){return u!==yo&&norma(nom(u))===norma(x)}))return mote(n,i+1,gid,yo);
+  return DB.tx('motes/'+gid+'/'+k,function(r){return r&&r.id!==yo&&(P[r.id]||ahora()-r.ts<60000)?undefined:{id:yo,ts:ahora()}}).then(function(r){return r.ok?x:mote(n,i+1,gid,yo)});
 }
 function unir(){
-  if(!PEND||uniendo||!DB||!vivo.game||!vivo.players)return;uniendo=true;
+  if(!PEND||uniendo||!DB||!vivo.game||!vivo.players||TARJETAS&&(!vivo.lista||QUIEN==='parecido'))return;uniendo=true;
   asegurar().then(function(gid){
+    if(PEND.tar&&P[PEND.id]){var q=PEND;uniendo=false;PEND=null;mem('pend',null);return conTarjeta(q.id,q.n)}   /* esa tarjeta ya está dentro: volver, o preguntar */
     var n=PEND.n,igual=gente().filter(function(u){return norma(nom(u))===norma(n)})[0];
     if(igual&&!PEND.otro){DUP=igual;uniendo=false;pintar();return}
+    var u=TARJETAS&&!PEND.tar&&!PEND.otro&&enLista(n);   /* si escribió antes de que bajara la lista, se le pregunta ahora */
+    if(u){DUDO={id:u,n:n};QUIEN='parecido';uniendo=false;pintar();return}
     if(!PEND.id){PEND.id=newId();mem('pend',JSON.stringify(PEND))}   /* el mismo sitio aunque la entrada se repita a medias */
-    return mote(n,1,gid).then(function(x){n=x;
+    /* si otra persona de la lista se llama igual, su nombre se le guarda */
+    return mote(n,PEND.ig?2:1,gid,PEND.id).then(function(x){n=x;
     var otros=activos().map(total);
     return DB.tx('game/cnt',function(c){c=c||{rojo:0,azul:0};var r=c.rojo||0,a=c.azul||0;return r<=a?{rojo:r+1,azul:a,u:'rojo'}:{rojo:r,azul:a+1,u:'azul'}}).then(function(r){
       var id=PEND.id,t=ahora(),up={},l={};
@@ -636,7 +926,7 @@ function unir(){
       if(G.ronda&&otros.length&&mediana(otros))l.ini=mediana(otros);      /* quien llega tarde arranca a la altura del resto */
       if(PEND.ok)l.bien=PTS.bien;
       for(var i=0;i<Math.min(POR_RONDA,PEND.x||0);i++)l['m'+((G.ronda||{}).n||0)+'_'+i]=PTS.mision;
-      up['players/'+id]={name:n,g:gid,team:r.val.u,ts:t,seen:t,l:keys(l).length?l:null};
+      up['players/'+id]={name:n,g:gid,team:r.val.u,ts:t,seen:t,dev:DEVI,num:n!==PEND.n||null,l:keys(l).length?l:null};
       if(!PEND.ok)up['cur/'+id]={mi:{id:'bien',text:PEND.t,bien:true}};
       else if(PEND.mi)up['cur/'+id]={mi:nuevaMision(PEND.mi)};
       PID=id;mem('pid',id);PEND=null;mem('pend',null);
@@ -705,24 +995,29 @@ function terminar(){ /* ganador para todos y, a cada uno, con quién ha coincidi
 var pk=function(a,b){return a<b?a+'_'+b:b+'_'+a};
 function grupos(ids,size){ /* junta a quien menos ha coincidido y procura un móvil despierto por grupo */
   var n=Math.max(1,Math.floor(ids.length/size)),best=null,bc=1e9,met=E.hist.met||{};
-  for(var t=0;t<150;t++){
-    var s=shuffle(ids),g=[],c=0,i,j,k;for(i=0;i<n;i++)g.push([]);
-    s.forEach(function(u,i){g[i%n].push(u)});
-    for(k=0;k<n;k++){for(i=0;i<g[k].length;i++)for(j=i+1;j<g[k].length;j++)c+=(met[pk(g[k][i],g[k][j])]||0)*10;
-      if(!g[k].some(function(u){return ahora()-(P[u].seen||0)<120000}))c+=4}
-    if(c<bc){bc=c;best=g}
-    if(!c)break;
+  function pena(m){ /* repetir compañía, conocerse de antes y, sobre todo, que alguien no tenga a nadie nuevo en su grupo */
+    var c=0;m.forEach(function(a,i){var nuevo=false;m.forEach(function(b,j){if(i===j)return;var s=conoce(a,b);if(!s)nuevo=true;if(j>i)c+=(met[pk(a,b)]||0)*10+(s?6:0)});if(!nuevo)c+=40});
+    if(!m.some(function(u){return ahora()-(P[u].seen||0)<120000}))c+=4;return c}
+  for(var t=0;t<6&&bc>0;t++){
+    var g=[],i;for(i=0;i<n;i++)g.push([]);shuffle(ids).forEach(function(u,i){g[i%n].push(u)});
+    var c=g.map(pena);
+    for(var v=0;v<500&&n>1;v++){ /* intercambia a dos personas y se queda con el cambio si mejora */
+      var x=Math.floor(Math.random()*n),y=Math.floor(Math.random()*n);if(x===y)continue;
+      var a=Math.floor(Math.random()*g[x].length),b=Math.floor(Math.random()*g[y].length),z=g[x][a];g[x][a]=g[y][b];g[y][b]=z;
+      var cx=pena(g[x]),cy=pena(g[y]);if(cx+cy<=c[x]+c[y]){c[x]=cx;c[y]=cy}else{z=g[x][a];g[x][a]=g[y][b];g[y][b]=z}
+    }
+    var s=c.reduce(function(p,q){return p+q},0);if(s<bc){bc=s;best=g}
   }
   return best;
 }
 function elegir(k,m,used,no){
   if(k==='final')return ULTIMA;
   var lv=nivel(m),seen=E.hist.seen||{},n=k==='duelo'&&lv<1?'grupo':k;if(n==='equipo'&&lv<1)n='grupo';
-  var o=RETOS.filter(function(r){return r.k===n&&r.l<=lv&&r.id!==no});
+  var o=RETOS.filter(function(r){return r.k===n&&r.l<=lv&&r.id!==no&&apto(r,m)});if(!o.length)o=RETOS.filter(function(r){return r.k==='grupo'&&!r.l&&!pideDe(r)});
   return shuffle(o).map(function(r){var c=(used[r.id]||0)*2+(lv-r.l);m.forEach(function(u){c+=((seen[u]||{})[r.id]||0)*4});return [c,r]}).sort(function(a,b){return a[0]-b[0]})[0][1];
 }
 function repartir(kind,up){
-  var ids=activos(),nuevos=ids.filter(function(u){return ahora()-P[u].ts<60000}),used={},emo=shuffle(EMOS),n=0,vistos=E.hist.seen||{},met=E.hist.met||{};
+  var ids=activos().filter(function(u){return !observa(u)}),nuevos=ids.filter(function(u){return ahora()-P[u].ts<60000}),used={},emo=shuffle(EMOS),n=0,vistos=E.hist.seen||{},met=E.hist.met||{};
   if(ids.length-nuevos.length>1)ids=ids.filter(function(u){return nuevos.indexOf(u)<0});  /* recién llegados: primero su bienvenida */
   if(ids.length<2){DB.multi(up);return}
   var lista;
@@ -731,9 +1026,16 @@ function repartir(kind,up){
     if(r.length<2||a.length<2)kind='grupo';else lista=grupos(r,3).concat(grupos(a,3));
   }
   if(!lista)lista=grupos(ids,kind==='duelo'?2:kind==='final'?4:3);
+  var tipo=lista.map(function(){return kind});
+  if(kind==='duelo'){ /* un mano a mano nunca es con alguien que ya conoces: esas personas van juntas a un grupo */
+    var sueltos=[],bien=[];lista.forEach(function(m){if(m.length===2&&conoce(m[0],m[1]))sueltos=sueltos.concat(m);else bien.push(m)});
+    if(sueltos.length===2&&bien.length){sueltos=sueltos.concat(bien.pop())}
+    lista=bien;tipo=bien.map(function(){return 'duelo'});
+    if(sueltos.length)grupos(sueltos,3).forEach(function(m){lista.push(m);tipo.push('grupo')});
+  }
   keys(E.ch).forEach(function(id){up['ch/'+id]=null});
-  lista.forEach(function(m){
-    var r=elegir(kind,m,used),id=newId(),mm={};used[r.id]=(used[r.id]||0)+1;
+  lista.forEach(function(m,q){
+    var r=elegir(tipo[q],m,used),id=newId(),mm={};used[r.id]=(used[r.id]||0)+1;
     m.forEach(function(u){mm[u]=true;up['cur/'+u+'/ch']=id;up['hist/seen/'+u+'/'+r.id]=((vistos[u]||{})[r.id]||0)+1});
     for(var i=0;i<m.length;i++)for(var j=i+1;j<m.length;j++){var k=pk(m[i],m[j]);up['hist/met/'+k]=(met[k]||0)+1}
     up['ch/'+id]={k:r.k,cid:r.id,t:r.t,x:r.x,members:mm,team:r.k==='equipo'?P[m[0]].team:null,emo:emo[n%emo.length],col:n%FONDOS.length,ts:ahora()};n++;
@@ -742,7 +1044,7 @@ function repartir(kind,up){
   DB.multi(up);
 }
 /* --- traidor --- */
-function candidatos(){var r=E.role||{};return activos().filter(function(u){return lleva(u)>=SUAVE&&ahora()-(P[u].seen||0)<15*60000&&!r[u]})}
+function candidatos(){var r=E.role||{};return activos().filter(function(u){return !observa(u)&&lleva(u)>=SUAVE&&ahora()-(P[u].seen||0)<15*60000&&!r[u]})}
 function nuevoTraidor(up){
   var ya=E.hist.tr||{};E.role={};var c=candidatos();if(c.length<(G.fast?3:5))return;
   var n=c.length>=14?2:1,id=newId(),o=shuffle(c).sort(function(a,b){return (ya[a]||0)-(ya[b]||0)}).slice(0,n);up.role={};
@@ -778,7 +1080,8 @@ function espias(){keys(E.spy).forEach(function(u){
 /* Cada móvil recuerda todo lo que ya le ha salido, también lo que se pasó y los retos en grupo.
    Primero sale lo no visto y de otro tema; si se acaba, lo que hace más tiempo que salió. */
 var TEMAS={cumple:/cumplea|cumpla|nacido el mismo mes/i,origen:/lejos|ciudad|naci[óe]/i,musica:/canci[óo]n|m[úu]sica|instrumento/i,comida:/comida|comer|men[úu]/i,pantalla:/serie|pel[íi]cula/i,nombre:/nombre/i,mascota:/mascota/i,viaje:/viaje|lugar/i};
-var FACILES=['Esta es fácil: acércate al corrillo que tengas más cerca y di tu nombre.','Esta es fácil: pregúntale a quien tengas al lado qué tal va la noche.','Esta es fácil: saluda a la primera persona que te mire.'], SEGUIDAS=0;
+var FACILES=['Esta es fácil: acércate al corrillo que tengas más cerca y di tu nombre.','Esta es fácil: pregúntale a quien tengas al lado qué tal va la noche.','Esta es fácil: saluda a la primera persona que te mire.'],
+OBSERVAR=['Fíjate en quién se ríe con más ganas esta noche.','Busca con la mirada tres cosas de color rojo.','Adivina en silencio qué canción va a animar más a la gente.','Cuenta cuántas personas llevan algo que brille.','Encuentra el mejor sitio de la sala para verlo todo.','Elige en secreto tu banda sonora para este momento.','Fíjate en qué grupo parece llevar la conversación más divertida.','Busca el objeto más raro de la sala.','Piensa qué título le pondrías a esta fiesta.','Descubre qué rincón se llena antes.','Fíjate en quién presenta a más gente.','Encuentra algo que nadie más haya visto todavía.'];
 function tema(o){if(o.tema)return o.tema;var t=o.x||o;return keys(TEMAS).filter(function(k){return TEMAS[k].test(t)})[0]||''}
 function visto(x){var v=(memo('vistas')||[]).filter(function(y){return y!==x});v.push(x);mem('vistas',JSON.stringify(v.slice(-300)))}
 function escoge(lista,no){ /* lista de textos o de fichas con x; devuelve una, o undefined si no hay ninguna */
@@ -788,18 +1091,82 @@ function escoge(lista,no){ /* lista de textos o de fichas con x; devuelve una, o
   if(r)visto(tx(r));return r;
 }
 function otraMision(no){var lv=PID&&P[PID]?nivel([PID]):0,con=activos().length>=5;
-  return escoge(MISIONES.filter(function(m){return m.l<=lv&&(!m.app||con)}),no).x}
-function cambiada(no){ /* a la cuarta seguida que se cambia, una que se hace sin pensar: fuera del móvil */
-  if(++SEGUIDAS<4)return otraMision(no);SEGUIDAS=0;return escoge(FACILES,no)}
+  if(PID&&observa(PID))return escoge(OBSERVAR,no);
+  return escoge(MISIONES.filter(function(m){return m.l<=lv&&(!m.app||con)&&(!PID||apto(m,[PID]))}),no).x}
+/* --- misiones con una persona concreta ---
+   CITAS = quién va a quién: {a, b, ts, ok}. ok es la hora en que a dijo «Ya está». De aquí salen el reparto de visitas,
+   la última persona y el límite de tiempo. Una cita sin ok deja de contar a los 10 minutos. */
+function ultima(u){var t=0,o=null;keys(CITAS).forEach(function(k){var c=CITAS[k];if(c.ok>t&&(c.a===u||c.b===u)){t=c.ok;o=c.a===u?c.b:c.a}});return o}
+function parejas(a,todas){ /* con quién mandar a esta persona, de mejor a peor. Los filtros no se saltan nunca */
+  if(!P[a]||!visitable(a))return [];
+  var t=ahora(),ya=memo('pasados')||{},ul=ultima(a),todos=activos().filter(visitable),v={},pend={},con={},veces={},fue={};
+  keys(CITAS).forEach(function(k){var c=CITAS[k],viva=!c.ok&&t-c.ts<600000/vel();if(!c.ok&&!viva)return;
+    v[c.b]=(v[c.b]||0)+1;fue[c.b]=Math.max(fue[c.b]||0,c.ok||c.ts);if(viva)pend[c.b]=(pend[c.b]||0)+1;
+    if(c.ok)[c.a,c.b].forEach(function(u){con[u]=Math.max(con[u]||0,c.ok)});
+    if(c.a===a)veces[c.b]=(veces[c.b]||0)+1;if(c.b===a)veces[c.a]=(veces[c.a]||0)+1});
+  return todos.filter(function(b){return b!==a&&!conoce(a,b)&&b!==ul&&ultima(b)!==a&&(veces[b]||0)<PAREJA&&(todas||!fue[b]||t-fue[b]>=RESPIRO*60000/vel())}).map(function(b){
+    var solo=(t-Math.max(con[b]||0,P[b].ts||0))/60000*vel(),nuevos=todos.filter(function(x){return x!==b&&!conoce(x,b)}).length;
+    return [(v[b]||0)*6+(pend[b]||0)*10+(MET[pk(a,b)]||0)*8+(veces[b]||0)*30-Math.min(solo,45)/2.5   /* quien lleva rato sin nadie, antes */
+      +nuevos/Math.max(1,todos.length)*12                    /* a quien casi todos conocen le quedan pocas visitas posibles: se le reservan */
+      +(t-(P[b].seen||0)>900000?12:0)+(t-P[b].ts<90000?15:0)+(t-ya[b]<300000?60:0)+Math.random()*4,b]}).sort(function(x,y){return x[0]-y[0]}).map(function(x){return x[1]});
+}
+var buscaPareja=function(a){return parejas(a)[0]||null};
+function misionPersonal(a){ /* {id,text,con,v,w} o null si ahora no hay nadie adecuado */
+  var ps=parejas(a);
+  for(var i=0;i<ps.length;i++){
+    var b=ps[i],lv=nivel([a,b]),h=[perfil(a).h||{},perfil(b).h||{}],g=perfil(b).g||{};
+    var o=PERSONALES.filter(function(m){return m.l<=lv&&(!m.g||g[m.g])&&(!m.h||h[0][m.h]&&h[1][m.h])}),c=o.filter(function(m){return m.g});
+    var m=escoge(c.length&&Math.random()<.6?c:o);
+    if(m)return {id:newId(),text:m.x.split('{n}').join(nom(b)),con:b,v:valor('personal'),w:PTS.confirma};
+  }
+  return null;
+}
+function otraMi(no){var m=PERSONAS&&quedan()?misionPersonal(PID):null;return m||nuevaMision(cambios()===CAMBIOS+1?escoge(FACILES,no):otraMision(no))}
+function suelta(up){var m=ME.cur.mi;if(m&&m.con&&!m.pide&&!(CITAS[m.id]||{}).ok)up['citas/'+m.id]=null}
+function da(up,m){suelta(up);up['cur/'+PID+'/mi']=m;if(m&&m.con)up['citas/'+m.id]={a:PID,b:m.con,ts:ahora()}}
+function cambio(up){var m=ME.cur.mi;cambios(cambios()+1);
+  if(m&&m.con){var y=memo('pasados')||{};y[m.con]=ahora();mem('pasados',JSON.stringify(y))}
+  da(up,otraMi(m&&m.text))}
+
+/* --- confirmar entre dos ---
+   La petición espera en conf/<persona>/<misión> hasta que esa persona mire el móvil. Toque y código pagan con la misma clave
+   (p o c + id de la misión), así que nunca se cobra dos veces. */
+var PEDIDAS=memo('pedidas')||{};
+function apunta(id,o){if(o)PEDIDAS[id]=o;else delete PEDIDAS[id];mem('pedidas',JSON.stringify(PEDIDAS))}
+/* Quien corrige su tarjeta cambia de PID. Lo que se pidió antes de ese momento es suyo, aunque la tarjeta ya la use su dueño */
+var quienEra=function(u,ts){return gente().filter(function(x){return ((P[x].antes||{})[u]||0)>ts})[0]||u};
+var pagada=function(id,e){return ((P[quienEra(e.de,e.ts)]||{}).l||{})[e.k+id]!=null};
+function porConfirmar(){var o=ME.pide||{},k=keys(o).filter(function(id){return o[id].p&&P[quienEra(o[id].de,o[id].ts)]&&ahora()-o[id].ts<3600000&&!pagada(id,o[id])}).sort(function(a,b){return o[a].ts-o[b].ts})[0];return k?Object.assign({},o[k],{id:k,de:quienEra(o[k].de,o[k].ts)}):null}
+var compis=function(c){return keys(Object.assign({},c.fue,c.members)).filter(function(u){return u!==PID&&P[u]})};
+function peticion(m){return {de:PID,ts:ahora(),t:m.text,k:'p',p:keyval(PID,m.v,m.con,m.w)}}
+function keyval(a,v,b,w){var o={};o[a]=v;o[b]=w;return o}
+function peticionCh(c){var e={de:PID,ts:ahora(),t:c.t,k:'c',p:{},x2:{}};keys(c.members).forEach(function(u){if(!P[u])return;e.p[u]=valor(c.k,u);if(P[u].x2)e.x2[u]=true});return e}
+function cita(up,m){var c=CITAS[m.id]||{};if(c.ok)return;var a=c.b===PID&&c.a||PID;up['citas/'+m.id]={a:a,b:a===PID?m.con:PID,ts:c.ts||ahora(),ok:ahora()};var k=pk(PID,m.con);up['hist/met/'+k]=(MET[k]||0)+1}
+function pagar(up,id,e){
+  keys(e.p).forEach(function(v){var u=quienEra(v,e.ts);up['conf/'+u+'/'+id]=null;if(!P[u]||(P[u].l||{})[e.k+id]!=null)return;up['players/'+u+'/l/'+e.k+id]=e.p[v];if(e.x2&&e.x2[v])up['players/'+u+'/x2']=null});
+  up['conf/'+PID+'/'+id]=null;if(e.k==='c'&&ME.ch&&ME.ch.id===id)up['ch/'+id+'/done']=ahora();
+  if(ME.cur.mi&&ME.cur.mi.id===id)up['cur/'+PID+'/mi']=null;
+}
+function cobrar(){ /* la otra persona ya lo ha confirmado: se dice, y la misión se retira */
+  if(!PID||!P[PID])return;var l=P[PID].l||{},m=ME.cur.mi,up={};
+  keys(PEDIDAS).forEach(function(id){var e=PEDIDAS[id];if(l[e.k+id]!=null){apunta(id,null);aviso('¡Confirmado! '+puntos(l[e.k+id])+' para ti.'+(e.k==='c'?premio(up):''))}else if((ME.pide||{})[id])ACC.csi(id)});   /* los dos habían dicho «Ya está» */
+  if(m&&m.con&&l['p'+m.id]!=null)up['cur/'+PID+'/mi']=null;
+  else if(m&&m.con&&CON&&vivo.players&&vivo.game&&(!P[m.con]||!m.pide&&!m.al&&(conoce(PID,m.con)||!visitable(m.con)||!visitable(PID))))da(up,otraMi(m.text));   /* ya no está, o acaba de contestar que os conocéis: otra misión, sin contar como cambio */
+  if(keys(up).length)guardar(up);
+}
 var vivoCh=function(){var c=ME.ch;return c&&c.members&&c.members[PID]&&!c.done?c:null};
+/* la alianza manda a buscar a alguien: sigue las mismas reglas que las misiones con nombre */
+var aliados=function(){return !PERSONAS||parejas(PID,true).length>0};
+var carta=function(){return rnd(keys(CARTAS).filter(function(k){return k!=='alianza'||aliados()}))};
 function premio(up){ /* a veces cae una carta, solo cuando ya hay confianza */
-  if(mercado()&&!ME.inv.card&&Math.random()<.5){up['inv/'+PID+'/card']=rnd(keys(CARTAS));return ' Y te cae una carta.'}return ''}
+  if(mercado()&&!ME.inv.card&&Math.random()<.5){up['inv/'+PID+'/card']=carta();return ' Y te cae una carta.'}return ''}
 var mercado=function(){return G.t0&&minutos()>=SUAVE+10&&nivelP(PID)>0};
 
 var chOff=null,chId=null,meOff=[],votoId=null,votoOff=null;
 function seguirme(){
   meOff.forEach(function(f){f()});meOff=[];if(!PID||!DB)return;
   ['cur','inv','notes','role'].forEach(function(k){meOff.push(DB.on(k+'/'+PID,function(v){v=encima(k+'/'+PID,v);ME[k]=v||(k==='role'?null:{});vivo[k]=1;if(k==='cur')seguir();pintar()}))});
+  meOff.push(DB.on('conf/'+PID,function(v){ME.pide=encima('conf/'+PID,v)||{};cobrar();if(porConfirmar()&&!document.hidden)try{navigator.vibrate&&navigator.vibrate(80)}catch(e){}pintar()}));
 }
 function seguir(){
   var id=ME.cur.ch||null;if(id===chId)return;
@@ -819,29 +1186,92 @@ bastos:'<svg viewBox="0 0 40 40"><path d="M27 3c5 0 8 4 7 9-1 4-5 5-7 9L15 35c-3
 var bt=function(a,t,c,v){return '<button data-a="'+a+'"'+(v!=null?' data-v="'+esc(v)+'"':'')+' class="'+(c||'')+'">'+t+'</button>'};
 var lk=function(a,t,v){return bt(a,t,'lnk',v)};
 function pan(cuerpo,pie,cls){return '<main class="pan '+(cls||'')+'"><section>'+cuerpo+'</section><footer>'+pie+'</footer></main>'}
-function cab(){var p=P[PID]||{};return '<div class="top"><strong data-panel>Órdago</strong><span>'+(p.team?'<b class="chip '+p.team+'">Equipo '+p.team+'</b>':'')+puntos(total(PID))+'</span></div>'}
+var TITULO='<div class="top"><strong data-panel>'+MARCA+'</strong></div>';
+function cab(){var p=P[PID]||{};return '<div class="top"><strong data-panel>'+MARCA+'</strong><span class="yo">'+(p.team?'<b class="chip '+p.team+'">Equipo '+p.team+'</b>':'')+puntos(total(PID))+(VERIFICAR&&P[PID]?'<small>Tu código: <b>'+codigo(PID)+'</b></small>':'')+'</span></div>'}
 var puntos=function(n){return n+(n===1?' punto':' puntos')};
 /* por qué tengo este equipo y estos puntos: se ve con la primera misión y los primeros minutos */
-function vBienvenida(){var t=[porEquipo(),porPuntos()].filter(Boolean).join(' ');return t?'<p class="hola '+(P[PID]||{}).team+'">'+esc(t)+'</p>':''}
+function vBienvenida(){var t=[porNombre(),porEquipo(),porPuntos()].filter(Boolean).join(' ');return t?'<p class="hola '+(P[PID]||{}).team+'">'+esc(t)+'</p>'+(TARJETAS?lk('noyo','¿No eres '+esc(nom(PID))+'? Cámbialo'):''):''}
 function naipe(palo,rot,t,x,extra,vale){return '<article class="naipe '+palo+'"><header><i>'+PALO[palo]+'</i><span>'+rot+'</span>'+(vale==null?'':'<b class="vale">'+(vale?'+'+puntos(vale):'Sin puntos')+'</b>')+'</header>'+(t?'<h2>'+esc(t)+'</h2>':'')+'<p class="txt">'+esc(x)+'</p>'+(extra||'')+'</article>'}
 var LIBRE='<p class="libre">Pasar es gratis y no se entera nadie.</p>';
 
-function vEntrada(){return pan('<h1 class="logo" data-panel>Órdago</h1><p class="lema">Tu móvil te da pequeñas misiones para conocer a la gente de esta fiesta.</p><label for="in">Tu mote</label><input id="in" maxlength="14" autocomplete="off" autocapitalize="words" enterkeyhint="go" placeholder="Escríbelo aquí" value="'+esc(mem('mote')||'')+'"><p class="libre">Con el mote basta. No hay que instalar nada.</p>',bt('entrar','Entrar'),'entrada')}
-function vDup(){var u=DUP,yo=ahora()-((P[u]||{}).seen||0)>120000,n=esc(nom(u));
-  return pan('<h1>Ya hay alguien que se llama '+n+'</h1><p class="lema">'+(yo?'Si te habías salido, vuelve a tu sitio con tus puntos.':'Te apuntamos con un número al lado para no confundiros.')+'</p>',
-    yo?bt('soyyo','Soy yo, volver a mi sitio')+lk('soyotro','Soy otra persona'):bt('soyotro','Entrar como '+n+' 2')+lk('soyyo','Soy yo, he cambiado de móvil'))}
-function vProvisional(){return '<div class="top"><strong data-panel>Órdago</strong><span>Entrando…</span></div>'+(PEND.mi?pan(naipe('copas','Misión para ti','',PEND.mi,LIBRE,(PEND.x||0)<POR_RONDA?PTS.mision:0),bt('pmok','Hecho')+lk('pmas','Cambiar por otra')):pan(PEND.ok?'<div class="espera"><h2>¡Primera misión hecha!</h2><p>Tus puntos se apuntan en cuanto vuelva la conexión.</p></div>':naipe('oros','Tu primera misión','',PEND.t,LIBRE,valor('bien')),PEND.ok?bt('pmas','Dame otra misión')+lk('reintenta','Reintentar la conexión'):bt('pok','Hecho')+lk('potra','Cambiar por otra')))}
-function vPersonas(q,no){return '<h1>'+q+'</h1><div class="chips">'+gente().filter(function(u){return u!==PID}).sort(function(a,b){return nom(a).localeCompare(nom(b))}).map(function(u){return '<button class="op'+(ELEG===u?' on':'')+'" data-a="elige" data-v="'+u+'" aria-pressed="'+(ELEG===u)+'">'+esc(nom(u))+'</button>'}).join('')+'</div>'}
+function vEntrada(){return pan('<h1 class="logo" data-panel>'+MARCA+'</h1><p class="lema">Tu móvil te da pequeñas misiones para conocer a la gente de esta fiesta.</p><label for="in">Tu nombre</label><input id="in" maxlength="14" autocomplete="off" autocapitalize="words" enterkeyhint="go" placeholder="Escríbelo aquí" value="'+esc(mem('mote')||'')+'"><p class="libre">Con el nombre basta. No hay que instalar nada.</p>',bt('entrar','Entrar'),'entrada')}
+function vDup(){ /* dos personas con el mismo nombre: a la segunda se le pone un número, y se le dice */
+  var u=DUP,yo=ahora()-((P[u]||{}).seen||0)>120000,n=esc(nom(u)),b=PEND?esc(PEND.n):n,i=2;while(gente().some(function(x){return norma(nom(x))===norma((PEND?PEND.n:nom(u))+' '+i)}))i++;
+  var otro=b+' '+i;
+  return pan('<h1>Ya hay alguien que se llama '+n+'</h1><p class="lema">Si eres tú, vuelve a tu sitio con tus puntos. Si no, serás «'+otro+'» para que no os confundan.</p>',
+    (yo?bt('soyyo','Soy yo, volver a mi sitio')+lk('soyotro','Soy otra persona: entrar como '+otro):bt('soyotro','Entrar como '+otro)+lk('soyyo','Soy yo, he cambiado de móvil'))+lk('otromote','Escribir otro nombre'))}
+function vProvisional(){return '<div class="top"><strong data-panel>'+MARCA+'</strong><span>Entrando…</span></div>'+(PEND.mi?pan(naipe('copas','Misión para ti','',PEND.mi,LIBRE,(PEND.x||0)<POR_RONDA?PTS.mision:0),bt('pmok','Hecho')+lk('pmas','Cambiar por otra')):pan(PEND.ok?'<div class="espera"><h2>¡Primera misión hecha!</h2><p>Tus puntos se apuntan en cuanto vuelva la conexión.</p></div>':naipe('oros','Tu primera misión','',PEND.t,LIBRE,valor('bien')),PEND.ok?bt('pmas','Dame otra misión')+lk('reintenta','Reintentar la conexión'):bt('pok','Hecho')+lk('potra','Cambiar por otra')))}
+function vPersonas(q,solo){return '<h1>'+q+'</h1><div class="chips">'+(solo||gente()).filter(function(u){return u!==PID}).sort(function(a,b){return nom(a).localeCompare(nom(b))}).map(function(u){return '<button class="op'+(ELEG===u?' on':'')+'" data-a="elige" data-v="'+u+'" aria-pressed="'+(ELEG===u)+'">'+esc(nom(u))+'</button>'}).join('')+'</div>'}
 var CARTEL=null; /* dibujo a pantalla completa, para encontrarse de lejos */
 function vReto(c){
   /* quien pasa sigue en la lista de los demás (fue): así no se nota */
-  var m=keys(Object.assign({},c.fue,c.members)).sort().filter(function(u){return u!==PID&&P[u]}).map(function(u){return '<b>'+esc(nom(u))+'</b>'}),l=m.length>1?m.slice(0,-1).join(', ')+' y '+m[m.length-1]:m[0]||'';
+  var m0=keys(Object.assign({},c.fue,c.members)).sort().filter(function(u){return u!==PID&&P[u]}),m=m0.map(function(u){return '<b>'+esc(nom(u))+'</b>'}),l=m.length>1?m.slice(0,-1).join(', ')+' y '+m[m.length-1]:m[0]||'';
   var rot=G.final?'La última ronda':c.k==='duelo'?'Mano a mano':c.k==='equipo'?'Por el equipo '+c.team:'En grupo';
-  if(CARTEL===c.id)return '<main class="cartel" data-a="cartel" style="background:'+FONDOS[c.col||0]+'"><i>'+c.emo+'</i><p>Busco a '+l+'</p><small>Toca para ver el reto</small></main>';
+  if(VERIFICAR&&(c.dice||{})[PID])return vPide(m0,c.id);
+  if(CARTEL===c.id)return '<main class="cartel" data-a="cartel" style="background:'+FONDOS[c.col||0]+'"><i>'+c.emo+'</i><p>Busco a '+l+'</p><small>Toca para ver el reto</small><strong data-panel>'+MARCA+'</strong></main>';
   return pan((c.sw?'<p class="nuevo">La baraja ha sacado otra carta para vosotros.</p>':'')+'<button class="busca" data-a="cartel" style="background:'+FONDOS[c.col||0]+'"><i>'+c.emo+'</i><span>Busca a '+l+'.<small>Toca aquí y levanta el móvil: verán este dibujo.</small></span></button>'+
-    naipe(c.k==='duelo'?'espadas':c.k==='equipo'?'bastos':'oros',rot,c.t,c.x,'<p class="libre">Con que uno pulse «Hecho», sumáis todos. Pasar es gratis.</p>',valor(c.k)),bt('hecho','Hecho')+lk('pasar','Cambiar por otro'));
+    naipe(c.k==='duelo'?'espadas':c.k==='equipo'?'bastos':'oros',rot,c.t,c.x,'<p class="libre">'+(VERIFICAR?'Al acabar, uno pulsa «Ya está» y otro lo confirma en su móvil. Sumáis todos.':'Con que uno pulse «Hecho», sumáis todos. Pasar es gratis.')+'</p>',valor(c.k)),bt('hecho',VERIFICAR?'Ya está':'Hecho')+lk('pasar','Cambiar por otro'));
 }
-function vMision(m){return pan((m.bien?vBienvenida():'')+naipe(m.bien?'oros':'copas',m.bien?'Tu primera misión':'Misión para ti','',m.text,valor(m.bien?'bien':'mision')?LIBRE:'<p class="libre">Ya has sumado dos misiones en esta ronda. Esta es por gusto, y en la próxima vuelves a sumar.</p>',valor(m.bien?'bien':'mision')),bt('mok','Hecho')+lk('motra','Cambiar por otra'))}
+/* ===== CUESTIONARIO ===== cuatro preguntas de un toque. Se guarda en el móvil a cada paso y se envía al terminar:
+   funciona sin red, se retoma tras una recarga y se puede saltar. Nada de esto se enseña a nadie, salvo los gustos en las misiones. */
+var EDADES=[['a','Menos de 25'],['b','25 a 34'],['c','35 a 44'],['d','45 o más']];
+var HACER=[['hablar','Hablar con desconocidos'],['bailar','Bailar'],['retos','Mini-retos físicos suaves'],['observar','Solo observar','Tendrás misiones a tu aire. Nadie irá a buscarte y no entrarás en grupos.']];
+var QZ=memo('quiz')||{}, QV=0;           /* {n: de quién es, p: paso, g, e, h, c, fin, para: PID al que ya se envió} */
+var qGuarda=function(){mem('quiz',JSON.stringify(QZ))};
+function qMio(){ /* las respuestas son de una persona: si en este móvil entra otra, se empieza de cero */
+  var n=PEND?PEND.n:P[PID]?P[PID].name:'';if(!n)return false;
+  if(PID&&P[PID]&&QZ.para===PID)return true;
+  if(!QZ.n||norma(n).replace(/ \d+$/,'')!==QZ.n){QZ={n:norma(n).replace(/ \d+$/,''),p:0,t:Date.now()};qGuarda()}
+  return true}
+function tocaQuiz(){
+  if(!CUESTIONARIO||!PEND&&!P[PID]||G.fin&&!PEND)return false;
+  if(P[PID]&&!PEND&&P[PID].perfil&&!QV)return false;   /* ya contestó, quizá en otro móvil */
+  if(!qMio())return false;
+  if(QZ.fin)return false;
+  if(PEND&&!CON&&!QZ.g)return false;   /* sin red al entrar: primero la misión, y las preguntas cuando ya esté dentro */
+  return !((vivoCh()||VERIFICAR&&porConfirmar())&&Date.now()-QZ.t>90000)}           /* se lo dejó a medias y ha salido un reto: primero la gente */
+function qEnvia(){ /* cuando ya hay sitio en la partida, se guarda el perfil. Repetirlo no pasa nada */
+  if(!CUESTIONARIO||!QZ.fin||PEND||!PID||!P[PID]||QZ.para===PID||!qMio()||!QZ.fin)return;
+  var f={},u={};['g','h','c'].forEach(function(k){if(keys(QZ[k]).length)f[k]=QZ[k]});if(QZ.e)f.e=QZ.e;
+  QZ.para=PID;QV=0;qGuarda();if(f.c)delete f.c[PID];
+  if(!keys(f).length){if(!P[PID].perfil)return;f=null}
+  u['players/'+PID+'/perfil']=f;guardar(u)}
+var qGente=function(){return conocidos().filter(function(x){return !PEND||x.id!==PEND.id})};
+function vQuiz(){
+  var p=QZ.p||0,op=function(a,v,t,on,s){return '<button class="op'+(on?' on':'')+'" data-a="'+a+'" data-v="'+esc(v)+'" aria-pressed="'+!!on+'">'+esc(t)+(s?'<small>'+s+'</small>':'')+'</button>'};
+  var top='<div class="top"><strong data-panel>'+MARCA+'</strong><span>'+(p?bt('qatras','Atrás','lnk'):'')+'Pregunta '+(p+1)+' de 4</span></div>';
+  var h,pie,n;
+  if(p===0){n=keys(QZ.g).length;
+    h='<h1>¿Qué te gusta?</h1><p class="lema">Elige 3. Saldrán en las misiones de otros, para que tengan de qué hablarte.</p><div class="chips">'+GUSTOS.map(function(g){return op('qg',g.id,g.t,(QZ.g||{})[g.id])}).join('')+'</div>';
+    pie=bt('qsig',n===3?'Siguiente':n?'Siguiente ('+n+' de 3)':'Siguiente',n?'':'off')+lk('qfin',QV?'Volver al juego':'Saltar las preguntas')}
+  else if(p===1){
+    h='<h1>¿Qué edad tienes?</h1><p class="lema">No se lo enseñamos a nadie.</p><div class="lista">'+EDADES.map(function(e){return op('qe',e[0],e[1],QZ.e===e[0])}).join('')+'</div>';
+    pie=QZ.e?bt('qsig','Siguiente'):lk('qsig','Prefiero no decirlo')}
+  else if(p===2){n=keys(QZ.h).length;
+    h='<h1>¿Qué te apetece hoy?</h1><p class="lema">Solo te pediremos lo que marques. Nadie ve tu respuesta.</p><div class="lista">'+HACER.map(function(e){return op('qh',e[0],e[1],(QZ.h||{})[e[0]],e[2])}).join('')+'</div>';
+    pie=n?bt('qsig','Siguiente'):lk('qsig','Prefiero no decirlo')}
+  else{n=keys(QZ.c).length;
+    h='<h1>¿A quién conoces ya?</h1><p class="lema">Así te mandamos con gente nueva. Nadie sabrá a quién marcas.</p><div class="chips gente">'+qGente().map(function(x){return op('qc',x.id,x.n,(QZ.c||{})[x.id])}).join('')+'</div>';
+    pie=bt('qfin',n?'Listo, conozco a '+n:'No conozco a nadie')}
+  return top+pan(h,pie,'quiz')}
+var dos=function(a,b){return '<div class="dos">'+a+b+'</div>'};
+function vMision(m){
+  if(m.con&&m.pide)return vPide([m.con],m.id);
+  if(m.con){var n=esc(nom(m.con));
+    return pan(naipe('copas','Con '+n,'',m.text,'<p class="libre">Al acabar, '+n+' lo confirma con un toque'+(m.w?' y gana '+puntos(m.w):'')+'.'+(cambios()>=CAMBIOS?' '+LIMITE():'')+'</p>',vale(m)),
+      bt('mpide','Ya está')+dos(lk('motra','Cambiar por otra'),lk('yaconozco','Ya nos conocemos')))}
+  return pan((m.bien?vBienvenida():'')+naipe(m.bien?'oros':'copas',m.bien?'Tu primera misión':'Por gusto','',m.text,LIBRE,vale(m)),bt('mok','Hecho')+lk('motra','Cambiar por otra'))}
+/* he dicho «Ya está»: falta el toque de la otra persona o, sin red, su código */
+function vPide(quien,id){
+  var u=quien.filter(function(x){return P[x]}),n=quien.length===1?esc(nom(quien[0])):'alguien del grupo',ell=quien.length===1?n:'esa persona';
+  return pan('<h1>Falta que '+n+' lo confirme</h1><p class="lema">'+(CON?'Pídeselo ahora: en su móvil sale la pregunta y basta con tocar «Sí».':'Ahora no hay conexión, así que pídele su código.')+'</p>'+
+    '<label for="in">'+(CON?'¿No le sale? Escribe su código':'Su código')+'</label><div class="codigo"><input id="in" data-cod="'+esc(id)+'" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="0000">'+bt('mcodigo','Vale','sec')+'</div><p class="libre">Está arriba a la derecha en la pantalla de '+ell+'.</p>',
+    bt('sigo','Seguir jugando')+lk('mvuelve','Todavía no lo hemos hecho'))}
+/* alguien dice que ha hecho algo conmigo */
+function vConfirma(q){
+  var n=esc(nom(q.de)),x=(q.p||{})[PID];
+  return pan('<h1>'+(q.k==='c'?(x?'¿Habéis hecho el reto?':'¿Han hecho el reto?'):'¿Has hablado con '+n+'?')+'</h1>'+naipe(q.k==='c'?'oros':'copas',q.k==='c'?'Lo dice '+n:'La misión de '+n,q.k==='c'?q.t:'',q.k==='c'?(x?'Si lo habéis hecho, con tu toque sumáis todos.':'Si lo han hecho, con tu toque suman.'):q.t,'<p class="libre">Si no ha pasado, di que no. No se avisa a nadie.</p>',x),
+    bt('csi','Sí, lo confirmo','',q.id)+lk('cno','No, todavía no',q.id))}
 function vPapel(){
   if(!PAPEL)return pan('<h1>Hay un traidor suelto</h1><p class="lema">'+(G.traidor.n>1?'Dos personas tienen':'Alguien tiene')+' una travesura secreta e inofensiva. Dentro de un rato votaremos quién es.</p><p class="libre">Mira tu papel sin que lo vea nadie.</p>',bt('verpapel','Ver mi papel'));
   var t=ME.role&&ME.role.text;
@@ -850,26 +1280,32 @@ function vPapel(){
 function vVoto(){return pan(vPersonas('¿Quién crees que es el traidor?')+'<p class="libre">El voto es secreto.</p>',bt('votar','Votar',ELEG?'':'off')+lk('novotar','No tengo ni idea'))}
 function vMercado(){
   var i=ME.inv,c=CARTAS[i.card];
-  if(SEL)return pan(vPersonas(CARTAS[SEL].q),bt('darcarta','Elegir',ELEG?'':'off')+lk('volver','Volver'));
+  if(SEL)return pan(vPersonas(CARTAS[SEL].q,SEL==='alianza'&&PERSONAS?parejas(PID,true):null),bt('darcarta','Elegir',ELEG?'':'off')+lk('volver','Volver'));
   if(c)return pan('<h1>Tu carta</h1>'+naipe('espadas','Carta',c.n,c.d),bt('usar','Usar la carta')+lk('volver','Guardarla para luego'));
   if((i.mk||0)>=3)return pan('<h1>Mercado negro</h1><p class="lema">Ya te has llevado tus tres cartas de esta noche.</p>',bt('volver','Volver'));
   if(!i.rec)return pan('<h1>Mercado negro</h1><p class="lema">Haces un recado y te llevas una carta con sorpresa. Te quedan '+(3-(i.mk||0))+'.</p>',bt('recado','Dame un recado')+lk('volver','Volver'));
   return pan('<h1>Mercado negro</h1>'+naipe('copas','Tu recado','',i.rec,LIBRE),bt('recok','Hecho, dame mi carta')+lk('recno','Dejar este recado')+lk('volver','Volver'));
 }
+var mirando=function(){return !!(((P[PID]||{}).perfil||{}).h||{}).observar};
 /* cuándo volver a mirar el móvil: con una hora concreta se puede guardar en el bolsillo */
-function vCita(){
-  var n=gente().length;
-  if(G.pausa)return '<p>El juego está en pausa y las rondas vuelven después. Mientras tanto, puedes pedir una misión.</p>';
-  if(!G.t0)return '<p>El juego arranca solo en cuanto haya 3 personas. '+(n>1?'De momento sois '+n+'.':'De momento estás tú.')+'</p>';
+function vCita(grande){
+  var n=gente().length,h=proxima();
+  if(G.pausa)return '<p>Las rondas están en pausa y vuelven después. Las misiones siguen.</p>';
+  if(mirando())return '<p>Vas a tu aire: pide una misión cuando te apetezca.</p>';
+  if(!G.t0)return n>2?'<p>Ya sois '+n+': la primera ronda sale enseguida.</p>':'<p>Ya puedes ir haciendo misiones. Las rondas en grupo empiezan cuando seáis 3. '+(n>1?'De momento sois '+n+'.':'De momento estás tú.')+'</p>';
   if(G.final)return '<p>Es la última ronda y vale doble. Después, los ganadores.</p>';
-  var h=proxima();
   if(!h)return '<p>La próxima ronda está a punto de salir. Te dirá a quién buscar.</p>';
-  return '<p class="cita">Próxima ronda<b>'+h+'</b>Vuelve a mirar a esa hora: te dirá a quién buscar.</p>';
+  return grande?'<p class="cita">Próxima ronda<b>'+h+'</b>Vuelve a mirar a esa hora: te dirá a quién buscar.</p>':'<p>Próxima ronda: <b class="hora">'+h+'</b></p>';
 }
+/* las rondas se explican al llegar, con lo que duran */
+function vRondas(){
+  if(mirando()||G.final||G.pausa||ahora()-P[PID].ts>8*60000)return '';
+  return '<p class="hola '+P[PID].team+'">Cada '+cada()+' minutos hay una ronda: el móvil te junta con una, dos o tres personas para un reto corto, y tenéis hasta la siguiente para hacerlo.'+(cada()<LUEGO?' Más tarde serán cada '+LUEGO+'.':'')+'</p>'}
 function vEspera(){
-  var p=P[PID],c=ME.ch,h=c&&c.done?'¡Conseguido!':esc(p.name)+', guarda el móvil y charla';
-  return pan('<div class="espera"><h2>'+h+'</h2>'+vCita()+'<div class="marc"><span class="rojo">Rojo<b>'+marcador('rojo')+'</b></span><span class="azul">Azul<b>'+marcador('azul')+'</b></span></div><p class="libre">Media de puntos por persona.</p>'+(p.x2?'<p>Tu próximo reto en grupo vale doble.</p>':'')+'</div>'+(ahora()-p.ts<180000?vBienvenida():''),
-    (quedan()?bt('dame','Dame una misión'):lk('dame','Otra misión por gusto, sin puntos'))+(mercado()?lk('mercado',ME.inv.card?'Tienes una carta sin usar':'Mercado negro'):''));
+  var p=P[PID],c=ME.ch,solo=!G.t0&&gente().length<3,si=quedan()||mirando()||solo,   /* quien observa, o ha llegado con la fiesta vacía, también tiene su botón */
+    h=c&&c.done?'¡Conseguido!':si?'¿A por una misión, '+esc(p.name)+'?':'Guarda el móvil y charla',v=cuando(),ron=vRondas();   /* recién llegado: la explicación en vez del marcador */
+  return pan('<div class="espera"><h2>'+h+'</h2>'+vCita(!si)+(!si&&v?'<p>Podrás volver a sumar con una misión a las <b class="hora">'+v+'</b>.</p>':!si&&LIMITE()?'<p>'+LIMITE()+'</p>':'')+(ron?'':'<div class="marc"><span class="rojo">Rojo<b>'+marcador('rojo')+'</b></span><span class="azul">Azul<b>'+marcador('azul')+'</b></span></div><p class="libre">Media de puntos por persona.</p>')+(p.x2?'<p>Tu próximo reto en grupo vale doble.</p>':'')+'</div>'+ron+(CUESTIONARIO?lk('qabre',p.perfil?'Cambiar mis respuestas':'Contestar las preguntas'):''),
+    (si?bt('dame','Dame una misión'):lk('dame','Una misión por gusto'))+(mercado()?lk('mercado',ME.inv.card?'Tienes una carta sin usar':'Mercado negro'):''),'esperando');
 }
 function vFin(){
   var r=marcador('rojo'),a=marcador('azul'),o=gente().sort(function(x,y){return total(y)-total(x)||P[x].ts-P[y].ts}).slice(0,3);
@@ -877,10 +1313,14 @@ function vFin(){
 }
 function vJugador(){
   if(FALLO)return pan('<h1>Un momento</h1><p class="lema">'+esc(FALLO)+'</p>',bt('recarga','Volver a intentarlo'));
-  if(PEND)return DUP?vDup():vProvisional();
-  if(PID&&!P[PID]&&vivo.players&&vivo.game&&!uniendo){PID=null;mem('pid',null);ME={cur:{},inv:{},notes:{},role:null,ch:null,tv:null}}
+  if(PEND&&QUIEN!=='parecido')return DUP?vDup():tocaQuiz()?vQuiz():vProvisional();
+  desalojado();var qn=vQuien();if(qn)return qn;
+  if(PID&&!P[PID]&&vivo.players&&vivo.game&&!uniendo){PID=null;mem('pid',null);ME={cur:{},inv:{},notes:{},role:null,ch:null,tv:null};
+    if(TARJETAS&&(TAR=memo('tar')))return vQuien()}   /* partida nueva: quien tiene tarjeta no escribe nada */
   if(!PID)return vEntrada();
   if(!P[PID])return '<main class="carga"><p>Volviendo a tu sitio…</p></main>';
+  if(!G.fin&&tocaQuiz())return vQuiz();
+  var q=VERIFICAR&&porConfirmar();if(q)return cab()+vConfirma(q);   /* también al final: lo pendiente todavía suma */
   if(G.fin)return vFin();
   var c=vivoCh(),n=keys(ME.notes).sort()[0],v=G.veredicto,h;
   if(v&&v.ts>P[PID].ts&&mem('ver')!==v.id)h=pan('<h1>Se descubre el pastel</h1><p class="lema">'+esc(v.text)+'</p>',bt('verok','Seguir'));
@@ -893,7 +1333,7 @@ function vJugador(){
   else h=vEspera();
   return cab()+h;
 }
-/* ===== PANEL DE EMERGENCIA: mantener pulsado el título «Órdago» un segundo, o abrir #anfitrion ===== */
+/* ===== PANEL DE EMERGENCIA: mantener pulsado el nombre del juego un segundo, o abrir #anfitrion ===== */
 var HOK=false, HERR='', MAS=false, conf=null;
 var urlJuego=function(){return location.href.split('#')[0]};
 function vPanel(){
@@ -913,11 +1353,11 @@ function vPanel(){
 function vPuerta(){
   if(G.fin)return vFin();
   var n=gente().length,r=!G.final&&proxima();
-  return '<main class="puerta" data-a="sonar"><div class="qr1">'+qr(urlJuego())+'</div><div class="info"><h1 data-panel>Órdago</h1><p>Escanea con la cámara, pon tu mote y conoce a la gente.</p>'+
+  return '<main class="puerta" data-a="sonar"><div class="qr1">'+qr(urlJuego())+'</div><div class="info"><h1 data-panel>'+MARCA+'</h1><p>Escanea con la cámara, pon tu nombre y conoce a la gente.</p>'+
     (n>1?'<div class="marc"><span class="rojo">Rojo<b>'+marcador('rojo')+'</b></span><span class="azul">Azul<b>'+marcador('azul')+'</b></span></div>':'')+
     '<p><b>'+n+'</b> dentro'+(r?'. Próxima ronda a las <b>'+r+'</b>':'')+'</p></div></main>'}
 function qr(t){var q=qrcode(0,'M');q.addData(t);q.make();return q.createSvgTag({cellSize:4,margin:8,scalable:true})}
-function hojas(){var c='<div class="tj"><b>Órdago</b><div>'+qr(urlJuego())+'</div><p>Escanea, pon tu mote y juega</p></div>',h='';for(var i=0;i<2;i++)h+='<div class="hoja">'+new Array(9).join(c)+'</div>';$('#print').innerHTML=h}
+function hojas(){var c='<div class="tj"><b>'+MARCA+'</b><div>'+qr(urlJuego())+'</div><p>Escanea, pon tu nombre y juega</p></div>',h='';for(var i=0;i<2;i++)h+='<div class="hoja">'+new Array(9).join(c)+'</div>';$('#print').innerHTML=h}
 var AC=null;
 function audio(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){}}
 function gong(){if(!AC)return;try{[392,523,784].forEach(function(f,i){var o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+i*.16;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.4,t);g.gain.exponentialRampToValueAtTime(.001,t+1.200);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+1.300)})}catch(e){}}
@@ -927,7 +1367,7 @@ var ST={pin:String(1000+Math.floor(Math.random()*9000)),txt:'',url:''}, SRC='';
 function leerCfg(){var o={},m,r=/["']?(\w+)["']?\s*:\s*["']([^"']+)["']/g;while(m=r.exec(ST.txt))o[m[1]]=m[2];if(!o.databaseURL&&/^https:\/\//.test(ST.url.trim()))o.databaseURL=ST.url.trim();return o}
 function vSetup(){
   var c=leerCfg(),falta=ST.txt&&(!c.apiKey||!c.projectId)?'No reconozco esa configuración. Copia el bloque entero de firebaseConfig.':ST.txt&&!c.databaseURL?'Falta la dirección de la base de datos. Pégala debajo.':'';
-  return '<main class="setup"><h1>Órdago</h1><p>A este archivo todavía le falta la configuración de Firebase. Se mete una vez, antes de la fiesta. Los invitados no verán esto.</p>'+bt('demo','Verlo antes en modo demo','sec')+
+  return '<main class="setup"><h1>'+MARCA+'</h1><p>A este archivo todavía le falta la configuración de Firebase. Se mete una vez, antes de la fiesta. Los invitados no verán esto.</p>'+bt('demo','Verlo antes en modo demo','sec')+
   '<ol><li>En console.firebase.google.com, crea un proyecto. En <b>Authentication</b>, activa el acceso <b>Anónimo</b>.</li><li>Crea una <b>Realtime Database</b> en modo bloqueado. En <b>Reglas</b>, pega esto y publica. Tu PIN es <b class="pin">'+ST.pin+'</b>.'+bt('copiar','Copiar reglas','sec')+'</li><li>En <b>Configuración del proyecto</b>, añade una app web y pega aquí el bloque <b>firebaseConfig</b>:<textarea id="cfg" rows="6" spellcheck="false">'+esc(ST.txt)+'</textarea><input id="url" placeholder="Solo si falta: https://….firebasedatabase.app" value="'+esc(ST.url)+'"><p id="falta">'+falta+'</p></li><li>'+bt('bajar','Descargar index.html listo')+'</li></ol></main>';
 }
 
@@ -936,18 +1376,23 @@ var last='', cacheT=0, DEDO=0;
 document.addEventListener('pointerdown',function(){DEDO=Date.now()},true);
 ['click','pointercancel'].forEach(function(n){document.addEventListener(n,function(){DEDO=0},true)});
 document.addEventListener('pointerup',function(){setTimeout(function(){DEDO=0},60)},true);
-function cachear(){if(PID&&P[PID]&&vivo.players&&vivo.game)mem('cache',JSON.stringify({P:PALL,G:G,ME:ME}))}
+function cachear(){if(PID&&P[PID]&&vivo.players&&vivo.game)mem('cache',JSON.stringify({P:PALL,G:G,ME:ME,C:CITAS,M:MET}))}
 window.addEventListener('pagehide',cachear);
+var CAIDA=Date.now(), redT=0;
 function pintar(){
   if(pintar.q)return;pintar.q=1;setTimeout(function(){pintar.q=0;
+    qEnvia();
     if(Date.now()-DEDO<1200)return void setTimeout(pintar,100);   /* hay un dedo en la pantalla: no se cambia el botón que está tocando */
     var h=!CFG&&!DEMO?vSetup():PANEL?vPanel():PUERTA?vPuerta():vJugador();
-    document.body.className=CON||!PID&&!PEND||!CFG&&!DEMO?'':'sinred';
+    if((CFG||DEMO)&&!PANEL&&h.indexOf('data-panel')<0)h=TITULO+h;   /* el título está en todas las pantallas: es la puerta al panel */
+    /* al abrir o desbloquear, conectar tarda un poco: solo se avisa si pasa de 7 s, o si el móvil sabe que no tiene red */
+    var sin=!CON&&(PID||PEND)&&(CFG||DEMO),falta=7000-(Date.now()-CAIDA);if(navigator.onLine===false)falta=0;
+    document.body.className=sin&&falta<=0?'sinred':'';clearTimeout(redT);if(sin&&falta>0)redT=setTimeout(pintar,falta+50);
     clearTimeout(cacheT);cacheT=setTimeout(cachear,400);
     if(h===last)return;
-    var a=document.activeElement,id=a&&a.id&&/INPUT|TEXTAREA/.test(a.tagName)?a.id:null,n=$('#in'),val=n?n.value:null,s=id&&a.selectionStart,y=window.scrollY;
+    var a=document.activeElement,id=a&&a.id&&/INPUT|TEXTAREA/.test(a.tagName)?a.id:null,n=$('#in'),cod=n&&n.dataset.cod,val=n?n.value:null,s=id&&a.selectionStart,y=window.scrollY;
     last=h;$('#app').innerHTML=h;
-    if(val!==null&&$('#in')&&!PANEL)$('#in').value=val;
+    if(val!==null&&$('#in')&&!PANEL&&$('#in').dataset.cod===cod)$('#in').value=val;
     if(id&&$('#'+id)){n=$('#'+id);n.focus({preventScroll:true});try{n.setSelectionRange(s,s)}catch(e){}}
     window.scrollTo(0,y);
   },16);
@@ -963,24 +1408,73 @@ var ACC={
   pmas:function(){PEND.mi=otraMision(PEND.mi);mem('pend',JSON.stringify(PEND));window.scrollTo(0,0);pintar()},
   pmok:function(){PEND.mi=null;PEND.x=(PEND.x||0)+1;mem('pend',JSON.stringify(PEND));pintar()},
   potra:function(){PEND.t=escoge(BIENVENIDA,PEND.t);mem('pend',JSON.stringify(PEND));pintar()},
+  otromote:function(){DUP=null;PEND=null;mem('pend',null);window.scrollTo(0,0);pintar()},
   soyotro:function(){DUP=null;PEND.otro=1;unir();pintar()},
-  soyyo:function(){PID=DUP;mem('pid',PID);DUP=null;PEND=null;mem('pend',null);DB.set('players/'+PID+'/seen',ahora());seguirme();pintar()},
-  hecho:function(){var c=vivoCh();if(!c)return;var up={},x=valor(c.k);
-    keys(c.members).forEach(function(u){if(!P[u]||(P[u].l||{})['c'+c.id]!=null)return;up['players/'+u+'/l/c'+c.id]=valor(c.k,u);if(P[u].x2)up['players/'+u+'/x2']=null});
-    SEGUIDAS=0;up['ch/'+c.id+'/done']=ahora();var e=premio(up);guardar(up);aviso('¡Bien! '+x+' puntos para ti.'+e)},
+  soyyo:function(){tomar(DUP)},
+  tarsi:function(){conTarjeta(TAR.id,TAR.n)},
+  tarno:function(){sueltaTarjeta();pintar()},
+  tarotra:function(){QUIEN='lista';window.scrollTo(0,0);pintar()},
+  noyo:function(){QUIEN='lista';window.scrollTo(0,0);pintar()},
+  otronombre:function(){QUIEN='texto';window.scrollTo(0,0);pintar()},
+  quienno:function(){var y=P[PID]&&P[PID].duda;QUIEN=QUIEN==='texto'&&keys(LISTA).length?'lista':y?'lista':null;window.scrollTo(0,0);pintar()},
+  soyde:function(u){var n=LISTA[u];if(n)conTarjeta(u,n)},
+  minombre:function(){var n=limpio($('#in').value);if(!n)return aviso('Escribe tu nombre.');
+    if(PID&&P[PID]){var u=enLista(n);return u&&norma(LISTA[u])===norma(n)?conTarjeta(u,LISTA[u]):mover(null,n)}TAR=null;mem('tar',null);QUIEN=null;sinHash();entrar(n)},
+  listasi:function(){var u=DUDO.id;DUDO=null;QUIEN=null;conTarjeta(u,LISTA[u])},
+  listano:function(){var n=DUDO.n,u=DUDO.id;DUDO={no:n};QUIEN=null;if(!PEND)entrar(n);if(!PEND)return;
+    PEND.otro=1;PEND.ig=norma(LISTA[u])===norma(n)?1:null;mem('pend',JSON.stringify(PEND));unir();pintar()},
+  erayo:function(){var t=TAR;sueltaTarjeta();P[t.id]?tomar(t.id):conTarjeta(t.id,t.n)},
+  noerayo:function(){desalojar()},
+  /* cuestionario */
+  qg:function(v){var g=QZ.g=QZ.g||{};if(g[v])delete g[v];else if(keys(g).length>=3)return aviso('Ya tienes 3. Quita uno para cambiarlo.');else g[v]=true;qGuarda();pintar()},
+  qe:function(v){QZ.e=v;QZ.p=2;qGuarda();window.scrollTo(0,0);pintar()},
+  qh:function(v){var h=QZ.h=QZ.h||{};if(v==='observar')QZ.h=h[v]?{}:{observar:true};else if(h[v]){delete h[v];if(v==='hablar')QZ.h={}}else{delete h.observar;h.hablar=h[v]=true}   /* bailar y los retos son siempre con alguien */qGuarda();pintar()},
+  qc:function(v){var c=QZ.c=QZ.c||{};if(c[v])delete c[v];else c[v]=true;qGuarda();pintar()},
+  qsig:function(){if(!QZ.p&&!keys(QZ.g).length)return aviso('Elige lo que te guste, o salta las preguntas.');if(QZ.p===2&&!qGente().length)return ACC.qfin();QZ.p=(QZ.p||0)+1;$('#aviso').className='';qGuarda();window.scrollTo(0,0);pintar()},
+  qatras:function(){QZ.p=Math.max(0,(QZ.p||0)-1);qGuarda();window.scrollTo(0,0);pintar()},
+  qfin:function(){QZ.fin=1;QZ.para=null;QV=0;qGuarda();window.scrollTo(0,0);pintar()},
+  qabre:function(){var f=P[PID].perfil;if(f){f=JSON.parse(JSON.stringify(f));QZ={n:norma(nom(PID)).replace(/ \d+$/,''),g:f.g,e:f.e,h:f.h,c:f.c}}QZ.fin=0;QZ.p=0;QZ.t=Date.now();QZ.para=null;QV=1;qGuarda();window.scrollTo(0,0);pintar()},
+  /* reto: lo dice uno y lo confirma cualquier otro del grupo */
+  hecho:function(){var c=vivoCh();if(!c||(c.dice||{})[PID])return;if((ME.pide||{})[c.id])return ACC.csi(c.id);
+    var up={},e=peticionCh(c);if(!VERIFICAR){pagar(up,c.id,e);cambios(0);var x=premio(up);guardar(up);return aviso('¡Bien! '+puntos(e.p[PID])+' para ti.'+x)}
+    compis(c).forEach(function(u){up['conf/'+u+'/'+c.id]=e});up['ch/'+c.id+'/dice/'+PID]=ahora();
+    apunta(c.id,{k:'c',c:cambios()});cambios(0);guardar(up);window.scrollTo(0,0)},
+  mpide:function(){var m=ME.cur.mi;if(!m||!m.con||m.pide)return;if((ME.pide||{})[m.id])return ACC.csi(m.id);
+    var up={};if(!VERIFICAR){cita(up,m);cambios(0);pagar(up,m.id,peticion(m));guardar(up);return aviso('¡Bien! '+puntos(m.v)+' para ti.')}
+    up['cur/'+PID+'/mi/pide']=ahora();up['conf/'+m.con+'/'+m.id]=peticion(m);cita(up,m);
+    apunta(m.id,{k:'p',c:cambios()});cambios(0);guardar(up);window.scrollTo(0,0)},
+  mvuelve:function(){ /* «todavía no lo hemos hecho»: se retira la petición y todo queda como estaba */
+    var c=vivoCh(),m=c?null:ME.cur.mi,up={},id=(c||m||{}).id;if(!id)return;
+    if(c){up['ch/'+id+'/dice/'+PID]=null;compis(c).forEach(function(u){up['conf/'+u+'/'+id]=null})}
+    else{if(!m.pide)return;up['cur/'+PID+'/mi/pide']=null;up['conf/'+m.con+'/'+id]=null;if((CITAS[id]||{}).a===PID)up['citas/'+id+'/ok']=null}
+    cambios((PEDIDAS[id]||{}).c||0);apunta(id,null);guardar(up)},
+  /* seguir jugando sin perder lo que está por confirmar */
+  sigo:function(){var c=vivoCh(),up={};if(c&&(c.dice||{})[PID])up['cur/'+PID+'/ch']=null;else if(ME.cur.mi&&ME.cur.mi.pide)up['cur/'+PID+'/mi']=null;else return;guardar(up)},
+  csi:function(id){var e=(ME.pide||{})[id];if(!e||!e.p)return;var up={},m=ME.cur.mi;pagar(up,id,e);if(m&&m.id===id)cita(up,m);
+    var x=e.k==='c'?premio(up):'';apunta(id,null);guardar(up);if(e.p[PID])aviso('¡Confirmado! '+puntos(e.p[PID])+' para ti.'+x)},
+  cno:function(id){var up={};up['conf/'+PID+'/'+id]=null;guardar(up)},   /* a quien lo pidió no se le dice nada */
+  mcodigo:function(){
+    var n=$('#in'),x=(n&&n.value||'').replace(/\D/g,''),c=vivoCh(),m=c?null:ME.cur.mi,f=memo('fallos')||{};if(!c&&!(m&&m.con))return;
+    var id=(c||m).id,o=c?compis(c):[m.con];if(x.length!==4)return aviso('El código tiene 4 cifras.');
+    if((f[id]||0)>=5)return aviso('Demasiados intentos. Que lo confirme con un toque en su móvil.');
+    if(!o.some(function(u){return [0,-1,1].some(function(d){return codigo(u,d)===x})})){f[id]=(f[id]||0)+1;mem('fallos',JSON.stringify(f));return aviso('Ese código no es. Mira el de ahora en su pantalla.')}
+    var up={},e=c?peticionCh(c):peticion(m);if(m)cita(up,m);pagar(up,id,e);compis(c||{}).forEach(function(u){up['conf/'+u+'/'+id]=null});
+    if(m)up['conf/'+m.con+'/'+id]=null;cambios(0);apunta(id,null);var z=c?premio(up):'';guardar(up);window.scrollTo(0,0);aviso('¡Confirmado! '+puntos(e.p[PID])+' para ti.'+z)},
+  yaconozco:function(){var m=ME.cur.mi;if(!m||!m.con)return;var up={};up['players/'+PID+'/perfil/c/'+m.con]=true;
+    ((PALL[PID].perfil=PALL[PID].perfil||{}).c=PALL[PID].perfil.c||{})[m.con]=true;da(up,otraMi(m.text));guardar(up)},
   pasar:function(){var c=vivoCh();if(!c)return;var m=keys(c.members),up={};
-    var lv=nivel(m),r=m.length>2||(c.out||{})[PID]?null:escoge(RETOS.filter(function(r){return r.k===c.k&&r.l<=lv&&r.id!==c.cid}));
+    var lv=nivel(m),r=m.length>2||(c.out||{})[PID]?null:escoge(RETOS.filter(function(r){return r.k===c.k&&r.l<=lv&&r.id!==c.cid&&apto(r,m)}));
     if(!r){
       if(m.length>2){up['ch/'+c.id+'/members/'+PID]=null;up['ch/'+c.id+'/fue/'+PID]=true}else up['ch/'+c.id]=null;
-      (m.length>2?[PID]:m).forEach(function(u){up['cur/'+u+'/ch']=null});if(!ME.cur.mi)up['cur/'+PID+'/mi']=nuevaMision(cambiada()); /* a la otra persona no se le elige misión desde aquí: este móvil no sabe cuáles ha visto */
+      (m.length>2?[PID]:m).forEach(function(u){up['cur/'+u+'/ch']=null});if(!ME.cur.mi)cambio(up);else cambios(cambios()+1); /* a la otra persona no se le elige misión desde aquí: este móvil no sabe cuáles ha visto */
     }else{m.forEach(function(u){up['hist/seen/'+u+'/'+r.id]=1});
       up['ch/'+c.id+'/t']=r.t;up['ch/'+c.id+'/x']=r.x;up['ch/'+c.id+'/cid']=r.id;up['ch/'+c.id+'/sw']=true;up['ch/'+c.id+'/out/'+PID]=true}
     guardar(up);window.scrollTo(0,0)},
   cartel:function(){var c=vivoCh();CARTEL=c&&CARTEL!==c.id?c.id:null;window.scrollTo(0,0);pintar()},
-  mok:function(){var m=ME.cur.mi;if(!m)return;var up={},k=m.bien?'bien':hueco(),n=valor(m.bien?'bien':'mision');
-    SEGUIDAS=0;up['cur/'+PID+'/mi']=null;if(k)up['players/'+PID+'/l/'+k]=n;guardar(up);aviso(k?'¡Bien! '+n+' puntos.':'¡Bien! Guarda fuerzas para la próxima ronda.')},
-  motra:function(){var m=ME.cur.mi,up={};up['cur/'+PID+'/mi']=m.bien?{id:'bien',bien:true,text:escoge(BIENVENIDA,m.text)}:nuevaMision(cambiada(m.text));guardar(up)},
-  dame:function(){var up={};up['cur/'+PID+'/mi']=nuevaMision(otraMision());guardar(up);window.scrollTo(0,0)},
+  mok:function(){var m=ME.cur.mi;if(!m||m.con)return;var up={},k=m.bien?'bien':hueco(),n=vale(m);
+    cambios(0);up['cur/'+PID+'/mi']=null;if(k)up['players/'+PID+'/l/'+k]=n;guardar(up);aviso(k?'¡Bien! '+puntos(n)+'.':'¡Bien!')},
+  motra:function(){var m=ME.cur.mi,up={};if(!m)return;if(m.bien)up['cur/'+PID+'/mi']={id:'bien',bien:true,text:escoge(BIENVENIDA,m.text)};else cambio(up);guardar(up);window.scrollTo(0,0)},
+  dame:function(){var up={};da(up,otraMi());guardar(up);window.scrollTo(0,0)},
   verpapel:function(){PAPEL=true;pintar()},
   papelok:function(){PAPEL=false;var u={};u['inv/'+PID+'/vis']=G.traidor.id;guardar(u)},
   papelno:function(){PAPEL=false;var u={};u['inv/'+PID+'/vis']=G.traidor.id;u['role/'+PID]={no:G.traidor.id};guardar(u);aviso('Hecho. Le tocará a otra persona.')},
@@ -993,8 +1487,9 @@ var ACC={
   volver:function(){if(SEL)SEL=null;else MERC=false;ELEG='';pintar()},
   recado:function(){var u={};u['inv/'+PID+'/rec']=otraMision();guardar(u)},
   recno:function(){var u={};u['inv/'+PID+'/rec']=null;MERC=false;guardar(u)},   /* pasar también es gratis aquí: ni cuesta un recado ni se avisa a nadie */
-  recok:function(){var u={};u['inv/'+PID+'/rec']=null;u['inv/'+PID+'/mk']=(ME.inv.mk||0)+1;u['inv/'+PID+'/card']=rnd(keys(CARTAS));guardar(u)},
+  recok:function(){var u={};u['inv/'+PID+'/rec']=null;u['inv/'+PID+'/mk']=(ME.inv.mk||0)+1;u['inv/'+PID+'/card']=carta();guardar(u)},
   usar:function(){var c=ME.inv.card,u={};
+    if(c==='alianza'&&!aliados())return aviso('Ahora no hay nadie nuevo para una alianza. Guárdala para luego.');
     if(CARTAS[c].q){SEL=c;ELEG='';return pintar()}
     u['inv/'+PID+'/card']=null;MERC=false;
     if(c==='doble'){u['players/'+PID+'/x2']=true;aviso('Tu próximo reto en grupo vale doble.')}
@@ -1003,7 +1498,7 @@ var ACC={
     guardar(u)},
   darcarta:function(){if(!ELEG)return aviso('Toca un nombre.');var c=SEL,o=ELEG,k=newId(),u={};SEL=null;ELEG='';MERC=false;u['inv/'+PID+'/card']=null;
     if(c==='regalo'){u['players/'+PID+'/l/r'+k]=10;u['players/'+o+'/l/r'+k]=10;u['notes/'+o+'/'+k]={text:nom(PID)+' te ha regalado 10 puntos. Ve a darle las gracias.'};aviso('10 puntos para '+nom(o)+' y 10 para ti.')}
-    if(c==='alianza'){var t=' y descubrid juntos algo que casi nadie sepa hacer y vosotros sí.';u['cur/'+PID+'/mi']=nuevaMision('Alianza con '+nom(o)+'. Buscaos'+t);u['cur/'+o+'/mi']=nuevaMision('Alianza con '+nom(PID)+'. Buscaos'+t)}
+    if(c==='alianza'){var t='. Buscaos y descubrid juntos algo que casi nadie sepa hacer y vosotros sí.',z=function(b){return {id:k,text:'Alianza con '+nom(b)+t,con:b,v:PTS.personal,w:PTS.personal,al:1}};da(u,z(o));u['cur/'+o+'/mi']=z(PID)}   /* mismo id para los dos: se paga una vez, lo diga quien lo diga */
     guardar(u)},
   /* anfitrión */
   pin:function(){var v=$('#in').value.trim();if(DEMO||v&&v===PIN){HOK=true;mem('panel',PIN||'demo')}else HERR='Ese PIN no es.';pintar()},
@@ -1016,8 +1511,8 @@ var ACC={
     var u={'game/ult':0,'game/next':0};if(G.voto)u['game/voto/until']=0;DB.multi(u);setTimeout(tick,300);aviso('Última ronda en camino. En diez minutos sale el ganador.')},
   mas:function(){MAS=!MAS;pintar()},
   fast:function(){var a=!G.fast,u={'game/fast':a||null};if(G.t0){var m=minutos();u['game/t0']=(G.pausa||ahora())-m*60000/(a?10:1);u['game/next']=ahora()+(a?15000:cada()*60000)}DB.multi(u)},
-  reset:function(){if(!seguro('reset'))return;var u={};['players','priv','cur','role','spy','inv','notes','ch','votes','likes','tv','hist'].forEach(function(k){u[k]=null});u.game={id:newId(),ts:ahora(),act:ahora(),cnt:{rojo:0,azul:0}};DB.multi(u);aviso('Partida nueva y limpia.')},
-  quitar:function(u){if(!seguro(u))return;var o={};['players','cur','role','inv','notes'].forEach(function(k){o[k+'/'+u]=null});DB.multi(o)},
+  reset:function(){if(!seguro('reset'))return;var u={};['players','priv','cur','role','spy','inv','notes','ch','votes','likes','tv','hist','conf','citas','motes'].forEach(function(k){u[k]=null});u.game={id:newId(),ts:ahora(),act:ahora(),cnt:{rojo:0,azul:0}};DB.multi(u);aviso('Partida nueva y limpia.')},
+  quitar:function(u){if(!seguro(u))return;var o={};['players','cur','role','inv','notes','conf'].forEach(function(k){o[k+'/'+u]=null});DB.multi(o)},
   imprimir:function(){hojas();window.print()},
   verpuerta:function(){audio();PUERTA=true;PANEL=false;history.replaceState(null,'','#puerta');despierta();pintar()},
   sonar:function(){audio();despierta()},
@@ -1030,7 +1525,7 @@ var ACC={
 };
 document.addEventListener('click',function(e){var b=e.target.closest('[data-a]');if(b&&ACC[b.dataset.a])ACC[b.dataset.a](b.dataset.v,b)});
 document.addEventListener('input',function(e){var t=e.target;if(t.id==='cfg'||t.id==='url'){ST[t.id==='cfg'?'txt':'url']=t.value;pintar()}});
-document.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.id==='in'){var b=$('footer button');if(b)b.click()}});
+document.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.id==='in'){var b=$('[data-a=mcodigo]')||$('footer button');if(b)b.click()}});
 /* acceso discreto: mantener pulsado el título */
 var pulsa=0;
 document.addEventListener('pointerdown',function(e){if(e.target.closest&&e.target.closest('[data-panel]'))pulsa=setTimeout(function(){PANEL=true;HOK=DEMO||!!PIN&&mem('panel')===PIN;window.scrollTo(0,0);pintar()},1000)});
@@ -1039,7 +1534,7 @@ document.addEventListener('contextmenu',function(e){if(e.target.closest('[data-p
 function despierta(){if(PUERTA)try{navigator.wakeLock&&navigator.wakeLock.request('screen').catch(function(){})}catch(e){}}
 /* el móvil vuelve de estar bloqueado: reconecta sin esperar */
 var dormido=0;
-document.addEventListener('visibilitychange',function(){if(document.hidden){dormido=Date.now();cachear();return}despierta();if(DB&&(!CON||Date.now()-dormido>20000))DB.despertar();latido();setTimeout(tick,1500);pintar()});
+document.addEventListener('visibilitychange',function(){if(document.hidden){dormido=Date.now();cachear();return}if(Date.now()-dormido>3000)CAIDA=Date.now();despierta();if(DB&&(!CON||Date.now()-dormido>20000))DB.despertar();latido();setTimeout(tick,1500);pintar()});
 window.addEventListener('hashchange',function(){location.reload()});
 window.addEventListener('online',function(){if(DB)DB.despertar();else if(CFG)conectar()});
 var PULSO=0;
@@ -1062,6 +1557,8 @@ function bots(){
   var b=gente().filter(function(u){return P[u].bot});
   if(b.length<BN.length){var i=b.length,up={};up['players/bot'+i]={name:BN[i],g:G.id,team:i%2?'rojo':'azul',ts:ahora(),seen:ahora(),bot:true};up['game/cnt']={rojo:gente().length,azul:gente().length};DB.multi(up)}
   b.forEach(function(u){if(Math.random()>.3)return;DB.set('players/'+u+'/seen',ahora());if(G.voto&&vota(u)&&!(E.tv[G.voto.id]||{})[u])DB.set('tv/'+G.voto.id+'/'+u,rnd(gente().filter(function(x){return x!==u})))});
+  if(!bots.on){bots.on=1;DB.on('conf',function(v){bots.c=v||{}})}
+  keys(bots.c).forEach(function(u){if((P[u]||{}).bot)keys(bots.c[u]).forEach(function(id){var e=bots.c[u][id],up={};if(ahora()-e.ts<4000)return;keys(e.p).forEach(function(x){if(P[x]&&(P[x].l||{})[e.k+id]==null)up['players/'+x+'/l/'+e.k+id]=e.p[x]});up['conf/'+u+'/'+id]=null;if(e.k==='c'&&E.ch[id])up['ch/'+id+'/done']=ahora();DB.multi(up)})});
   keys(E.ch).forEach(function(id){var c=E.ch[id];if(!c.members||c.done||ahora()-c.ts<8000||c.members[PID]||Math.random()>.2)return;var up={};keys(c.members).forEach(function(u){up['players/'+u+'/l/c'+id]=10});up['ch/'+id+'/done']=ahora();DB.multi(up)});
 }
 
@@ -1069,9 +1566,11 @@ function bots(){
 try{navigator.serviceWorker.addEventListener('message',function(e){if(e.data==='version'&&e.ports[0])e.ports[0].postMessage(VER)})}catch(e){}
 function arrancar(){
   DB.on('.info/serverTimeOffset',function(v){OFF=v||0;mem('off',OFF)});
-  DB.on('.info/connected',function(v){CON=!!v;if(CON){repasar();latido();unir()}pintar()});
-  DB.on('players',function(v){PALL=encima('players',v)||{};vivo.players=1;filtrar();unir();pintar()});
+  DB.on('.info/connected',function(v){if(CON&&!v)CAIDA=Date.now();CON=!!v;if(CON){repasar();latido();unir()}pintar()});
+  DB.on('players',function(v){PALL=encima('players',v)||{};vivo.players=1;filtrar();unir();cobrar();pintar()});
+  DB.on('citas',function(v){CITAS=encima('citas',v)||{};pintar()});DB.on('hist/met',function(v){MET=encima('hist/met',v)||{}});
   DB.on('game',function(v){var r=(G.ronda||{}).id;G=encima('game',v)||{};if(DEMO&&G.id&&!G.fast)DB.set('game/fast',true);vivo.game=1;filtrar();seguirVoto();escuchas();repasar();unir();if(PUERTA&&r&&G.ronda&&G.ronda.id!==r)gong();pintar()});
+  if(TARJETAS)DB.on('lista',function(v){LISTA=v||{};vivo.lista=1;mem('lista',JSON.stringify(LISTA));unir();pintar()});
   seguirme();setInterval(tick,DEMO?2000:4000);setInterval(latido,45000);setInterval(vigia,5000);
 }
 function conectar(){
@@ -1089,7 +1588,7 @@ function conectar(){
     setTimeout(entra,3000)})})();
 }
 (function(){ /* lo último que se vio, para pintar algo útil al instante aunque no haya red */
-  var c=PID&&memo('cache');if(c&&c.P){PALL=c.P;G=c.G||{};ME=c.ME||ME;filtrar();COLA.forEach(function(e){if(e.g===G.id)aplicar(e.up)})}
+  var c=PID&&memo('cache');if(c&&c.P){PALL=c.P;G=c.G||{};ME=c.ME||ME;CITAS=c.C||{};MET=c.M||{};filtrar();COLA.forEach(function(e){if(e.g===G.id)aplicar(e.up)})}
   if(PANEL)HOK=DEMO||!!PIN&&mem('panel')===PIN;
   if(!CFG&&!DEMO)SRC='';else if(!PUERTA&&!PANEL)pintar();
 })();
